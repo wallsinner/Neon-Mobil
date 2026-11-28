@@ -134,6 +134,9 @@
                 <h1 id="overlay-title" class="text-2xl sm:text-4xl font-extrabold mb-2 text-white tracking-wide">
                     3 KISILIK NEON YARIS
                 </h1>
+                <div id="round-warning" class="hidden mb-3 px-3 py-2 rounded-2xl bg-red-950/80 border-2 border-red-500/60 text-red-200 text-xs sm:text-sm font-extrabold">
+                    Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir
+                </div>
                 <p id="overlay-subtitle" class="text-slate-300 text-xs sm:text-sm mb-4 leading-relaxed">
                     Engellerin uzerinden atla! Havadayken tusuna <span class="text-amber-300 font-bold">2. kez basarsan</span> asagi hizla inip <span class="text-cyan-300 font-bold">TURBO HIZ</span> kazanirsin!
                 </p>
@@ -274,6 +277,19 @@
                 this.playTone(440, 660, 0.16, 'triangle', 0.16);
                 setTimeout(() => this.playTone(660, 880, 0.26, 'triangle', 0.18), 120);
             }
+            speakWarning(text) {
+                if (!this.enabled) return;
+                try {
+                    if ('speechSynthesis' in window) {
+                        window.speechSynthesis.cancel();
+                        const utter = new SpeechSynthesisUtterance(text);
+                        utter.lang = 'tr-TR';
+                        utter.rate = 1.0;
+                        utter.pitch = 1.0;
+                        window.speechSynthesis.speak(utter);
+                    }
+                } catch (e) {}
+            }
         }
 
         const sfx = new SoundFX();
@@ -283,6 +299,7 @@
         const ctx = canvas.getContext('2d');
         const overlay = document.getElementById('overlay');
         const overlayTitle = document.getElementById('overlay-title');
+        const roundWarning = document.getElementById('round-warning');
         const overlaySubtitle = document.getElementById('overlay-subtitle');
         const winnerBadge = document.getElementById('winner-badge');
         const startBtn = document.getElementById('start-btn');
@@ -537,10 +554,14 @@
         // Oyunu Baslat
         function startNewRound() {
             sfx.init();
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            } catch (e) {}
             resetRace();
             overlay.style.display = 'none';
             overlay.classList.add('hidden');
             winnerBadge.classList.add('hidden');
+            if (roundWarning) roundWarning.classList.add('hidden');
             gameState = 'COUNTDOWN';
             countdownTimer = 2.4; // 3-2-1 geri sayim
 
@@ -560,6 +581,11 @@
             winnerBadge.classList.remove('hidden');
             overlayTitle.textContent = `${winner.name} KAZANDI!`;
             overlayTitle.style.color = winner.color;
+            if (roundWarning) {
+                roundWarning.textContent = 'Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir';
+                roundWarning.classList.remove('hidden');
+            }
+            sfx.speakWarning('Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir');
             overlaySubtitle.innerHTML = `Harika refleks! Toplam skor: <b class="text-cyan-400">1.O: ${PLAYER_CONFIGS[0].score}</b> | <b class="text-rose-400">2.O: ${PLAYER_CONFIGS[1].score}</b> | <b class="text-emerald-400">3.O: ${PLAYER_CONFIGS[2].score}</b>`;
             startBtn.textContent = 'TEKRAR OYNA';
             focusedMenuIndex = 3;
@@ -1084,6 +1110,9 @@
         soundToggleBtn.addEventListener('click', () => {
             sfx.enabled = !sfx.enabled;
             soundToggleBtn.textContent = sfx.enabled ? 'SES: ON' : 'SES: OFF';
+            if (!sfx.enabled && 'speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
             if (sfx.enabled) sfx.init();
         });
 
