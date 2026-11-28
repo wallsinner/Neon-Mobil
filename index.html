@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>3 Kisilik Neon Yaris</title>
+    <title>NEON MOBILE</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
     <style>
@@ -65,156 +65,269 @@
             outline: 4px solid #facc15 !important;
             outline-offset: 2px;
         }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
 <body class="text-white">
 <div id="app-shell">
 
     <!-- Ust Bilgi ve Skor Tablosu -->
-    <header id="top-bar" class="w-full px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between z-20 shrink-0">
-        <div class="flex items-center gap-2">
-            <span class="text-base sm:text-xl font-bold text-cyan-400">
-                3 KISILIK NEON YARIS
+    <header id="top-bar" class="w-full px-3 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between z-30 shrink-0 gap-2">
+        <div class="flex items-center gap-2 shrink-0">
+            <span id="brand-title" class="text-sm sm:text-xl font-extrabold text-cyan-400 tracking-wide">
+                NEON MOBILE
             </span>
         </div>
 
-        <!-- Oyuncu Skorlari -->
-        <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-bold">
-            <div class="flex items-center gap-1.5 bg-cyan-950 border border-cyan-500/40 px-2.5 py-1 rounded-full text-cyan-300">
-                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span>
+        <!-- Oyuncu Skorlari (Rush Modunda Gorunur) -->
+        <div id="rush-scoreboard" class="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-1 bg-cyan-950 border border-cyan-500/40 px-2 py-1 rounded-full text-cyan-300">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 inline-block"></span>
                 <span>1.O:</span>
-                <span id="score-0" class="text-white text-sm sm:text-base">0</span>
+                <span id="score-0" class="text-white">0</span>
             </div>
-            <div class="flex items-center gap-1.5 bg-rose-950 border border-rose-500/40 px-2.5 py-1 rounded-full text-rose-300">
-                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+            <div class="flex items-center gap-1 bg-rose-950 border border-rose-500/40 px-2 py-1 rounded-full text-rose-300">
+                <span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>
                 <span>2.O:</span>
-                <span id="score-1" class="text-white text-sm sm:text-base">0</span>
+                <span id="score-1" class="text-white">0</span>
             </div>
-            <div class="flex items-center gap-1.5 bg-emerald-950 border border-emerald-500/40 px-2.5 py-1 rounded-full text-emerald-300">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+            <div class="flex items-center gap-1 bg-emerald-950 border border-emerald-500/40 px-2 py-1 rounded-full text-emerald-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
                 <span>3.O:</span>
-                <span id="score-2" class="text-white text-sm sm:text-base">0</span>
+                <span id="score-2" class="text-white">0</span>
             </div>
         </div>
 
-        <!-- Ses ve Sifirlama Butonlari -->
-        <div class="flex items-center gap-1.5">
-            <button id="mode-cycle-btn" class="px-2.5 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-xs sm:text-sm font-bold" title="Kontrol Modunu Degistir">
+        <!-- Barbie Modu Durum Bilgisi -->
+        <div id="barbie-topbar-info" class="hidden items-center gap-2 text-xs sm:text-sm font-extrabold text-pink-300 bg-pink-950/70 border border-pink-500/40 px-3 py-1 rounded-full">
+            <span>NEON BARBIE - MODA YARISMASI</span>
+        </div>
+
+        <!-- Sag Ust Kontrol ve Oyun Modu Secimi -->
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button id="mode-cycle-btn" class="px-2 py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/40 text-xs font-bold" title="Kontrol Modunu Degistir">
                 MOD: PC
             </button>
-            <button id="sound-toggle" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-700" title="Sesi Ac/Kapat">
+            <button id="sound-toggle" class="px-2 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700" title="Sesi Ac/Kapat">
                 SES: ON
             </button>
-            <button id="restart-top-btn" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs sm:text-sm font-bold">
+            <button id="restart-top-btn" class="px-2 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold">
                 YENILE
             </button>
         </div>
     </header>
 
-    <!-- Oyun Alani (Canvas) -->
+    <!-- Oyun Alani -->
     <main id="game-stage">
+        <!-- 1. OYUN: NEON RUSH CANVAS -->
         <canvas id="gameCanvas"></canvas>
 
-        <!-- Baslangic / Tur Sonu Bilgilendirme Katmani -->
-        <div id="overlay" style="background-color: rgba(9, 13, 22, 0.72);" class="absolute inset-0 flex flex-col items-center justify-center p-4 z-10 text-center">
-            <div id="overlay-card" class="max-w-md w-full bg-slate-900 border-2 border-slate-700 rounded-3xl p-5 sm:p-7 shadow-2xl">
-                <div id="winner-badge" class="hidden mb-2 inline-block px-4 py-1 rounded-full text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+        <!-- 2. OYUN: NEON BARBIE GIYDIRME ALANI -->
+        <div id="barbie-stage" class="hidden absolute inset-0 bg-slate-950 flex flex-col md:flex-row overflow-hidden z-10 pb-16">
+            <!-- Sol / Ust: Manken ve Podyum Alani -->
+            <div class="w-full md:w-5/12 h-64 sm:h-72 md:h-full bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col items-center justify-between p-3 relative shrink-0">
+                <div class="w-full flex items-center justify-between">
+                    <span id="barbie-turn-badge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                        1. OYUNCU HAZIRLANIYOR
+                    </span>
+                    <span id="barbie-step-counter" class="text-xs font-bold text-slate-400">
+                        1 / 3 OYUNCU
+                    </span>
+                </div>
+
+                <!-- SVG Barbie Karakter Onizlemesi -->
+                <div class="flex-1 w-full flex items-center justify-center my-1">
+                    <div id="barbie-doll-container" class="w-44 h-48 sm:w-52 sm:h-56 bg-slate-950 rounded-3xl border-2 border-pink-500/40 flex items-center justify-center p-2 shadow-lg">
+                        <!-- Dinamik SVG Manken Buraya Cizilir -->
+                    </div>
+                </div>
+
+                <!-- Oyuncu Tamamlama Butonu -->
+                <div class="w-full flex items-center gap-2">
+                    <button id="barbie-random-btn" type="button" class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-xs sm:text-sm font-extrabold">
+                        RASTGELE
+                    </button>
+                    <button id="barbie-done-btn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs sm:text-sm font-extrabold shadow-lg active:scale-95 transition">
+                        KOMBINI TAMAMLA (SONRAKI)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sag / Alt: Kiyafet Kategorileri ve Secenekler -->
+            <div id="barbie-wardrobe-panel" class="flex-1 flex flex-col bg-slate-950 p-3 overflow-hidden">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs sm:text-sm font-extrabold text-pink-400">GARDIROP SECIMI</span>
+                    <span id="barbie-control-hint" class="text-[11px] font-bold text-slate-400">
+                        OK TUSLARI / DOKUNARAK SEC
+                    </span>
+                </div>
+
+                <!-- 8 Kategori Sekmeleri -->
+                <div id="barbie-category-tabs" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5 mb-3 shrink-0">
+                    <!-- JS ile doldurulur: Sac, Goz, Ust, Alt, Elbise, Ayakkabi, Taki, Canta -->
+                </div>
+
+                <!-- Secili Kategorinin Kiyafetleri -->
+                <div id="barbie-items-grid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto no-scrollbar pb-2">
+                    <!-- JS ile doldurulur -->
+                </div>
+            </div>
+
+            <!-- 3 Juri Puanlama ve Podyum Sonuc Ekrani -->
+            <div id="barbie-jury-screen" class="hidden absolute inset-0 bg-slate-950 z-20 flex flex-col items-center justify-between p-3 sm:p-5 overflow-y-auto">
+                <div class="text-center">
+                    <div class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold mb-1">
+                        BUYUK FINAL & 3 JURI PUANLAMASI
+                    </div>
+                    <h2 id="barbie-winner-title" class="text-xl sm:text-3xl font-extrabold text-pink-400">
+                        JURILER PUANLIYOR...
+                    </h2>
+                    <div id="barbie-round-warning" class="hidden mt-1.5 px-3 py-1.5 rounded-xl bg-red-950/90 border border-red-500/60 text-red-200 text-xs font-extrabold">
+                        Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir
+                    </div>
+                </div>
+
+                <!-- 3 Oyuncunun Kombinleri ve Juri Puan Kartlari -->
+                <div id="barbie-podium-cards" class="w-full max-w-4xl grid grid-cols-3 gap-2 sm:gap-4 my-2">
+                    <!-- JS ile 3 oyuncu ve 3 juri puani doldurulur -->
+                </div>
+
+                <!-- Juri Uyeleri Alt Paneli -->
+                <div class="w-full max-w-3xl grid grid-cols-3 gap-2 bg-slate-900 border border-slate-800 rounded-2xl p-2.5 text-center">
+                    <div>
+                        <div class="text-xs font-extrabold text-cyan-400">1. JURI: LUNA</div>
+                        <div id="jury-comment-0" class="text-[11px] text-slate-300">Renk uyumu harika!</div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-extrabold text-pink-400">2. JURI: STELLA</div>
+                        <div id="jury-comment-1" class="text-[11px] text-slate-300">Cok tarz gorunuyor!</div>
+                    </div>
+                    <div>
+                        <div class="text-xs font-extrabold text-amber-400">3. JURI: NOVA</div>
+                        <div id="jury-comment-2" class="text-[11px] text-slate-300">Podyum yildizi!</div>
+                    </div>
+                </div>
+
+                <button id="barbie-play-again-btn" type="button" class="mt-2 py-3 px-8 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 text-white font-extrabold text-sm sm:text-base shadow-lg">
+                    YENI MODA YARISMASI BASLAT
+                </button>
+            </div>
+        </div>
+
+        <!-- Baslangic / Tur Sonu Bilgilendirme Katmani (Neon Rush) -->
+        <div id="overlay" style="background-color: rgba(9, 13, 22, 0.78);" class="absolute inset-0 flex flex-col items-center justify-center p-4 z-20 text-center pb-16">
+            <div id="overlay-card" class="max-w-md w-full bg-slate-900 border-2 border-slate-700 rounded-3xl p-4 sm:p-6 shadow-2xl">
+                <div id="winner-badge" class="hidden mb-2 inline-block px-4 py-1 rounded-full text-xs sm:text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
                     TUR SAMPIYONU
                 </div>
-                <h1 id="overlay-title" class="text-2xl sm:text-4xl font-extrabold mb-2 text-white tracking-wide">
-                    3 KISILIK NEON YARIS
+                <h1 id="overlay-title" class="text-2xl sm:text-3xl font-extrabold mb-1.5 text-white tracking-wide">
+                    NEON MOBILE
                 </h1>
-                <div id="round-warning" class="hidden mb-3 px-3 py-2 rounded-2xl bg-red-950/80 border-2 border-red-500/60 text-red-200 text-xs sm:text-sm font-extrabold">
+                <div id="round-warning" class="hidden mb-2.5 px-3 py-2 rounded-2xl bg-red-950/80 border-2 border-red-500/60 text-red-200 text-xs font-extrabold">
                     Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir
                 </div>
-                <p id="overlay-subtitle" class="text-slate-300 text-xs sm:text-sm mb-4 leading-relaxed">
+                <p id="overlay-subtitle" class="text-slate-300 text-xs sm:text-sm mb-3 leading-relaxed">
                     Engellerin uzerinden atla! Havadayken tusuna <span class="text-amber-300 font-bold">2. kez basarsan</span> asagi hizla inip <span class="text-cyan-300 font-bold">TURBO HIZ</span> kazanirsin!
                 </p>
 
                 <!-- Cihaz / Kontrol Modu Secici -->
-                <div class="mb-4">
-                    <div class="text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">CIHAZ / KONTROL MODU SEC</div>
-                    <div class="grid grid-cols-3 gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-                        <button id="select-mode-pc" type="button" class="mode-option-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-indigo-600 text-white shadow">
+                <div class="mb-3">
+                    <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1">CIHAZ / KONTROL MODU SEC</div>
+                    <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+                        <button id="select-mode-pc" type="button" class="mode-option-btn py-1.5 px-2 rounded-xl text-xs font-extrabold transition bg-indigo-600 text-white shadow">
                             PC MODU
                         </button>
-                        <button id="select-mode-tv" type="button" class="mode-option-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-400 hover:text-white">
+                        <button id="select-mode-tv" type="button" class="mode-option-btn py-1.5 px-2 rounded-xl text-xs font-extrabold transition text-slate-400 hover:text-white">
                             TV MODU
                         </button>
-                        <button id="select-mode-mobile" type="button" class="mode-option-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-400 hover:text-white">
+                        <button id="select-mode-mobile" type="button" class="mode-option-btn py-1.5 px-2 rounded-xl text-xs font-extrabold transition text-slate-400 hover:text-white">
                             MOBIL MODU
                         </button>
                     </div>
                 </div>
 
                 <!-- Tus Rehberi -->
-                <div class="grid grid-cols-3 gap-2 mb-5 text-xs">
-                    <div class="bg-cyan-950 border border-cyan-500/40 rounded-2xl p-2.5">
-                        <div class="font-bold text-cyan-400 mb-1">1. OYUNCU</div>
-                        <div id="guide-key-0" class="bg-cyan-500/20 text-white font-extrabold py-1 px-2 rounded-lg border border-cyan-400/30">
+                <div class="grid grid-cols-3 gap-2 mb-4 text-xs">
+                    <div class="bg-cyan-950 border border-cyan-500/40 rounded-2xl p-2">
+                        <div class="font-bold text-cyan-400 mb-0.5">1. OYUNCU</div>
+                        <div id="guide-key-0" class="bg-cyan-500/20 text-white font-extrabold py-1 px-1.5 rounded-lg border border-cyan-400/30 text-[11px]">
                             PC: Q
                         </div>
-                        <div id="guide-sub-0" class="text-[10px] text-cyan-200/70 mt-1">Klavye Q Tusu</div>
+                        <div id="guide-sub-0" class="text-[10px] text-cyan-200/70 mt-0.5">Klavye Q Tusu</div>
                     </div>
-                    <div class="bg-rose-950 border border-rose-500/40 rounded-2xl p-2.5">
-                        <div class="font-bold text-rose-400 mb-1">2. OYUNCU</div>
-                        <div id="guide-key-1" class="bg-rose-500/20 text-white font-extrabold py-1 px-2 rounded-lg border border-rose-400/30">
+                    <div class="bg-rose-950 border border-rose-500/40 rounded-2xl p-2">
+                        <div class="font-bold text-rose-400 mb-0.5">2. OYUNCU</div>
+                        <div id="guide-key-1" class="bg-rose-500/20 text-white font-extrabold py-1 px-1.5 rounded-lg border border-rose-400/30 text-[11px]">
                             PC: SPACE
                         </div>
-                        <div id="guide-sub-1" class="text-[10px] text-rose-200/70 mt-1">Bosluk Tusu</div>
+                        <div id="guide-sub-1" class="text-[10px] text-rose-200/70 mt-0.5">Bosluk Tusu</div>
                     </div>
-                    <div class="bg-emerald-950 border border-emerald-500/40 rounded-2xl p-2.5">
-                        <div class="font-bold text-emerald-400 mb-1">3. OYUNCU</div>
-                        <div id="guide-key-2" class="bg-emerald-500/20 text-white font-extrabold py-1 px-2 rounded-lg border border-emerald-400/30">
+                    <div class="bg-emerald-950 border border-emerald-500/40 rounded-2xl p-2">
+                        <div class="font-bold text-emerald-400 mb-0.5">3. OYUNCU</div>
+                        <div id="guide-key-2" class="bg-emerald-500/20 text-white font-extrabold py-1 px-1.5 rounded-lg border border-emerald-400/30 text-[11px]">
                             PC: P / ENTER
                         </div>
-                        <div id="guide-sub-2" class="text-[10px] text-emerald-200/70 mt-1">P, Enter, Sag Ok</div>
+                        <div id="guide-sub-2" class="text-[10px] text-emerald-200/70 mt-0.5">P, Enter, Sag Ok</div>
                     </div>
                 </div>
 
-                <button id="start-btn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-rose-500 to-emerald-500 text-white font-extrabold text-lg sm:text-xl shadow-lg hover:brightness-110 active:scale-95 transition animate-pulse-slow">
+                <button id="start-btn" class="w-full py-3 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-rose-500 to-emerald-500 text-white font-extrabold text-base sm:text-lg shadow-lg hover:brightness-110 active:scale-95 transition">
                     OYNA / BASLAT
                 </button>
-                <div class="mt-2.5 text-[11px] text-amber-300/90 font-bold">
+                <div class="mt-2 text-[10px] text-amber-300/90 font-bold">
                     TV KUMANDA: OK TUSU VEYA [0] ILE HEMEN TV MODUNDA BASLA
                 </div>
             </div>
         </div>
+
+        <!-- SAG ALT USTE BAS YERI: OYUN SECME PANELI (NEON RUSH / NEON BARBIE) -->
+        <div id="game-switcher-dock" class="fixed bottom-3 right-3 z-40 flex items-center gap-1.5 bg-slate-900/95 border-2 border-slate-700 p-1.5 rounded-2xl shadow-2xl">
+            <span class="hidden sm:inline text-[10px] font-extrabold text-slate-400 pl-1.5 pr-1">OYUN SEC:</span>
+            <button id="switch-rush-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 shadow transition">
+                NEON RUSH
+            </button>
+            <button id="switch-barbie-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-pink-300 hover:bg-slate-700 transition">
+                NEON BARBIE
+            </button>
+        </div>
     </main>
 
-    <!-- Alt Mobil Dokunmatik Kontrol Paneli (Sadece Mobil Modunda Gorunur) -->
-    <footer id="mobile-controls" class="hidden w-full h-28 sm:h-32 bg-slate-900 border-t border-slate-800 p-2 sm:p-3 grid grid-cols-3 gap-2 sm:gap-4 shrink-0 z-20">
-        <!-- 1. Oyuncu Butonu -->
+    <!-- Alt Mobil Dokunmatik Kontrol Paneli (Sadece Rush + Mobil Modunda Gorunur) -->
+    <footer id="mobile-controls" class="hidden w-full h-24 sm:h-28 bg-slate-900 border-t border-slate-800 p-2 grid grid-cols-3 gap-2 shrink-0 z-30 pr-52 sm:pr-64">
         <button id="btn-p0" data-player="0"
             class="touch-btn rounded-2xl bg-gradient-to-b from-cyan-400 to-cyan-600 border-2 border-cyan-300 flex flex-col items-center justify-center text-slate-950 font-extrabold active:outline-none">
-            <span class="text-base sm:text-xl leading-tight">1. OYUNCU</span>
-            <span class="text-[11px] sm:text-xs bg-slate-950/25 text-white px-2.5 py-0.5 rounded-full mt-1">
-                DOKUN: ZIPLA / HIZ
+            <span class="text-sm sm:text-lg leading-tight">1. OYUNCU</span>
+            <span class="text-[10px] bg-slate-950/25 text-white px-2 py-0.5 rounded-full mt-0.5">
+                ZIPLA / HIZ
             </span>
         </button>
 
-        <!-- 2. Oyuncu Butonu -->
         <button id="btn-p1" data-player="1"
             class="touch-btn rounded-2xl bg-gradient-to-b from-rose-400 to-rose-600 border-2 border-rose-300 flex flex-col items-center justify-center text-white font-extrabold active:outline-none">
-            <span class="text-base sm:text-xl leading-tight">2. OYUNCU</span>
-            <span class="text-[11px] sm:text-xs bg-slate-950/30 text-white px-2.5 py-0.5 rounded-full mt-1">
-                DOKUN: ZIPLA / HIZ
+            <span class="text-sm sm:text-lg leading-tight">2. OYUNCU</span>
+            <span class="text-[10px] bg-slate-950/30 text-white px-2 py-0.5 rounded-full mt-0.5">
+                ZIPLA / HIZ
             </span>
         </button>
 
-        <!-- 3. Oyuncu Butonu -->
         <button id="btn-p2" data-player="2"
             class="touch-btn rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 border-2 border-emerald-300 flex flex-col items-center justify-center text-slate-950 font-extrabold active:outline-none">
-            <span class="text-base sm:text-xl leading-tight">3. OYUNCU</span>
-            <span class="text-[11px] sm:text-xs bg-slate-950/25 text-white px-2.5 py-0.5 rounded-full mt-1">
-                DOKUN: ZIPLA / HIZ
+            <span class="text-sm sm:text-lg leading-tight">3. OYUNCU</span>
+            <span class="text-[10px] bg-slate-950/25 text-white px-2 py-0.5 rounded-full mt-0.5">
+                ZIPLA / HIZ
             </span>
         </button>
     </footer>
 </div>
 
     <script>
-        // Ses Sentezleyici (Harici ses dosyasi gerektirmez)
+        // Ses Sentezleyici
         class SoundFX {
             constructor() {
                 this.ctx = null;
@@ -229,9 +342,7 @@
                     if (this.ctx && this.ctx.state === 'suspended') {
                         this.ctx.resume();
                     }
-                } catch (err) {
-                    // Akilli TV tarayicilari AudioContext kisitlarsa sessiz devam et
-                }
+                } catch (err) {}
             }
             playTone(freq, endFreq, duration, type = 'sine', vol = 0.14) {
                 if (!this.enabled) return;
@@ -263,6 +374,9 @@
             playHit() {
                 this.playTone(170, 55, 0.24, 'sawtooth', 0.18);
             }
+            playSelect() {
+                this.playTone(520, 740, 0.09, 'sine', 0.12);
+            }
             playWin() {
                 this.playTone(440, 660, 0.16, 'triangle', 0.16);
                 setTimeout(() => this.playTone(660, 880, 0.26, 'triangle', 0.18), 120);
@@ -284,6 +398,9 @@
 
         const sfx = new SoundFX();
 
+        // Genel Oyun Secimi: 'RUSH' veya 'BARBIE'
+        let activeGame = 'RUSH';
+
         // DOM Elemanlari
         const canvas = document.getElementById('gameCanvas');
         const ctx = canvas.getContext('2d');
@@ -297,6 +414,12 @@
         const restartTopBtn = document.getElementById('restart-top-btn');
         const modeCycleBtn = document.getElementById('mode-cycle-btn');
         const mobileControls = document.getElementById('mobile-controls');
+
+        const rushScoreboard = document.getElementById('rush-scoreboard');
+        const barbieTopbarInfo = document.getElementById('barbie-topbar-info');
+        const barbieStage = document.getElementById('barbie-stage');
+        const switchRushBtn = document.getElementById('switch-rush-btn');
+        const switchBarbieBtn = document.getElementById('switch-barbie-btn');
 
         // Cihaz / Kontrol Modlari
         const CONTROL_MODES = {
@@ -323,11 +446,59 @@
             }
         };
 
-        // Dokunmatik cihaz algilama
         const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
         let currentControlMode = isTouchDevice ? 'MOBILE' : 'PC';
 
-        // Oyun Sabitleri
+        // ==========================================
+        // OYUN SECICI (NEON RUSH <-> NEON BARBIE)
+        // ==========================================
+        function switchActiveGame(targetGame) {
+            activeGame = targetGame;
+            sfx.playSelect();
+
+            if (targetGame === 'RUSH') {
+                switchRushBtn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-500 text-slate-950 shadow transition';
+                switchBarbieBtn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-pink-300 hover:bg-slate-700 transition';
+
+                barbieStage.classList.add('hidden');
+                canvas.classList.remove('hidden');
+                rushScoreboard.classList.remove('hidden');
+                barbieTopbarInfo.classList.add('hidden');
+                barbieTopbarInfo.classList.remove('flex');
+
+                if (gameState === 'MENU' || gameState === 'GAMEOVER') {
+                    overlay.style.display = 'flex';
+                    overlay.classList.remove('hidden');
+                }
+                setControlMode(currentControlMode);
+                resizeCanvas();
+            } else {
+                switchBarbieBtn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-pink-500 text-white shadow transition';
+                switchRushBtn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-cyan-300 hover:bg-slate-700 transition';
+
+                overlay.style.display = 'none';
+                overlay.classList.add('hidden');
+                canvas.classList.add('hidden');
+                mobileControls.classList.add('hidden');
+                rushScoreboard.classList.add('hidden');
+                barbieTopbarInfo.classList.remove('hidden');
+                barbieTopbarInfo.classList.add('flex');
+
+                barbieStage.classList.remove('hidden');
+                if (!barbieInitialized) {
+                    initBarbieGame();
+                } else {
+                    renderBarbieUI();
+                }
+            }
+        }
+
+        switchRushBtn.addEventListener('click', () => switchActiveGame('RUSH'));
+        switchBarbieBtn.addEventListener('click', () => switchActiveGame('BARBIE'));
+
+        // ==========================================
+        // 1. OYUN: NEON RUSH MANTIGI
+        // ==========================================
         const TRACK_LENGTH = 4600;
         const BASE_SPEED = 360;
         const GRAVITY = 2150;
@@ -335,45 +506,18 @@
         const SLAM_VELOCITY = 1150;
 
         const PLAYER_CONFIGS = [
-            {
-                id: 0,
-                name: '1. OYUNCU',
-                keyHint: 'Q',
-                color: '#22d3ee',
-                glow: 'rgba(34, 211, 238, 0.65)',
-                laneBg: 'rgba(8, 51, 68, 0.35)',
-                score: 0
-            },
-            {
-                id: 1,
-                name: '2. OYUNCU',
-                keyHint: 'SPACE',
-                color: '#fb7185',
-                glow: 'rgba(251, 113, 133, 0.65)',
-                laneBg: 'rgba(76, 5, 25, 0.35)',
-                score: 0
-            },
-            {
-                id: 2,
-                name: '3. OYUNCU',
-                keyHint: 'P / ENTER',
-                color: '#34d399',
-                glow: 'rgba(52, 211, 153, 0.65)',
-                laneBg: 'rgba(6, 78, 59, 0.35)',
-                score: 0
-            }
+            { id: 0, name: '1. OYUNCU', keyHint: 'Q', color: '#22d3ee', score: 0 },
+            { id: 1, name: '2. OYUNCU', keyHint: 'SPACE', color: '#fb7185', score: 0 },
+            { id: 2, name: '3. OYUNCU', keyHint: 'P / ENTER', color: '#34d399', score: 0 }
         ];
 
-        // Kontrol Modunu Uygula ve Arayuzu Guncelle
         function setControlMode(mode) {
             if (!CONTROL_MODES[mode]) return;
             currentControlMode = mode;
             const cfg = CONTROL_MODES[mode];
 
-            // Ust bar rozeti
             modeCycleBtn.textContent = cfg.badge;
 
-            // Baslangic ekrani mod butonlari vurgusu
             const btnMap = {
                 PC: document.getElementById('select-mode-pc'),
                 TV: document.getElementById('select-mode-tv'),
@@ -384,13 +528,12 @@
                 const el = btnMap[m];
                 if (!el) return;
                 if (m === mode) {
-                    el.className = 'mode-option-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-indigo-600 text-white shadow';
+                    el.className = 'mode-option-btn py-1.5 px-2 rounded-xl text-xs font-extrabold transition bg-indigo-600 text-white shadow';
                 } else {
-                    el.className = 'mode-option-btn py-2 px-2 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-400 hover:text-white';
+                    el.className = 'mode-option-btn py-1.5 px-2 rounded-xl text-xs font-extrabold transition text-slate-400 hover:text-white';
                 }
             });
 
-            // Tus rehberi kartlari ve kulvar etiketleri
             for (let i = 0; i < 3; i++) {
                 const keyEl = document.getElementById(`guide-key-${i}`);
                 const subEl = document.getElementById(`guide-sub-${i}`);
@@ -403,28 +546,28 @@
                 }
             }
 
-            // Alt dokunmatik bar gorunurlugu (Sadece Mobil Modunda acik)
-            if (cfg.showTouchBar) {
+            if (activeGame === 'RUSH' && cfg.showTouchBar) {
                 mobileControls.classList.remove('hidden');
             } else {
                 mobileControls.classList.add('hidden');
             }
 
-            updateMenuFocusVisual();
+            if (activeGame === 'BARBIE') {
+                updateBarbieControlHint();
+            }
 
-            // Canvas boyutunu yeniden hesapla
+            updateMenuFocusVisual();
             resizeCanvas();
             setTimeout(resizeCanvas, 50);
         }
 
-        // TV Kumandasi Menu Odak (Focus) Sistemi
         const menuButtons = [
             document.getElementById('select-mode-pc'),
             document.getElementById('select-mode-tv'),
             document.getElementById('select-mode-mobile'),
             startBtn
         ];
-        let focusedMenuIndex = 3; // Varsayilan olarak OYNA / BASLAT secili
+        let focusedMenuIndex = 3;
 
         function updateMenuFocusVisual() {
             menuButtons.forEach((btn, idx) => {
@@ -437,13 +580,12 @@
             });
         }
 
-        let gameState = 'MENU'; // MENU, COUNTDOWN, PLAYING, GAMEOVER
+        let gameState = 'MENU';
         let countdownTimer = 0;
         let players = [];
         let sharedObstacles = [];
         let lastTimestamp = 0;
 
-        // Adil Engel Parkuru Olustur (3 oyuncu icin ayni dizilim)
         function generateTrackObstacles() {
             sharedObstacles = [];
             let cursor = 560;
@@ -459,7 +601,6 @@
             }
         }
 
-        // Yarisi Sifirla
         function resetRace() {
             generateTrackObstacles();
             players = PLAYER_CONFIGS.map(cfg => ({
@@ -477,7 +618,6 @@
             }));
         }
 
-        // Oyuncu Aksiyonu (Zipla veya Havadayken Turbo Inis)
         function triggerPlayerAction(playerIdx) {
             const btn = document.getElementById(`btn-p${playerIdx}`);
             if (btn) {
@@ -485,7 +625,7 @@
                 setTimeout(() => btn.classList.remove('pressed'), 120);
             }
 
-            if (gameState !== 'PLAYING') return;
+            if (gameState !== 'PLAYING' || activeGame !== 'RUSH') return;
             const p = players[playerIdx];
             if (!p) return;
 
@@ -503,7 +643,6 @@
             }
         }
 
-        // Oyunu Baslat
         function startNewRound() {
             sfx.init();
             try {
@@ -515,15 +654,13 @@
             winnerBadge.classList.add('hidden');
             if (roundWarning) roundWarning.classList.add('hidden');
             gameState = 'COUNTDOWN';
-            countdownTimer = 2.4; // 3-2-1 geri sayim
+            countdownTimer = 2.4;
 
-            // Buyuk ekranlarda ve TV'lerde canvas boyutunu garantile
             resizeCanvas();
             setTimeout(resizeCanvas, 50);
             setTimeout(resizeCanvas, 250);
         }
 
-        // Tur Bitisi
         function finishRound(winner) {
             gameState = 'GAMEOVER';
             PLAYER_CONFIGS[winner.id].score += 1;
@@ -546,8 +683,9 @@
             overlay.classList.remove('hidden');
         }
 
-        // Fizik ve Mantik Guncellemesi
         function update(dt) {
+            if (activeGame !== 'RUSH') return;
+
             if (gameState === 'COUNTDOWN') {
                 countdownTimer -= dt;
                 if (countdownTimer <= 0) {
@@ -565,14 +703,12 @@
                 if (p.boostTimer > 0) p.boostTimer -= dt;
                 if (p.stunTimer > 0) p.stunTimer -= dt;
 
-                // Yatay hiz hesabi
                 let speedMult = 1.0;
                 if (p.stunTimer > 0) speedMult = 0.45;
                 else if (p.boostTimer > 0) speedMult = 1.48;
 
                 p.dist += BASE_SPEED * speedMult * dt;
 
-                // Dikey ziplama fizigi
                 if (!p.isGrounded) {
                     p.vy += GRAVITY * dt;
                     p.y += p.vy * dt;
@@ -586,22 +722,20 @@
 
                         if (p.slamming) {
                             p.slamming = false;
-                            p.boostTimer = 0.65; // Turbo hiz odulu
+                            p.boostTimer = 0.65;
                         }
                     }
                 }
 
-                // Engel carpisma kontrolu
                 const pLeft = p.dist + 4;
                 const pRight = p.dist + 24;
-                const pBottom = p.y; // 0 = zemin, negatif = yukarida
+                const pBottom = p.y;
 
                 for (let j = 0; j < sharedObstacles.length; j++) {
                     const obs = sharedObstacles[j];
                     if (p.hitObstacles.has(j)) continue;
 
                     if (pRight > obs.x + 4 && pLeft < obs.x + obs.w - 4) {
-                        // Oyuncu engelin ustunden yeterince yuksekte degilse
                         if (pBottom > -(obs.h - 6)) {
                             p.hitObstacles.add(j);
                             p.stunTimer = 0.7;
@@ -611,7 +745,6 @@
                     }
                 }
 
-                // Bitis cizgisi kontrolu
                 if (p.dist >= TRACK_LENGTH) {
                     finishRound(p);
                     return;
@@ -619,50 +752,31 @@
             }
         }
 
-        // Cizim Fonksiyonu (Dusuk grafikli, akici ve tum TV/Mobil tarayicilarla uyumlu)
-        function drawRoundedBox(x, y, width, height, radius) {
-            const r = Math.min(radius, width / 2, height / 2);
-            ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.lineTo(x + width - r, y);
-            ctx.quadraticCurveTo(x + width, y, x + width, y + r);
-            ctx.lineTo(x + width, y + height - r);
-            ctx.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
-            ctx.lineTo(x + r, y + height);
-            ctx.quadraticCurveTo(x, y + height, x, y + height - r);
-            ctx.lineTo(x, y + r);
-            ctx.quadraticCurveTo(x, y, x + r, y);
-            ctx.closePath();
-        }
-
         function draw() {
+            if (activeGame !== 'RUSH') return;
+
             const w = canvas.width;
             const h = canvas.height;
             if (w <= 0 || h <= 0) return;
 
-            // Duz koyu arka plan (gradyan ve yildiz yok)
             ctx.fillStyle = '#090d16';
             ctx.fillRect(0, 0, w, h);
 
             const laneHeight = h / 3;
             const playerScreenX = Math.max(65, w * 0.16);
 
-            // Ustte Mini Ilerleme Cubugu (Yaris Haritasi)
             const barMargin = 16;
             const barWidth = Math.max(100, w - barMargin * 2);
             ctx.fillStyle = '#1e293b';
             ctx.fillRect(barMargin, 8, barWidth, 10);
 
-            // Bitis bayragi ikonu (Mini harita sonu)
             ctx.fillStyle = '#fbbf24';
             ctx.fillRect(barMargin + barWidth - 4, 6, 4, 14);
 
-            // 3 Kulvari Ciz
             players.forEach((p, idx) => {
                 const topY = idx * laneHeight;
                 const groundY = topY + laneHeight - 22;
 
-                // Kulvar ayirici cizgi
                 if (idx > 0) {
                     ctx.strokeStyle = '#334155';
                     ctx.lineWidth = 2;
@@ -672,7 +786,6 @@
                     ctx.stroke();
                 }
 
-                // Zemin cizgisi (golge yok)
                 ctx.strokeStyle = p.color;
                 ctx.lineWidth = 3;
                 ctx.beginPath();
@@ -680,14 +793,12 @@
                 ctx.lineTo(w, groundY);
                 ctx.stroke();
 
-                // Kulvar Etiketi (Sol Ust)
                 ctx.fillStyle = p.color;
                 ctx.font = currentControlMode === 'TV' ? 'bold 17px Fredoka, Arial, sans-serif' : 'bold 13px Fredoka, Arial, sans-serif';
                 ctx.textAlign = 'left';
                 ctx.textBaseline = 'alphabetic';
                 ctx.fillText(`${p.name} [${p.keyHint}]`, 14, topY + 34);
 
-                // TV Modunda Sag Uste Buyuk Kumanda Tus Rozeti Ciz
                 if (currentControlMode === 'TV') {
                     const tvNum = ['7', '9', '1'][idx];
                     ctx.fillStyle = '#0f172a';
@@ -703,7 +814,6 @@
                     ctx.fillText(tvNum, w - 38, topY + 45);
                 }
 
-                // Bitis Cizgisi (Ekrana yaklasinca gorunur)
                 const finishScreenX = playerScreenX + (TRACK_LENGTH - p.dist);
                 if (finishScreenX < w + 60 && finishScreenX > -60) {
                     ctx.fillStyle = '#fbbf24';
@@ -714,7 +824,6 @@
                     ctx.fillText('BITIS', finishScreenX - 6, topY + 18);
                 }
 
-                // Engelleri Ciz (golge yok)
                 ctx.fillStyle = '#f59e0b';
                 sharedObstacles.forEach((obs) => {
                     const obsScreenX = playerScreenX + (obs.x - p.dist);
@@ -728,7 +837,6 @@
                     }
                 });
 
-                // Oyuncu Karakterini Ciz (sade kutu, golge ve turbo alevi yok)
                 const pSize = 28;
                 const drawX = playerScreenX + pSize / 2;
                 const drawY = groundY + p.y - pSize / 2;
@@ -750,14 +858,12 @@
 
                 ctx.restore();
 
-                // Ust Mini Ilerleme Cubugundaki Oyuncu Noktasi
                 const progress = Math.min(1, Math.max(0, p.dist / TRACK_LENGTH));
                 const dotX = barMargin + progress * (barWidth - 8);
                 ctx.fillStyle = p.color;
                 ctx.fillRect(dotX - 4, 7, 8, 12);
             });
 
-            // Geri Sayim Yazisi (3, 2, 1, BASLA!)
             if (gameState === 'COUNTDOWN') {
                 const countNum = Math.ceil(countdownTimer / 0.8);
                 const text = countNum > 0 ? countNum.toString() : 'BASLA!';
@@ -778,7 +884,6 @@
             ctx.fill();
         }
 
-        // Ana Oyun Dongusu
         function gameLoop(timestamp) {
             if (!lastTimestamp) lastTimestamp = timestamp;
             const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
@@ -789,7 +894,6 @@
             requestAnimationFrame(gameLoop);
         }
 
-        // Ekran Boyutlandirma (Buyuk Ekran ve Akilli TV Korumali)
         function resizeCanvas() {
             const container = document.getElementById('game-stage');
             const topBar = document.getElementById('top-bar');
@@ -805,18 +909,471 @@
             const finalW = Math.max(320, Math.floor(rect.width > 10 ? rect.width : winW));
             const finalH = Math.max(240, Math.floor(rect.height > 10 ? rect.height : (winH - topH - footH)));
 
-            // Akilli TV GPU bellek tasmasini onlemek icin mantiksal piksel boyutu kullan
             canvas.width = finalW;
             canvas.height = finalH;
 
-            if (players && players.length > 0) {
+            if (players && players.length > 0 && activeGame === 'RUSH') {
                 draw();
             }
         }
 
         window.addEventListener('resize', resizeCanvas);
 
-        // Klavye / TV Kumanda Kontrolleri
+        // ==========================================
+        // 2. OYUN: NEON BARBIE (GIYDIRME & 3 JURI)
+        // ==========================================
+        const BARBIE_CATEGORIES = [
+            {
+                id: 'hair',
+                label: 'SAC',
+                items: [
+                    { name: 'Altin Sari Dalga', color: '#facc15', style: 'long', pts: 14 },
+                    { name: 'Pembe Prenses', color: '#f472b6', style: 'long', pts: 15 },
+                    { name: 'Kizil Yildiz', color: '#ef4444', style: 'ponytail', pts: 14 },
+                    { name: 'Gece Siyahi', color: '#1e293b', style: 'bob', pts: 13 },
+                    { name: 'Turkuaz Neon', color: '#22d3ee', style: 'ponytail', pts: 15 },
+                    { name: 'Mor Galaksi', color: '#a855f7', style: 'bob', pts: 14 }
+                ]
+            },
+            {
+                id: 'eyes',
+                label: 'GOZ',
+                items: [
+                    { name: 'Okyanus Mavisi', color: '#0284c7', pts: 10 },
+                    { name: 'Zumrut Yesili', color: '#10b981', pts: 11 },
+                    { name: 'Menekse Moru', color: '#9333ea', pts: 11 },
+                    { name: 'Kehribar Ela', color: '#d97706', pts: 10 },
+                    { name: 'Neon Pembe', color: '#ec4899', pts: 12 }
+                ]
+            },
+            {
+                id: 'top',
+                label: 'UST',
+                items: [
+                    { name: 'Yok (Elbise Icin)', color: 'none', style: 'none', pts: 0 },
+                    { name: 'Pembe Crop Top', color: '#ec4899', style: 'crop', pts: 15 },
+                    { name: 'Mavi Bluz', color: '#38bdf8', style: 'shirt', pts: 14 },
+                    { name: 'Altin Bustiyer', color: '#f59e0b', style: 'crop', pts: 16 },
+                    { name: 'Mor Ceketli Ust', color: '#a855f7', style: 'shirt', pts: 15 },
+                    { name: 'Beyaz Spor Ust', color: '#f8fafc', style: 'crop', pts: 13 }
+                ]
+            },
+            {
+                id: 'bottom',
+                label: 'ALT',
+                items: [
+                    { name: 'Yok (Elbise Icin)', color: 'none', style: 'none', pts: 0 },
+                    { name: 'Pembe Mini Etek', color: '#f472b6', style: 'skirt', pts: 15 },
+                    { name: 'Mavi Kot Pantolon', color: '#2563eb', style: 'pants', pts: 14 },
+                    { name: 'Siyah Deri Etek', color: '#1e293b', style: 'skirt', pts: 15 },
+                    { name: 'Turkuaz Sort', color: '#06b6d4', style: 'shorts', pts: 13 },
+                    { name: 'Altin Pileli Etek', color: '#eab308', style: 'skirt', pts: 16 }
+                ]
+            },
+            {
+                id: 'dress',
+                label: 'ELBISE',
+                items: [
+                    { name: 'Elbise Yok', color: 'none', style: 'none', pts: 0 },
+                    { name: 'Pembe Balo Elbisesi', color: '#ec4899', style: 'gown', pts: 30 },
+                    { name: 'Turkuaz Gece Elbisesi', color: '#06b6d4', style: 'gown', pts: 31 },
+                    { name: 'Mor Peri Elbisesi', color: '#9333ea', style: 'party', pts: 29 },
+                    { name: 'Altin Yildiz Elbise', color: '#f59e0b', style: 'party', pts: 32 },
+                    { name: 'Kirmizi Hali Elbise', color: '#e11d48', style: 'gown', pts: 31 }
+                ]
+            },
+            {
+                id: 'shoes',
+                label: 'AYAKKABI',
+                items: [
+                    { name: 'Pembe Topuklu', color: '#ec4899', pts: 12 },
+                    { name: 'Altin Sandalet', color: '#f59e0b', pts: 13 },
+                    { name: 'Beyaz Sneaker', color: '#f8fafc', pts: 11 },
+                    { name: 'Turkuaz Bot', color: '#06b6d4', pts: 12 },
+                    { name: 'Mor Platform', color: '#9333ea', pts: 13 }
+                ]
+            },
+            {
+                id: 'accessory',
+                label: 'TAKI',
+                items: [
+                    { name: 'Taki Yok', color: 'none', style: 'none', pts: 0 },
+                    { name: 'Prenses Taci', color: '#facc15', style: 'crown', pts: 14 },
+                    { name: 'Elmas Kolye', color: '#38bdf8', style: 'necklace', pts: 12 },
+                    { name: 'Pembe Kalp Tac', color: '#f472b6', style: 'crown', pts: 13 },
+                    { name: 'Altin Kolye', color: '#f59e0b', style: 'necklace', pts: 13 }
+                ]
+            },
+            {
+                id: 'bag',
+                label: 'CANTA',
+                items: [
+                    { name: 'Canta Yok', color: 'none', pts: 0 },
+                    { name: 'Pembe El Cantasi', color: '#ec4899', pts: 12 },
+                    { name: 'Altin Zincir Canta', color: '#f59e0b', pts: 13 },
+                    { name: 'Turkuaz Mini Canta', color: '#22d3ee', pts: 12 },
+                    { name: 'Mor Yildiz Canta', color: '#a855f7', pts: 13 }
+                ]
+            }
+        ];
+
+        let barbieInitialized = false;
+        let barbiePhase = 'DRESSING'; // 'DRESSING' veya 'JURY'
+        let barbieCurrentPlayer = 0; // 0, 1, 2
+        let barbieActiveCategory = 0; // 0..7
+        let barbieFocusedItem = 0;
+        let barbieOutfits = [];
+
+        function createDefaultOutfit(playerIdx) {
+            const presets = [
+                { hair: 0, eyes: 0, top: 1, bottom: 1, dress: 0, shoes: 0, accessory: 1, bag: 1 },
+                { hair: 1, eyes: 4, top: 0, bottom: 0, dress: 1, shoes: 1, accessory: 2, bag: 2 },
+                { hair: 4, eyes: 1, top: 2, bottom: 3, dress: 0, shoes: 3, accessory: 3, bag: 3 }
+            ];
+            return { ...presets[playerIdx] };
+        }
+
+        function initBarbieGame() {
+            barbieInitialized = true;
+            barbiePhase = 'DRESSING';
+            barbieCurrentPlayer = 0;
+            barbieActiveCategory = 0;
+            barbieFocusedItem = 0;
+            barbieOutfits = [
+                createDefaultOutfit(0),
+                createDefaultOutfit(1),
+                createDefaultOutfit(2)
+            ];
+
+            document.getElementById('barbie-jury-screen').classList.add('hidden');
+            updateBarbieControlHint();
+            renderBarbieUI();
+        }
+
+        function updateBarbieControlHint() {
+            const hintEl = document.getElementById('barbie-control-hint');
+            if (!hintEl) return;
+            if (currentControlMode === 'TV') {
+                hintEl.textContent = 'TV: YON TUSLARI + OK | [9] SONRAKI OYUNCU';
+            } else if (currentControlMode === 'PC') {
+                hintEl.textContent = 'PC: YON TUSLARI + ENTER VEYA TIKLA';
+            } else {
+                hintEl.textContent = 'MOBIL: KATEGORI VE KIYAFETE DOKUN';
+            }
+        }
+
+        function buildDollSVG(outfit) {
+            const hair = BARBIE_CATEGORIES[0].items[outfit.hair];
+            const eyes = BARBIE_CATEGORIES[1].items[outfit.eyes];
+            const top = BARBIE_CATEGORIES[2].items[outfit.top];
+            const bottom = BARBIE_CATEGORIES[3].items[outfit.bottom];
+            const dress = BARBIE_CATEGORIES[4].items[outfit.dress];
+            const shoes = BARBIE_CATEGORIES[5].items[outfit.shoes];
+            const acc = BARBIE_CATEGORIES[6].items[outfit.accessory];
+            const bag = BARBIE_CATEGORIES[7].items[outfit.bag];
+
+            let hairBack = '';
+            let hairFront = '';
+            if (hair.style === 'long') {
+                hairBack = `<rect x="64" y="24" width="72" height="92" rx="30" fill="${hair.color}"/>`;
+                hairFront = `<path d="M72 36 Q100 18 128 36 Q124 22 100 22 Q76 22 72 36 Z" fill="${hair.color}"/>`;
+            } else if (hair.style === 'ponytail') {
+                hairBack = `<circle cx="132" cy="34" r="18" fill="${hair.color}"/><path d="M132 34 Q152 62 138 96 Q124 72 132 34 Z" fill="${hair.color}"/>`;
+                hairFront = `<path d="M72 38 Q100 18 128 38 Q124 20 100 20 Q76 20 72 38 Z" fill="${hair.color}"/>`;
+            } else {
+                hairBack = `<rect x="66" y="22" width="68" height="58" rx="26" fill="${hair.color}"/>`;
+                hairFront = `<path d="M70 40 Q100 20 130 40 Q124 22 100 22 Q76 22 70 40 Z" fill="${hair.color}"/>`;
+            }
+
+            let clothingSVG = '';
+            if (dress.color !== 'none') {
+                if (dress.style === 'gown') {
+                    clothingSVG = `
+                        <path d="M84 74 L116 74 L120 106 L80 106 Z" fill="${dress.color}"/>
+                        <path d="M80 106 L120 106 L138 178 L62 178 Z" fill="${dress.color}"/>
+                    `;
+                } else {
+                    clothingSVG = `
+                        <path d="M84 74 L116 74 L120 106 L80 106 Z" fill="${dress.color}"/>
+                        <path d="M80 106 L120 106 L130 148 L70 148 Z" fill="${dress.color}"/>
+                    `;
+                }
+            } else {
+                const topColor = top.color !== 'none' ? top.color : '#f472b6';
+                const bottomColor = bottom.color !== 'none' ? bottom.color : '#38bdf8';
+
+                if (top.style === 'crop') {
+                    clothingSVG += `<rect x="84" y="74" width="32" height="22" rx="4" fill="${topColor}"/>`;
+                } else {
+                    clothingSVG += `<rect x="82" y="74" width="36" height="32" rx="5" fill="${topColor}"/>`;
+                }
+
+                if (bottom.style === 'pants') {
+                    clothingSVG += `
+                        <rect x="82" y="106" width="16" height="72" rx="4" fill="${bottomColor}"/>
+                        <rect x="102" y="106" width="16" height="72" rx="4" fill="${bottomColor}"/>
+                    `;
+                } else if (bottom.style === 'shorts') {
+                    clothingSVG += `
+                        <rect x="82" y="106" width="16" height="26" rx="4" fill="${bottomColor}"/>
+                        <rect x="102" y="106" width="16" height="26" rx="4" fill="${bottomColor}"/>
+                    `;
+                } else {
+                    clothingSVG += `<path d="M82 106 L118 106 L128 144 L72 144 Z" fill="${bottomColor}"/>`;
+                }
+            }
+
+            let accSVG = '';
+            if (acc.style === 'crown') {
+                accSVG = `<polygon points="86,22 93,10 100,20 107,10 114,22" fill="${acc.color}"/>`;
+            } else if (acc.style === 'necklace') {
+                accSVG = `<path d="M90 72 Q100 84 110 72" stroke="${acc.color}" stroke-width="3.5" fill="none"/><circle cx="100" cy="79" r="3.5" fill="${acc.color}"/>`;
+            }
+
+            let bagSVG = '';
+            if (bag.color !== 'none') {
+                bagSVG = `
+                    <path d="M132 112 Q138 102 144 112" stroke="${bag.color}" stroke-width="2.5" fill="none"/>
+                    <rect x="128" y="112" width="20" height="18" rx="4" fill="${bag.color}"/>
+                `;
+            }
+
+            return `
+                <svg viewBox="0 0 200 210" class="w-full h-full">
+                    ${hairBack}
+                    <!-- Boyun ve Govde -->
+                    <rect x="94" y="62" width="12" height="14" fill="#fed7aa"/>
+                    <rect x="84" y="74" width="32" height="34" rx="8" fill="#fed7aa"/>
+                    <!-- Kollar -->
+                    <rect x="72" y="76" width="10" height="46" rx="5" fill="#fed7aa"/>
+                    <rect x="118" y="76" width="10" height="46" rx="5" fill="#fed7aa"/>
+                    <!-- Bacaklar -->
+                    <rect x="85" y="108" width="12" height="72" rx="5" fill="#fed7aa"/>
+                    <rect x="103" y="108" width="12" height="72" rx="5" fill="#fed7aa"/>
+                    <!-- Ayakkabilar -->
+                    <rect x="83" y="176" width="16" height="12" rx="4" fill="${shoes.color}"/>
+                    <rect x="101" y="176" width="16" height="12" rx="4" fill="${shoes.color}"/>
+                    <!-- Kiyafetler -->
+                    ${clothingSVG}
+                    <!-- Kafa ve Yuz -->
+                    <circle cx="100" cy="44" r="20" fill="#fed7aa"/>
+                    ${hairFront}
+                    ${accSVG}
+                    <!-- Gozler ve Dudak -->
+                    <circle cx="93" cy="43" r="3" fill="${eyes.color}"/>
+                    <circle cx="107" cy="43" r="3" fill="${eyes.color}"/>
+                    <path d="M95 53 Q100 57 105 53" stroke="#e11d48" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Canta -->
+                    ${bagSVG}
+                </svg>
+            `;
+        }
+
+        function renderBarbieUI() {
+            const playerColors = [
+                { badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40', name: '1. OYUNCU' },
+                { badge: 'bg-rose-500/20 text-rose-300 border-rose-500/40', name: '2. OYUNCU' },
+                { badge: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40', name: '3. OYUNCU' }
+            ];
+
+            const pInfo = playerColors[barbieCurrentPlayer];
+            const turnBadge = document.getElementById('barbie-turn-badge');
+            turnBadge.className = `px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold border ${pInfo.badge}`;
+            turnBadge.textContent = `${pInfo.name} GIYINIYOR`;
+
+            document.getElementById('barbie-step-counter').textContent = `${barbieCurrentPlayer + 1} / 3 OYUNCU`;
+
+            const doneBtn = document.getElementById('barbie-done-btn');
+            doneBtn.textContent = barbieCurrentPlayer < 2 ? 'HAZIR! SONRAKI OYUNCUYA GEC' : 'HAZIR! 3 JURI PUANLAMASINA GEC';
+
+            const currentOutfit = barbieOutfits[barbieCurrentPlayer];
+            document.getElementById('barbie-doll-container').innerHTML = buildDollSVG(currentOutfit);
+
+            // Kategori Sekmeleri
+            const tabsEl = document.getElementById('barbie-category-tabs');
+            tabsEl.innerHTML = '';
+            BARBIE_CATEGORIES.forEach((cat, idx) => {
+                const isActive = idx === barbieActiveCategory;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isActive
+                    ? 'py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold bg-pink-500 text-white shadow'
+                    : 'py-1.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold bg-slate-900 text-slate-300 border border-slate-800 hover:border-pink-500/50';
+                btn.textContent = cat.label;
+                btn.onclick = () => {
+                    barbieActiveCategory = idx;
+                    barbieFocusedItem = 0;
+                    sfx.playSelect();
+                    renderBarbieUI();
+                };
+                tabsEl.appendChild(btn);
+            });
+
+            // Secili Kategorinin Kiyafet Listesi
+            const gridEl = document.getElementById('barbie-items-grid');
+            gridEl.innerHTML = '';
+            const activeCat = BARBIE_CATEGORIES[barbieActiveCategory];
+            const selectedIndex = currentOutfit[activeCat.id];
+
+            activeCat.items.forEach((item, idx) => {
+                const isSelected = idx === selectedIndex;
+                const isFocused = idx === barbieFocusedItem;
+
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = `p-2.5 rounded-2xl border-2 flex flex-col items-center justify-center text-center transition ${
+                    isSelected
+                        ? 'bg-pink-950/60 border-pink-400 text-white shadow-lg'
+                        : 'bg-slate-900 border-slate-800 text-slate-200 hover:border-slate-600'
+                } ${isFocused ? 'tv-focused' : ''}`;
+
+                const swatchColor = item.color === 'none' ? '#334155' : item.color;
+                card.innerHTML = `
+                    <span class="w-8 h-8 rounded-full border-2 border-white/40 mb-1.5 inline-block" style="background-color: ${swatchColor};"></span>
+                    <span class="text-xs font-extrabold leading-tight">${item.name}</span>
+                    <span class="text-[10px] text-amber-300 font-bold mt-0.5">+${item.pts} STIL PUANI</span>
+                `;
+
+                card.onclick = () => {
+                    selectBarbieItem(idx);
+                };
+
+                gridEl.appendChild(card);
+            });
+        }
+
+        function selectBarbieItem(itemIdx) {
+            const cat = BARBIE_CATEGORIES[barbieActiveCategory];
+            const outfit = barbieOutfits[barbieCurrentPlayer];
+            outfit[cat.id] = itemIdx;
+            barbieFocusedItem = itemIdx;
+
+            // Elbise secilirse ust/alt sifirlansin; ust veya alt secilirse elbise sifirlansin
+            if (cat.id === 'dress' && itemIdx > 0) {
+                outfit.top = 0;
+                outfit.bottom = 0;
+            } else if ((cat.id === 'top' || cat.id === 'bottom') && itemIdx > 0) {
+                outfit.dress = 0;
+                if (cat.id === 'top' && outfit.bottom === 0) outfit.bottom = 1;
+                if (cat.id === 'bottom' && outfit.top === 0) outfit.top = 1;
+            }
+
+            sfx.playSelect();
+            renderBarbieUI();
+        }
+
+        function randomizeCurrentBarbie() {
+            const useDress = Math.random() > 0.5;
+            const o = {
+                hair: Math.floor(Math.random() * BARBIE_CATEGORIES[0].items.length),
+                eyes: Math.floor(Math.random() * BARBIE_CATEGORIES[1].items.length),
+                top: useDress ? 0 : 1 + Math.floor(Math.random() * (BARBIE_CATEGORIES[2].items.length - 1)),
+                bottom: useDress ? 0 : 1 + Math.floor(Math.random() * (BARBIE_CATEGORIES[3].items.length - 1)),
+                dress: useDress ? 1 + Math.floor(Math.random() * (BARBIE_CATEGORIES[4].items.length - 1)) : 0,
+                shoes: Math.floor(Math.random() * BARBIE_CATEGORIES[5].items.length),
+                accessory: Math.floor(Math.random() * BARBIE_CATEGORIES[6].items.length),
+                bag: Math.floor(Math.random() * BARBIE_CATEGORIES[7].items.length)
+            };
+            barbieOutfits[barbieCurrentPlayer] = o;
+            sfx.playSelect();
+            renderBarbieUI();
+        }
+
+        function advanceBarbieTurn() {
+            sfx.playSelect();
+            if (barbieCurrentPlayer < 2) {
+                barbieCurrentPlayer += 1;
+                barbieActiveCategory = 0;
+                barbieFocusedItem = 0;
+                renderBarbieUI();
+            } else {
+                startBarbieJuryShow();
+            }
+        }
+
+        function calculateJuryScores(outfit) {
+            let base = 0;
+            BARBIE_CATEGORIES.forEach(cat => {
+                base += cat.items[outfit[cat.id]].pts;
+            });
+
+            // 3 Juri uyesi farkli kriterlere gore 1-10 arasi puan verir
+            const j1 = Math.min(10, Math.max(6, Math.round(base / 10) + (outfit.accessory > 0 ? 1 : 0)));
+            const j2 = Math.min(10, Math.max(6, Math.round(base / 10) + (outfit.bag > 0 ? 1 : 0)));
+            const j3 = Math.min(10, Math.max(6, Math.round((base + Math.floor(Math.random() * 14)) / 10)));
+
+            return {
+                j1,
+                j2,
+                j3,
+                total: j1 + j2 + j3
+            };
+        }
+
+        function startBarbieJuryShow() {
+            barbiePhase = 'JURY';
+            const juryScreen = document.getElementById('barbie-jury-screen');
+            juryScreen.classList.remove('hidden');
+
+            const results = barbieOutfits.map((outfit, idx) => ({
+                playerIdx: idx,
+                name: `${idx + 1}. OYUNCU`,
+                colorClass: ['text-cyan-400', 'text-rose-400', 'text-emerald-400'][idx],
+                borderClass: ['border-cyan-500/50', 'border-rose-500/50', 'border-emerald-500/50'][idx],
+                outfit,
+                scores: calculateJuryScores(outfit)
+            }));
+
+            let best = results[0];
+            results.forEach(r => {
+                if (r.scores.total > best.scores.total) best = r;
+            });
+
+            const podiumEl = document.getElementById('barbie-podium-cards');
+            podiumEl.innerHTML = '';
+
+            results.forEach(res => {
+                const isChamp = res.playerIdx === best.playerIdx;
+                const card = document.createElement('div');
+                card.className = `bg-slate-900 border-2 ${isChamp ? 'border-amber-400 shadow-xl' : res.borderClass} rounded-2xl p-2 sm:p-3 flex flex-col items-center text-center`;
+                card.innerHTML = `
+                    <div class="text-xs sm:text-sm font-extrabold ${res.colorClass} mb-1">
+                        ${res.name} ${isChamp ? '👑' : ''}
+                    </div>
+                    <div class="w-24 h-28 sm:w-32 sm:h-36 bg-slate-950 rounded-xl p-1 mb-2">
+                        ${buildDollSVG(res.outfit)}
+                    </div>
+                    <div class="w-full space-y-0.5 text-[11px] font-bold bg-slate-950 rounded-xl p-1.5">
+                        <div class="flex justify-between text-cyan-300"><span>Luna:</span><span>${res.scores.j1}/10</span></div>
+                        <div class="flex justify-between text-pink-300"><span>Stella:</span><span>${res.scores.j2}/10</span></div>
+                        <div class="flex justify-between text-amber-300"><span>Nova:</span><span>${res.scores.j3}/10</span></div>
+                        <div class="border-t border-slate-800 pt-1 mt-1 flex justify-between text-white font-extrabold text-xs">
+                            <span>TOPLAM:</span><span>${res.scores.total}/30</span>
+                        </div>
+                    </div>
+                `;
+                podiumEl.appendChild(card);
+            });
+
+            document.getElementById('barbie-winner-title').textContent = `MODA SAMPIYONU: ${best.name} (${best.scores.total} PUAN)!`;
+            const warnEl = document.getElementById('barbie-round-warning');
+            warnEl.classList.remove('hidden');
+            sfx.playWin();
+            sfx.speakWarning('Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir');
+        }
+
+        document.getElementById('barbie-random-btn').addEventListener('click', randomizeCurrentBarbie);
+        document.getElementById('barbie-done-btn').addEventListener('click', advanceBarbieTurn);
+        document.getElementById('barbie-play-again-btn').addEventListener('click', () => {
+            try {
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            } catch (e) {}
+            initBarbieGame();
+        });
+
+        // ==========================================
+        // KLAVYE VE TV KUMANDA KONTROLLERI
+        // ==========================================
         window.addEventListener('keydown', (e) => {
             if (e.repeat) return;
 
@@ -824,9 +1381,77 @@
             const code = e.code || '';
             const keyCode = e.keyCode || 0;
 
-            // Menu veya Oyun Sonu ekraninda TV kumanda yon tuslari + OK/Enter destegi
+            // NEON BARBIE KLAVYE / TV KUMANDA KONTROLU
+            if (activeGame === 'BARBIE') {
+                if (barbiePhase === 'JURY') {
+                    if (key === 'enter' || key === 'ok' || keyCode === 13 || keyCode === 23 || key === '0') {
+                        e.preventDefault();
+                        initBarbieGame();
+                    }
+                    return;
+                }
+
+                const catItems = BARBIE_CATEGORIES[barbieActiveCategory].items;
+
+                // Kategori degistirme: Q / E veya 7 / 1
+                if (key === 'q' || key === '7' || keyCode === 55 || keyCode === 103) {
+                    e.preventDefault();
+                    barbieActiveCategory = (barbieActiveCategory - 1 + BARBIE_CATEGORIES.length) % BARBIE_CATEGORIES.length;
+                    barbieFocusedItem = 0;
+                    sfx.playSelect();
+                    renderBarbieUI();
+                    return;
+                }
+                if (key === 'e' || key === '1' || keyCode === 49 || keyCode === 97) {
+                    e.preventDefault();
+                    barbieActiveCategory = (barbieActiveCategory + 1) % BARBIE_CATEGORIES.length;
+                    barbieFocusedItem = 0;
+                    sfx.playSelect();
+                    renderBarbieUI();
+                    return;
+                }
+
+                // Kiyafet secimi: Yon tuslari + Enter/OK
+                if (key === 'arrowright' || keyCode === 39) {
+                    e.preventDefault();
+                    barbieFocusedItem = (barbieFocusedItem + 1) % catItems.length;
+                    renderBarbieUI();
+                    return;
+                }
+                if (key === 'arrowleft' || keyCode === 37) {
+                    e.preventDefault();
+                    barbieFocusedItem = (barbieFocusedItem - 1 + catItems.length) % catItems.length;
+                    renderBarbieUI();
+                    return;
+                }
+                if (key === 'arrowdown' || keyCode === 40) {
+                    e.preventDefault();
+                    barbieFocusedItem = (barbieFocusedItem + 2) % catItems.length;
+                    renderBarbieUI();
+                    return;
+                }
+                if (key === 'arrowup' || keyCode === 38) {
+                    e.preventDefault();
+                    barbieFocusedItem = (barbieFocusedItem - 2 + catItems.length) % catItems.length;
+                    renderBarbieUI();
+                    return;
+                }
+                if (key === 'enter' || key === 'ok' || key === 'select' || keyCode === 13 || keyCode === 23 || code === 'Space') {
+                    e.preventDefault();
+                    selectBarbieItem(barbieFocusedItem);
+                    return;
+                }
+                // Sonraki oyuncuya gecis: 9 veya 0
+                if (key === '9' || key === '0' || keyCode === 57 || keyCode === 48) {
+                    e.preventDefault();
+                    advanceBarbieTurn();
+                    return;
+                }
+                return;
+            }
+
+            // NEON RUSH MENU VE OYUN KONTROLLERI
             if (gameState === 'MENU' || gameState === 'GAMEOVER') {
-                // 0 tusuna basilirsa direkt TV Modunu secip oyunu baslat
                 if (key === '0' || code === 'Digit0' || code === 'Numpad0' || keyCode === 48 || keyCode === 96) {
                     e.preventDefault();
                     setControlMode('TV');
@@ -834,7 +1459,6 @@
                     return;
                 }
 
-                // Kumanda yon tuslari ile butonlar arasi gezinme
                 if (key === 'arrowleft' || keyCode === 37) {
                     e.preventDefault();
                     focusedMenuIndex = (focusedMenuIndex - 1 + menuButtons.length) % menuButtons.length;
@@ -860,7 +1484,6 @@
                     return;
                 }
 
-                // OK / Enter / Space ile secili butona bas
                 if (key === 'enter' || key === 'ok' || key === 'select' || keyCode === 13 || keyCode === 23 || code === 'Space' || key === ' ') {
                     e.preventDefault();
                     if (focusedMenuIndex === 0) {
@@ -882,7 +1505,6 @@
                 }
             }
 
-            // 1. TV MODU: Sadece 7 (1. Oyuncu), 9 (2. Oyuncu), 1 (3. Oyuncu) calisir!
             if (currentControlMode === 'TV') {
                 if (key === '7' || code === 'Digit7' || code === 'Numpad7' || keyCode === 55 || keyCode === 103) {
                     e.preventDefault();
@@ -897,7 +1519,6 @@
                 return;
             }
 
-            // 2. PC MODU: Sadece Q (1. Oyuncu), Space (2. Oyuncu), P/Enter/Sag Ok (3. Oyuncu) calisir!
             if (currentControlMode === 'PC') {
                 if (key === 'q' || keyCode === 81) {
                     e.preventDefault();
@@ -913,7 +1534,6 @@
             }
         });
 
-        // Coklu Dokunmatik (Multi-Touch) Mobil Butonlar
         [0, 1, 2].forEach(playerIdx => {
             const btn = document.getElementById(`btn-p${playerIdx}`);
             if (!btn) return;
@@ -929,7 +1549,6 @@
             });
         });
 
-        // Mod Secim Butonlari
         document.getElementById('select-mode-pc').addEventListener('click', () => setControlMode('PC'));
         document.getElementById('select-mode-tv').addEventListener('click', () => setControlMode('TV'));
         document.getElementById('select-mode-mobile').addEventListener('click', () => setControlMode('MOBILE'));
@@ -940,11 +1559,14 @@
             setControlMode(next);
         });
 
-        // Baslat / Yenile / Ses Butonlari
         startBtn.addEventListener('click', startNewRound);
 
         restartTopBtn.addEventListener('click', () => {
-            startNewRound();
+            if (activeGame === 'RUSH') {
+                startNewRound();
+            } else {
+                initBarbieGame();
+            }
         });
 
         soundToggleBtn.addEventListener('click', () => {
@@ -956,7 +1578,6 @@
             if (sfx.enabled) sfx.init();
         });
 
-        // Baslangic Kurulumu
         window.onload = function () {
             resetRace();
             setControlMode(currentControlMode);
