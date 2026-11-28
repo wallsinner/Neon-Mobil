@@ -54,26 +54,16 @@
             height: 100%;
         }
         .touch-btn {
-            transition: transform 0.08s ease, filter 0.08s ease;
-            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45), 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: transform 0.08s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
         }
         .touch-btn:active, .touch-btn.pressed {
-            transform: translateY(4px) scale(0.97);
-            filter: brightness(1.2);
+            transform: translateY(3px);
             box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
         }
         .tv-focused {
             outline: 4px solid #facc15 !important;
-            outline-offset: 3px;
-            box-shadow: 0 0 24px rgba(250, 204, 21, 0.85) !important;
-            transform: scale(1.04);
-        }
-        @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.03); }
-        }
-        .animate-pulse-slow {
-            animation: pulseGlow 2s infinite ease-in-out;
+            outline-offset: 2px;
         }
     </style>
 </head>
@@ -451,22 +441,7 @@
         let countdownTimer = 0;
         let players = [];
         let sharedObstacles = [];
-        let particles = [];
-        let stars = [];
         let lastTimestamp = 0;
-
-        // Arka plan yildizlari
-        function initStars() {
-            stars = [];
-            for (let i = 0; i < 45; i++) {
-                stars.push({
-                    x: Math.random(),
-                    y: Math.random(),
-                    size: 1 + Math.random() * 2,
-                    speed: 0.02 + Math.random() * 0.05
-                });
-            }
-        }
 
         // Adil Engel Parkuru Olustur (3 oyuncu icin ayni dizilim)
         function generateTrackObstacles() {
@@ -487,7 +462,6 @@
         // Yarisi Sifirla
         function resetRace() {
             generateTrackObstacles();
-            particles = [];
             players = PLAYER_CONFIGS.map(cfg => ({
                 ...cfg,
                 dist: 0,
@@ -503,23 +477,6 @@
             }));
         }
 
-        // Parcacik Efekti Uret
-        function spawnParticles(screenX, screenY, color, count = 12) {
-            for (let i = 0; i < count; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const speed = 70 + Math.random() * 190;
-                particles.push({
-                    x: screenX,
-                    y: screenY,
-                    vx: Math.cos(angle) * speed,
-                    vy: Math.sin(angle) * speed - 60,
-                    life: 0.45 + Math.random() * 0.25,
-                    color,
-                    size: 3 + Math.random() * 3.5
-                });
-            }
-        }
-
         // Oyuncu Aksiyonu (Zipla veya Havadayken Turbo Inis)
         function triggerPlayerAction(playerIdx) {
             const btn = document.getElementById(`btn-p${playerIdx}`);
@@ -532,17 +489,12 @@
             const p = players[playerIdx];
             if (!p) return;
 
-            const laneHeight = canvas.height / 3;
-            const groundY = (playerIdx + 1) * laneHeight - 22;
-            const screenX = Math.max(65, canvas.width * 0.16) + 14;
-
             if (p.isGrounded) {
                 p.vy = JUMP_VELOCITY;
                 p.isGrounded = false;
                 p.canSlam = true;
                 p.slamming = false;
                 sfx.playJump(playerIdx);
-                spawnParticles(screenX, groundY, p.color, 8);
             } else if (p.canSlam && !p.slamming) {
                 p.vy = SLAM_VELOCITY;
                 p.slamming = true;
@@ -596,22 +548,6 @@
 
         // Fizik ve Mantik Guncellemesi
         function update(dt) {
-            // Yildiz kaymasi
-            stars.forEach(s => {
-                s.x -= s.speed * dt;
-                if (s.x < 0) s.x = 1;
-            });
-
-            // Parcacik guncellemesi
-            for (let i = particles.length - 1; i >= 0; i--) {
-                const pt = particles[i];
-                pt.x += pt.vx * dt;
-                pt.y += pt.vy * dt;
-                pt.vy += 450 * dt;
-                pt.life -= dt;
-                if (pt.life <= 0) particles.splice(i, 1);
-            }
-
             if (gameState === 'COUNTDOWN') {
                 countdownTimer -= dt;
                 if (countdownTimer <= 0) {
@@ -623,12 +559,8 @@
 
             if (gameState !== 'PLAYING') return;
 
-            const laneHeight = canvas.height / 3;
-            const playerScreenX = Math.max(65, canvas.width * 0.16);
-
             for (let i = 0; i < players.length; i++) {
                 const p = players[i];
-                const groundY = (i + 1) * laneHeight - 22;
 
                 if (p.boostTimer > 0) p.boostTimer -= dt;
                 if (p.stunTimer > 0) p.stunTimer -= dt;
@@ -655,7 +587,6 @@
                         if (p.slamming) {
                             p.slamming = false;
                             p.boostTimer = 0.65; // Turbo hiz odulu
-                            spawnParticles(playerScreenX + 14, groundY, '#fbbf24', 16);
                         }
                     }
                 }
@@ -676,7 +607,6 @@
                             p.stunTimer = 0.7;
                             p.boostTimer = 0;
                             sfx.playHit();
-                            spawnParticles(playerScreenX + 14, groundY + p.y - 14, '#ef4444', 15);
                         }
                     }
                 }
@@ -689,7 +619,7 @@
             }
         }
 
-        // Cizim Fonksiyonu (Tum TV ve Mobil tarayicilarla tam uyumlu)
+        // Cizim Fonksiyonu (Dusuk grafikli, akici ve tum TV/Mobil tarayicilarla uyumlu)
         function drawRoundedBox(x, y, width, height, radius) {
             const r = Math.min(radius, width / 2, height / 2);
             ctx.beginPath();
@@ -710,22 +640,9 @@
             const h = canvas.height;
             if (w <= 0 || h <= 0) return;
 
-            ctx.clearRect(0, 0, w, h);
-
-            // Arka plan gradyani
-            const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
-            bgGrad.addColorStop(0, '#090d16');
-            bgGrad.addColorStop(1, '#111827');
-            ctx.fillStyle = bgGrad;
+            // Duz koyu arka plan (gradyan ve yildiz yok)
+            ctx.fillStyle = '#090d16';
             ctx.fillRect(0, 0, w, h);
-
-            // Yildizlar
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
-            stars.forEach(s => {
-                ctx.beginPath();
-                ctx.arc(s.x * w, s.y * h, s.size, 0, Math.PI * 2);
-                ctx.fill();
-            });
 
             const laneHeight = h / 3;
             const playerScreenX = Math.max(65, w * 0.16);
@@ -733,9 +650,8 @@
             // Ustte Mini Ilerleme Cubugu (Yaris Haritasi)
             const barMargin = 16;
             const barWidth = Math.max(100, w - barMargin * 2);
-            ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
-            drawRoundedBox(barMargin, 8, barWidth, 10, 5);
-            ctx.fill();
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(barMargin, 8, barWidth, 10);
 
             // Bitis bayragi ikonu (Mini harita sonu)
             ctx.fillStyle = '#fbbf24';
@@ -746,13 +662,9 @@
                 const topY = idx * laneHeight;
                 const groundY = topY + laneHeight - 22;
 
-                // Kulvar arka plan tonu
-                ctx.fillStyle = p.laneBg;
-                ctx.fillRect(0, topY, w, laneHeight);
-
                 // Kulvar ayirici cizgi
                 if (idx > 0) {
-                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
+                    ctx.strokeStyle = '#334155';
                     ctx.lineWidth = 2;
                     ctx.beginPath();
                     ctx.moveTo(0, topY);
@@ -760,27 +672,13 @@
                     ctx.stroke();
                 }
 
-                // Zemin cizgisi
+                // Zemin cizgisi (golge yok)
                 ctx.strokeStyle = p.color;
-                ctx.shadowColor = p.glow;
-                ctx.shadowBlur = 8;
                 ctx.lineWidth = 3;
                 ctx.beginPath();
                 ctx.moveTo(0, groundY);
                 ctx.lineTo(w, groundY);
                 ctx.stroke();
-                ctx.shadowBlur = 0;
-
-                // Zeminde kayan hiz cizgileri
-                ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-                ctx.lineWidth = 2;
-                const dashOffset = -(p.dist % 80);
-                for (let gx = dashOffset; gx < w; gx += 80) {
-                    ctx.beginPath();
-                    ctx.moveTo(gx, groundY + 8);
-                    ctx.lineTo(gx + 32, groundY + 8);
-                    ctx.stroke();
-                }
 
                 // Kulvar Etiketi (Sol Ust)
                 ctx.fillStyle = p.color;
@@ -792,47 +690,35 @@
                 // TV Modunda Sag Uste Buyuk Kumanda Tus Rozeti Ciz
                 if (currentControlMode === 'TV') {
                     const tvNum = ['7', '9', '1'][idx];
-                    ctx.save();
-                    ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                    ctx.fillStyle = '#0f172a';
                     ctx.strokeStyle = p.color;
-                    ctx.lineWidth = 2.5;
-                    drawRoundedBox(w - 60, topY + 22, 44, 44, 10);
-                    ctx.fill();
-                    ctx.stroke();
+                    ctx.lineWidth = 2;
+                    ctx.fillRect(w - 60, topY + 22, 44, 44);
+                    ctx.strokeRect(w - 60, topY + 22, 44, 44);
 
                     ctx.fillStyle = p.color;
                     ctx.font = 'bold 24px Fredoka, Arial, sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
                     ctx.fillText(tvNum, w - 38, topY + 45);
-                    ctx.restore();
                 }
 
                 // Bitis Cizgisi (Ekrana yaklasinca gorunur)
                 const finishScreenX = playerScreenX + (TRACK_LENGTH - p.dist);
                 if (finishScreenX < w + 60 && finishScreenX > -60) {
-                    const checkerSize = 10;
-                    for (let cy = topY + 22; cy < groundY; cy += checkerSize) {
-                        for (let cx = 0; cx < 20; cx += checkerSize) {
-                            const isWhite = ((Math.floor(cy / checkerSize) + Math.floor(cx / checkerSize)) % 2 === 0);
-                            ctx.fillStyle = isWhite ? '#ffffff' : '#0f172a';
-                            ctx.fillRect(finishScreenX + cx, cy, checkerSize, checkerSize);
-                        }
-                    }
                     ctx.fillStyle = '#fbbf24';
+                    ctx.fillRect(finishScreenX, topY + 22, 10, groundY - (topY + 22));
                     ctx.font = 'bold 12px Fredoka, Arial, sans-serif';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'alphabetic';
                     ctx.fillText('BITIS', finishScreenX - 6, topY + 18);
                 }
 
-                // Engelleri Ciz
+                // Engelleri Ciz (golge yok)
+                ctx.fillStyle = '#f59e0b';
                 sharedObstacles.forEach((obs) => {
                     const obsScreenX = playerScreenX + (obs.x - p.dist);
                     if (obsScreenX < -60 || obsScreenX > w + 60) return;
-
-                    ctx.save();
-                    ctx.fillStyle = '#f59e0b';
-                    ctx.shadowColor = 'rgba(245, 158, 11, 0.6)';
-                    ctx.shadowBlur = 10;
 
                     if (obs.type === 'double') {
                         drawSpike(obsScreenX, groundY, obs.w / 2, obs.h);
@@ -840,10 +726,9 @@
                     } else {
                         drawSpike(obsScreenX, groundY, obs.w, obs.h);
                     }
-                    ctx.restore();
                 });
 
-                // Oyuncu Karakterini Ciz (Neon Kup Yarisci)
+                // Oyuncu Karakterini Ciz (sade kutu, golge ve turbo alevi yok)
                 const pSize = 28;
                 const drawX = playerScreenX + pSize / 2;
                 const drawY = groundY + p.y - pSize / 2;
@@ -856,37 +741,12 @@
                     ctx.globalAlpha = 0.45;
                 }
 
-                // Turbo alevi
-                if (p.boostTimer > 0) {
-                    ctx.fillStyle = '#fbbf24';
-                    ctx.beginPath();
-                    ctx.moveTo(-pSize / 2, -8);
-                    ctx.lineTo(-pSize / 2 - 18 - Math.random() * 10, 0);
-                    ctx.lineTo(-pSize / 2, 8);
-                    ctx.closePath();
-                    ctx.fill();
-                }
-
-                // Ana govde
                 ctx.fillStyle = p.color;
-                ctx.shadowColor = p.glow;
-                ctx.shadowBlur = p.boostTimer > 0 ? 20 : 12;
-                drawRoundedBox(-pSize / 2, -pSize / 2, pSize, pSize, 7);
-                ctx.fill();
+                ctx.fillRect(-pSize / 2, -pSize / 2, pSize, pSize);
 
-                // Sevimli yarisci gozleri
-                ctx.shadowBlur = 0;
                 ctx.fillStyle = '#0f172a';
-                ctx.beginPath();
-                ctx.arc(5, -4, 3.5, 0, Math.PI * 2);
-                ctx.arc(5, 5, 3.5, 0, Math.PI * 2);
-                ctx.fill();
-
-                ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.arc(6, -5, 1.3, 0, Math.PI * 2);
-                ctx.arc(6, 4, 1.3, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.fillRect(4, -5, 4, 4);
+                ctx.fillRect(4, 2, 4, 4);
 
                 ctx.restore();
 
@@ -894,38 +754,18 @@
                 const progress = Math.min(1, Math.max(0, p.dist / TRACK_LENGTH));
                 const dotX = barMargin + progress * (barWidth - 8);
                 ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.arc(dotX, 13, 6, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.strokeStyle = '#0f172a';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-            });
-
-            // Parcaciklari Ciz
-            particles.forEach(pt => {
-                ctx.save();
-                ctx.globalAlpha = Math.max(0, pt.life);
-                ctx.fillStyle = pt.color;
-                ctx.beginPath();
-                ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                ctx.fillRect(dotX - 4, 7, 8, 12);
             });
 
             // Geri Sayim Yazisi (3, 2, 1, BASLA!)
             if (gameState === 'COUNTDOWN') {
                 const countNum = Math.ceil(countdownTimer / 0.8);
                 const text = countNum > 0 ? countNum.toString() : 'BASLA!';
-                ctx.save();
                 ctx.fillStyle = '#ffffff';
-                ctx.shadowColor = 'rgba(34, 211, 238, 0.8)';
-                ctx.shadowBlur = 24;
-                ctx.font = 'bold 76px Fredoka, Arial, sans-serif';
+                ctx.font = 'bold 72px Fredoka, Arial, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(text, w / 2, h / 2);
-                ctx.restore();
             }
         }
 
@@ -1118,7 +958,6 @@
 
         // Baslangic Kurulumu
         window.onload = function () {
-            initStars();
             resetRace();
             setControlMode(currentControlMode);
             updateMenuFocusVisual();
