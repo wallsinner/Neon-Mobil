@@ -143,6 +143,42 @@
             letter-spacing: 0.05em;
         }
 
+
+        /* ÜSTTE AKAN MACERA ALTYAZISI */
+        .feed-story-caption {
+            position: absolute;
+            top: 58px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(88%, 620px);
+            z-index: 18;
+            padding: 11px 16px;
+            border: 1px solid rgba(255,255,255,.35);
+            border-radius: 16px;
+            background: rgba(2,6,23,.78);
+            backdrop-filter: blur(12px);
+            color: #fff;
+            text-align: center;
+            font-size: clamp(14px, 3.5vw, 20px);
+            line-height: 1.35;
+            font-weight: 900;
+            text-shadow: 0 2px 8px #000;
+            box-shadow: 0 8px 28px rgba(0,0,0,.35);
+            animation: storyCaptionIn .35s ease-out;
+            pointer-events: none;
+        }
+        .feed-story-caption small {
+            display: block;
+            margin-top: 4px;
+            color: #67e8f9;
+            font-size: 10px;
+            letter-spacing: .12em;
+        }
+        @keyframes storyCaptionIn {
+            from { opacity: 0; transform: translate(-50%,-10px) scale(.96); }
+            to { opacity: 1; transform: translate(-50%,0) scale(1); }
+        }
+
         /* Sağdaki aksiyon butonları */
         .feed-actions {
             position: absolute;
@@ -1673,6 +1709,20 @@
                 ]
             },
             {
+                title: 'Geleceğin Askerleri: Son Görev',
+                caption: '🛡️ <span class="highlight">SON GÖREV!</span> Ekip gizemli üsse ulaşıyor. Bilim kurgu tarzı enerji ekipmanlarıyla robot rakipleri etkisiz hale getirip herkesi güvenli bölgeye çıkarıyor!',
+                duration: 360,
+                type: 'action',
+                scene: 'military',
+                tags: ['#asker', '#macera', '#bilimkurgu'],
+                likes: 68400, comments: 1700, shares: 920,
+                commentsList: [
+                    { user: 'oyuncu_kaan', text: 'Karakter animasyonları çok iyi olmuş!', likes: 310 },
+                    { user: 'filmsever', text: 'Devam bölümü gelsin 🔥', likes: 240 },
+                    { user: 'neonfan', text: 'Robotların kaybolma efekti harika', likes: 180 }
+                ]
+            },
+            {
                 title: 'Uzaydan Gelen Sinyal',
                 caption: '📡 <span class="highlight">UZAYDAN</span> gelen gizemli sinyal! Bilim insanları çözmeye çalışıyor...',
                 duration: 510,
@@ -1710,6 +1760,7 @@
                 item.dataset.idx = idx;
                 item.innerHTML = `
                     <canvas class="feed-canvas" data-feed-idx="${idx}"></canvas>
+                    <div class="feed-story-caption" data-story-caption="${idx}">MACERA BAŞLIYOR<small>NEON MOBILE • HİKÂYE</small></div>
 
                     <div class="feed-index-badge">VİDEO ${idx + 1} / ${FEED_VIDEOS.length}</div>
 
@@ -1853,6 +1904,111 @@
         // ==========================================
         // VİDEO SAHNESİ ÇİZİMİ (Canvas ile simülasyon)
         // ==========================================
+
+        // Basit çizgi-film karakteri: yürüyüş, kol/bacak salınımı ve farklı kostümler.
+        function drawStoryPerson(ctx2, x, floorY, scale, time, outfit, phase = 0, fallen = false) {
+            const walk = Math.sin(time * 0.006 + phase);
+            const bob = fallen ? 0 : Math.abs(Math.sin(time * 0.006 + phase)) * 3 * scale;
+            ctx2.save();
+            ctx2.translate(x, floorY - bob);
+            ctx2.scale(scale, scale);
+            if (fallen) ctx2.rotate(-1.15);
+            // Gölge
+            ctx2.fillStyle = 'rgba(0,0,0,.35)';
+            ctx2.beginPath(); ctx2.ellipse(0, 2, 19, 5, 0, 0, Math.PI * 2); ctx2.fill();
+            // Bacaklar
+            ctx2.strokeStyle = outfit.pants || '#263449';
+            ctx2.lineWidth = 7; ctx2.lineCap = 'round';
+            ctx2.beginPath(); ctx2.moveTo(-5, -24); ctx2.lineTo(-7 + walk * 8, -4); ctx2.stroke();
+            ctx2.beginPath(); ctx2.moveTo(5, -24); ctx2.lineTo(7 - walk * 8, -4); ctx2.stroke();
+            // Gövde
+            ctx2.fillStyle = outfit.body || '#2563eb';
+            ctx2.fillRect(-11, -49, 22, 27);
+            // Kollar
+            ctx2.strokeStyle = outfit.body || '#2563eb'; ctx2.lineWidth = 6;
+            ctx2.beginPath(); ctx2.moveTo(-9, -44); ctx2.lineTo(-15 - walk * 5, -29); ctx2.stroke();
+            ctx2.beginPath(); ctx2.moveTo(9, -44); ctx2.lineTo(15 + walk * 5, -30); ctx2.stroke();
+            // Baş ve saç/kask
+            ctx2.fillStyle = '#f1c7a5';
+            ctx2.beginPath(); ctx2.arc(0, -59, 10, 0, Math.PI * 2); ctx2.fill();
+            ctx2.fillStyle = outfit.hat || '#334155';
+            ctx2.beginPath(); ctx2.arc(0, -63, 10, Math.PI, Math.PI * 2); ctx2.fill();
+            ctx2.fillRect(-10, -63, 20, 4);
+            // Bilim kurgu enerji aracı: gerçek silah detayı olmadan parlak bir aksesuar.
+            if (outfit.gear) {
+                ctx2.save();
+                ctx2.translate(13 + walk * 3, -35);
+                ctx2.rotate(-.12);
+                ctx2.fillStyle = '#334155'; ctx2.fillRect(0, -3, 18, 6);
+                ctx2.fillStyle = outfit.gear; ctx2.fillRect(14, -2, 7, 4);
+                ctx2.shadowColor = outfit.gear; ctx2.shadowBlur = 12;
+                ctx2.fillStyle = outfit.gear; ctx2.beginPath(); ctx2.arc(22, 0, 3, 0, Math.PI * 2); ctx2.fill();
+                ctx2.restore();
+            }
+            ctx2.restore();
+        }
+
+        function drawStoryCharacters(ctx2, sceneType, time, w, h, videoIdx) {
+            const t = time * .001;
+            const floor = h * .83;
+            const explorer = { body: '#2563eb', pants: '#172554', hat: '#78350f' };
+            const companion = { body: '#be185d', pants: '#334155', hat: '#7c2d12' };
+            if (sceneType === 'military') {
+                const walkX = ((t * 24) % (w * .55));
+                const soldier = { body: '#536b50', pants: '#263b2e', hat: '#334b36', gear: '#67e8f9' };
+                const partner = { body: '#64748b', pants: '#1e293b', hat: '#475569', gear: '#a5f3fc' };
+                drawStoryPerson(ctx2, w * .12 + walkX, floor, 1.35, time, soldier, 0);
+                drawStoryPerson(ctx2, w * .12 + walkX - 48, floor + 8, 1.12, time, partner, 1.2);
+                // Robot rakipler parlak, oyuncak benzeri silüetler; efektle sahneden çekilir.
+                const cycle = (t % 9);
+                const robotAlpha = cycle > 6.8 ? Math.max(0, 1 - (cycle - 6.8) / 1.2) : 1;
+                ctx2.save(); ctx2.globalAlpha = robotAlpha;
+                [0, 1].forEach((n) => {
+                    const rx = w * (.72 + n * .12);
+                    const ry = floor - n * 8;
+                    ctx2.fillStyle = '#64748b'; ctx2.fillRect(rx - 13, ry - 48, 26, 32);
+                    ctx2.fillStyle = '#94a3b8'; ctx2.beginPath(); ctx2.arc(rx, ry - 57, 11, 0, Math.PI * 2); ctx2.fill();
+                    ctx2.fillStyle = '#67e8f9'; ctx2.fillRect(rx - 6, ry - 59, 12, 4);
+                    ctx2.strokeStyle = '#cbd5e1'; ctx2.lineWidth = 5;
+                    ctx2.beginPath(); ctx2.moveTo(rx - 8, ry - 18); ctx2.lineTo(rx - 13, ry - 3); ctx2.stroke();
+                    ctx2.beginPath(); ctx2.moveTo(rx + 8, ry - 18); ctx2.lineTo(rx + 13, ry - 3); ctx2.stroke();
+                });
+                ctx2.restore();
+                if (cycle > 5.8 && cycle < 7.2) {
+                    const fx = w * .69, fy = floor - 48;
+                    ctx2.save(); ctx2.globalAlpha = .5 + Math.sin(t * 18) * .3;
+                    ctx2.strokeStyle = '#67e8f9'; ctx2.lineWidth = 5;
+                    ctx2.beginPath(); ctx2.arc(fx, fy, 22 + (t * 20 % 15), 0, Math.PI * 2); ctx2.stroke();
+                    ctx2.restore();
+                }
+            } else {
+                // Diğer maceralarda keşif ekibi sahnede yürür ve etrafı inceler.
+                const travel = (t * 17 + videoIdx * 23) % (w * .42);
+                drawStoryPerson(ctx2, w * .2 + travel, floor, 1.15, time, explorer, 0);
+                drawStoryPerson(ctx2, w * .2 + travel - 42, floor + 5, 1.02, time, companion, 1.4);
+                // Karakterin baktığı noktada küçük bir keşif parıltısı
+                const sx = w * .76, sy = h * .58 + Math.sin(t * 2) * 7;
+                ctx2.save(); ctx2.globalAlpha = .45 + Math.sin(t * 3) * .2;
+                ctx2.fillStyle = '#fde68a'; ctx2.shadowColor = '#facc15'; ctx2.shadowBlur = 18;
+                ctx2.beginPath(); ctx2.arc(sx, sy, 7, 0, Math.PI * 2); ctx2.fill();
+                ctx2.restore();
+            }
+        }
+
+        const FEED_STORY_LINES = {
+            ruins: ['Bu haritada daha önce kimse ilerleyememiş...', 'Şu sütunların arkasında bir şey var!', 'İşte aradığımız altın heykel!'],
+            forest: ['Ormandan bir ses geldi. Duydun mu?', 'Işık ağaçların arasında hareket ediyor!', 'Sanırım kayıp kampı bulduk.'],
+            ocean: ['Batık gemi tam önümüzde!', 'Fenerimizi aç, sandığı görüyorum.', 'Bu keşif tarihe geçecek!'],
+            cave: ['Duvarlarda eski semboller var.', 'Bu yazıt bir geçidi gösteriyor olabilir.', 'Başardık, gizli odayı bulduk!'],
+            desert: ['Kervanın izleri burada bitiyor.', 'Kumların altında eski bir kuyu var!', 'Haritayı bulduk, devam ediyoruz.'],
+            snow: ['Buzun altında bir ışık görünüyor.', 'Yaklaş, burada eski bir kapsül var.', 'Sırrı sonunda çözdük!'],
+            volcano: ['Kraterin yakınında hareket var!', 'Ölçümler çok ilginç görünüyor.', 'Bu canlılar inanılmaz!'],
+            village: ['Köy tamamen sessiz...', 'Şu evden bir ışık geldi.', 'Gizemli sesi sonunda bulduk.'],
+            pyramid: ['Piramitin içinde gizli bir kapı var.', 'Semboller doğru sırayla parlıyor!', 'Gizli oda açıldı!'],
+            space: ['Uzaydan yeni bir sinyal geldi.', 'Sinyal bize cevap veriyor olabilir.', 'İlk teması kurduk!'],
+            military: ['Ekip, üsse yaklaşıyoruz. Hazır olun!', 'Robot nöbetçiler tespit edildi!', 'Enerji kalkanı açıldı. Bölge güvenli!']
+        };
+
         function drawScene(canvas, sceneType, time, videoIdx) {
             const ctx2 = canvas.getContext('2d');
             const w = canvas.width;
@@ -1870,7 +2026,8 @@
                 volcano: { bg1: '#2e0a03', bg2: '#5c1a05', accent: '#ef4444', glow: '#f97316' },
                 village: { bg1: '#0a0a0a', bg2: '#1a1a1a', accent: '#64748b', glow: '#94a3b8' },
                 pyramid: { bg1: '#2e1a03', bg2: '#4a2c08', accent: '#eab308', glow: '#facc15' },
-                space: { bg1: '#02010a', bg2: '#0a0520', accent: '#a855f7', glow: '#c084fc' }
+                space: { bg1: '#02010a', bg2: '#0a0520', accent: '#a855f7', glow: '#c084fc' },
+                military: { bg1: '#07111c', bg2: '#172b35', accent: '#38bdf8', glow: '#67e8f9' }
             };
             const pal = palettes[sceneType] || palettes.ruins;
 
@@ -2130,6 +2287,28 @@
                 rg.addColorStop(1, 'rgba(250,204,21,0)');
                 ctx2.fillStyle = rg;
                 ctx2.fillRect(0, 0, w, h);
+
+            } else if (sceneType === 'military') {
+                // Bilim kurgu üssü: stilize, grafik olmayan macera sahnesi
+                ctx2.fillStyle = '#101d27';
+                ctx2.fillRect(0, h * .58, w, h * .42);
+                for (let i = 0; i < 5; i++) {
+                    const bx = i * (w / 4) - 20;
+                    const bh = h * (.18 + (i % 3) * .07);
+                    ctx2.fillStyle = '#243b49';
+                    ctx2.fillRect(bx, h * .58 - bh, w * .18, bh);
+                    ctx2.fillStyle = 'rgba(103,232,249,.45)';
+                    ctx2.fillRect(bx + 8, h * .58 - bh + 12, 7, 22);
+                    ctx2.fillRect(bx + 25, h * .58 - bh + 12, 7, 22);
+                }
+                ctx2.strokeStyle = 'rgba(103,232,249,.35)';
+                ctx2.lineWidth = 2;
+                for (let i = 0; i < 4; i++) {
+                    ctx2.beginPath();
+                    ctx2.moveTo(0, h * (.68 + i * .07));
+                    ctx2.lineTo(w, h * (.68 + i * .07));
+                    ctx2.stroke();
+                }
             } else if (sceneType === 'space') {
                 // Galaksi
                 for (let i = 0; i < 80; i++) {
@@ -2156,6 +2335,9 @@
                     ctx2.stroke();
                 }
             }
+
+            // Hikâyeye göre yürüyen ve tepki veren karakterler
+            drawStoryCharacters(ctx2, sceneType, time, w, h, videoIdx);
 
             // Alt kısımda vignette
             const vg = ctx2.createLinearGradient(0, h * 0.6, 0, h);
@@ -2187,6 +2369,16 @@
                         drawScene(cvs, FEED_VIDEOS[idx].scene, now, idx);
                     }
                 });
+
+
+                // Üst altyazı: hikâyenin akışına göre birkaç saniyede bir değişir.
+                const storyLines = FEED_STORY_LINES[FEED_VIDEOS[activeIdx].scene] || FEED_STORY_LINES.ruins;
+                const lineIndex = Math.floor(((now - feedStartTime) / 1000) / 4) % storyLines.length;
+                const storyCaption = container.querySelector(`[data-story-caption="${activeIdx}"]`);
+                if (storyCaption && storyCaption.dataset.line !== String(lineIndex)) {
+                    storyCaption.dataset.line = String(lineIndex);
+                    storyCaption.innerHTML = `${storyLines[lineIndex]}<small>NEON MOBILE • ${FEED_VIDEOS[activeIdx].type.toUpperCase()}</small>`;
+                }
 
                 // Aktif video ilerlemesi
                 const activeCanvas = container.querySelector(`canvas[data-feed-idx="${activeIdx}"]`);
