@@ -23,6 +23,8 @@
             color: #f8fafc;
         }
 
+        .hidden { display:none !important; }
+
         .tv-focus {
             outline: 4px solid #facc15 !important;
             outline-offset: 2px;
@@ -489,6 +491,148 @@
             #journey-mobile-pad { bottom:76px; }
             .journey-control { width:43px; height:41px; }
         }
+
+        /* 360 modu kendi ekran katmanında çalışır. TV tarayıcılarında parent ölçüsüne bağlı kalmaz. */
+        #journey-stage:not(.hidden) {
+            display:block !important;
+            position:fixed !important;
+            inset:0 !important;
+            width:100vw !important;
+            height:100vh !important;
+            height:100dvh !important;
+            min-height:100vh !important;
+            z-index:90 !important;
+            overflow:hidden !important;
+            background:#020817;
+        }
+        #journey-viewport { position:absolute; inset:0; width:100%; height:100%; min-width:100vw; min-height:100vh; }
+        #journey-canvas, #journey-fallback-canvas {
+            position:absolute; inset:0; display:block; width:100%; height:100%;
+            min-width:100%; min-height:100%; touch-action:none; outline:none;
+        }
+        #journey-fallback-canvas { display:none; }
+        #journey-topbar { max-width:none; }
+        #journey-scene-picker { max-width:72%; }
+        .journey-glass { backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+        .journey-bottom-ui { padding-bottom:env(safe-area-inset-bottom); }
+        body.mode-tv #journey-topbar {
+            top:clamp(14px,2vh,34px) !important;
+            left:clamp(16px,2vw,42px) !important;
+            right:clamp(16px,2vw,42px) !important;
+            display:grid !important;
+            grid-template-columns:minmax(300px, .8fr) minmax(0, 2fr);
+            align-items:start;
+            gap:clamp(12px,1.6vw,32px) !important;
+        }
+        body.mode-tv #journey-title { font-size:clamp(26px,2.2vw,48px) !important; line-height:1.1; }
+        body.mode-tv #journey-subtitle { font-size:clamp(14px,1.05vw,23px) !important; }
+        body.mode-tv #journey-topbar > div:first-child { max-width:none !important; padding:clamp(14px,1.4vw,28px) !important; }
+        body.mode-tv #journey-scene-picker { max-width:none; gap:clamp(8px,.8vw,16px); justify-content:flex-end; }
+        body.mode-tv .journey-scene-btn {
+            font-size:clamp(15px,1.1vw,25px) !important;
+            padding:clamp(12px,1vw,22px) clamp(14px,1.35vw,28px) !important;
+            border-radius:16px; min-height:52px;
+        }
+        body.mode-tv #journey-bottom-left { left:clamp(16px,2vw,42px) !important; bottom:clamp(16px,2vh,36px) !important; }
+        body.mode-tv #journey-hint { font-size:clamp(15px,1.05vw,23px) !important; }
+        body.mode-tv #journey-status { font-size:clamp(13px,.9vw,20px) !important; }
+        body.mode-tv #journey-bottom-left .journey-glass { max-width:min(980px,62vw) !important; padding:clamp(12px,1.2vw,24px) !important; }
+        body.mode-tv #journey-bottom-right { right:clamp(16px,2vw,42px) !important; bottom:clamp(16px,2vh,36px) !important; gap:clamp(10px,1vw,20px); }
+        body.mode-tv #journey-action-btn, body.mode-tv #journey-reset-btn, body.mode-tv #journey-exit-btn, body.mode-tv #journey-fullscreen-btn {
+            font-size:clamp(16px,1.1vw,24px) !important;
+            padding:clamp(14px,1.2vw,26px) clamp(18px,1.5vw,32px) !important;
+            min-height:58px;
+        }
+        body.mode-tv #journey-mobile-pad { display:none !important; }
+        @media (max-width:760px) {
+            #journey-stage:not(.hidden) { height:100dvh !important; }
+            #journey-topbar { display:flex !important; flex-direction:column; align-items:stretch !important; }
+            #journey-topbar > div:first-child { max-width:none !important; }
+            #journey-scene-picker { max-width:none; justify-content:flex-start; }
+            #journey-bottom-left { left:8px !important; right:8px !important; bottom:8px !important; }
+            #journey-bottom-left .journey-glass { max-width:100% !important; }
+            #journey-bottom-right { right:8px !important; bottom:8px !important; }
+            #journey-exit-btn, #journey-fullscreen-btn { display:none; }
+        }
+        @media (min-width:1800px) {
+            body.mode-tv #journey-stage { font-size:1.15rem; }
+        }
+
+        /* 360° TV FIX: sahneyi ana oyun kapsayıcısından bağımsız tam ekrana al. */
+        body.mode-tv #journey-stage:not(.hidden) {
+            display: block !important;
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            min-width: 100vw !important;
+            min-height: 100vh !important;
+            max-width: none !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 2147483000 !important;
+            overflow: hidden !important;
+            transform: none !important;
+            animation: none !important;
+            background: #020817 !important;
+        }
+        body.mode-tv #journey-viewport {
+            position: fixed !important;
+            inset: 0 !important;
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            min-width: 100vw !important;
+            min-height: 100vh !important;
+            overflow: hidden !important;
+        }
+        body.mode-tv #journey-canvas,
+        body.mode-tv #journey-fallback-canvas {
+            width: 100vw !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            min-width: 100vw !important;
+            min-height: 100vh !important;
+        }
+        body.mode-tv #journey-topbar {
+            grid-template-columns: minmax(280px, .75fr) minmax(0, 2fr) !important;
+            align-items: center !important;
+        }
+        body.mode-tv #journey-scene-picker {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            max-width: none !important;
+        }
+        body.mode-tv .journey-scene-btn {
+            min-height: clamp(54px, 5.2vh, 90px) !important;
+            font-size: clamp(17px, 1.35vw, 29px) !important;
+            padding: clamp(14px, 1.2vw, 28px) clamp(18px, 1.5vw, 34px) !important;
+        }
+        body.mode-tv #journey-bottom-left,
+        body.mode-tv #journey-bottom-right {
+            z-index: 2147483001 !important;
+        }
+        body.mode-tv #journey-hint {
+            font-size: clamp(16px, 1.15vw, 26px) !important;
+        }
+        body.mode-tv #journey-status {
+            font-size: clamp(14px, .95vw, 22px) !important;
+        }
+        body.mode-tv #journey-action-btn,
+        body.mode-tv #journey-reset-btn,
+        body.mode-tv #journey-exit-btn,
+        body.mode-tv #journey-fullscreen-btn {
+            min-height: clamp(58px, 5.4vh, 92px) !important;
+            font-size: clamp(17px, 1.25vw, 27px) !important;
+            padding: clamp(14px, 1.3vw, 30px) clamp(20px, 1.7vw, 38px) !important;
+        }
+        @media (min-width: 2500px) {
+            body.mode-tv #journey-title { font-size: clamp(42px, 2.2vw, 76px) !important; }
+            body.mode-tv #journey-subtitle { font-size: clamp(21px, 1.1vw, 36px) !important; }
+            body.mode-tv .journey-scene-btn { font-size: clamp(24px, 1.3vw, 38px) !important; }
+        }
     </style>
 </head>
 <body class="flex flex-col">
@@ -658,7 +802,10 @@
 
         <!-- 6. OYUN: 360 DERECE 3D MACERA -->
         <section id="journey-stage" class="hidden absolute inset-0 z-10 overflow-hidden">
-            <div id="journey-viewport"><canvas id="journey-canvas" aria-label="360 derece 3D macera sahnesi"></canvas></div>
+            <div id="journey-viewport">
+                <canvas id="journey-canvas" aria-label="360 derece gerçek 3D macera sahnesi"></canvas>
+                <canvas id="journey-fallback-canvas" aria-label="360 derece yedek macera sahnesi"></canvas>
+            </div>
             <div id="journey-topbar" class="absolute top-3 left-3 right-3 z-20 flex items-start justify-between gap-3 pointer-events-none">
                 <div class="journey-glass rounded-2xl px-4 py-3 max-w-[48%] pointer-events-auto">
                     <div id="journey-title" class="text-lg sm:text-2xl font-black text-white">360° MACERA</div>
@@ -670,13 +817,15 @@
                     <button type="button" class="journey-scene-btn" data-journey-scene="ocean">🐋 OKYANUS</button>
                 </div>
             </div>
-            <div class="absolute left-3 bottom-3 z-20 flex items-end gap-2 pointer-events-none">
+            <div id="journey-bottom-left" class="journey-bottom-ui absolute left-3 bottom-3 z-20 flex items-end gap-2 pointer-events-none">
                 <div class="journey-glass rounded-xl px-3 py-2 max-w-[min(560px,68vw)]">
                     <div id="journey-hint" class="text-xs sm:text-sm font-bold text-white">PC: ← → etrafa bak · ↑ ↓ yukarı/aşağı bak · Fareyle sürükle</div>
                     <div id="journey-status" class="text-[10px] sm:text-xs text-cyan-200 mt-1">Roller coaster hazırlanıyor...</div>
                 </div>
             </div>
-            <div class="absolute right-3 bottom-3 z-20 flex gap-2 pointer-events-auto">
+            <div id="journey-bottom-right" class="journey-bottom-ui absolute right-3 bottom-3 z-20 flex gap-2 pointer-events-auto">
+                <button id="journey-exit-btn" type="button" class="journey-glass rounded-xl px-3 py-3 text-xs sm:text-sm font-black text-white">OYUNLAR</button>
+                <button id="journey-fullscreen-btn" type="button" class="journey-glass rounded-xl px-3 py-3 text-xs sm:text-sm font-black text-cyan-100">⛶ TAM EKRAN</button>
                 <button id="journey-action-btn" type="button" class="journey-glass rounded-xl px-4 py-3 text-xs sm:text-sm font-black text-amber-200">ETKİLEŞİM</button>
                 <button id="journey-reset-btn" type="button" class="journey-glass rounded-xl px-3 py-3 text-xs sm:text-sm font-black text-white">↺</button>
             </div>
@@ -944,6 +1093,12 @@
             updateMenuFocus();
         }
 
+        function mountJourneyForFullscreen() {
+            if (journeyStage && journeyStage.parentElement !== document.body) {
+                document.body.appendChild(journeyStage);
+            }
+        }
+
         function switchGame(game, autoStart = true) {
             currentGame = game;
             if (game === 'rush' && !document.hidden && !rafId) {
@@ -996,9 +1151,11 @@
                     initFeed();
                 } else {
                     gameState = 'journey';
+                    mountJourneyForFullscreen();
                     journeyStage.classList.remove('hidden');
                     journeyStage.classList.add('screen-fade');
                     initJourney();
+                    requestAnimationFrame(()=>resizeJourney());
                 }
             }
         }
@@ -1054,9 +1211,9 @@
 
         function setControlMode(mode) {
             controlMode = mode;
-            refreshDeviceProfile();
             document.body.classList.toggle('mode-tv', mode === 'tv');
             document.body.classList.toggle('mode-mobile', mode === 'mobile');
+            refreshDeviceProfile();
 
             const baseCls = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition';
             modeBtnPc.className = baseCls;
@@ -1082,7 +1239,7 @@
             updateMenuInfoBox();
             updateMenuFocus();
             if (currentGame === 'rush') resizeCanvas();
-            else if (currentGame === 'journey') { resizeJourney(); journeySetControlsText(); }
+            else if (currentGame === 'journey') { journeySetControlsText(); requestAnimationFrame(()=>resizeJourney()); }
             else if (currentGame === 'feed') {
                 const fc = document.getElementById('feed-container');
                 if (fc) {
@@ -1115,6 +1272,10 @@
             if (feedStage) feedStage.classList.add('hidden');
             if (journeyStage) journeyStage.classList.add('hidden');
             stopJourney();
+            const mainGameContainer = document.getElementById('game-container');
+            if (journeyStage && mainGameContainer && journeyStage.parentElement === document.body) {
+                mainGameContainer.appendChild(journeyStage);
+            }
         });
 
         // ==========================================
@@ -2878,10 +3039,12 @@
 
 
         // ==========================================
-        // OYUN 6: 360 DERECE 3D MACERA
-        // Bu motor yalnızca 360 modu açıldığında çalışır.
+        // OYUN 6: GELİŞMİŞ 360 DERECE MACERA
+        // Three.js varsa gerçek 3D, TV tarayıcısı desteklemiyorsa perspektifli Canvas yedeği.
         // ==========================================
         const journeyCanvas = document.getElementById('journey-canvas');
+        const journeyFallbackCanvas = document.getElementById('journey-fallback-canvas');
+        const journeyViewport = document.getElementById('journey-viewport');
         const journeyStatus = document.getElementById('journey-status');
         const journeyTitle = document.getElementById('journey-title');
         const journeySubtitle = document.getElementById('journey-subtitle');
@@ -2908,8 +3071,17 @@
         let journeyFish = [];
         let journeyWhale = null;
         let journeyBubbles = [];
+        let journeyJellies = [];
         let journeyActionPulse = 0;
         let journeyLastRender = 0;
+        let journeyFallbackActive = false;
+        let journeyFallbackCtx = null;
+        let journeyFallbackObjects = [];
+        let journeyFallbackTime = 0;
+        let journeyFallbackCamera = { x:0, y:1.65, z:5 };
+        let journeyHeldKeys = Object.create(null);
+        let journeyBaseHeading = 0;
+        let journeyCockpit = null;
         const journeyLookBase = typeof THREE !== 'undefined' ? new THREE.Vector3(0, 0, -1) : null;
         const journeyUp = typeof THREE !== 'undefined' ? new THREE.Vector3(0, 1, 0) : null;
 
@@ -2920,9 +3092,7 @@
             const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0],size[1],size[2]), journeyMat(color, opts.roughness ?? 0.78, opts.metalness ?? 0.02, opts.material || {}));
             mesh.position.set(pos[0],pos[1],pos[2]);
             if (opts.rot) mesh.rotation.set(opts.rot[0],opts.rot[1],opts.rot[2]);
-            if (opts.cast) mesh.castShadow = false;
-            parent.add(mesh);
-            return mesh;
+            parent.add(mesh); return mesh;
         }
         function journeySphere(parent, radius, color, pos, scale=[1,1,1], segments=16, material={}) {
             const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius,segments,Math.max(8,Math.floor(segments*.65))), journeyMat(color,0.7,0.02,material));
@@ -2934,42 +3104,77 @@
         }
         function journeySetStatus(text) { if (journeyStatus) journeyStatus.textContent = text; }
 
+        function initJourneyFallback() {
+            if (!journeyFallbackCanvas) return false;
+            journeyFallbackCtx = journeyFallbackCanvas.getContext('2d', { alpha:false, desynchronized:true });
+            if (!journeyFallbackCtx) {
+                journeySetStatus('Bu TV tarayıcısı Canvas çizimini de desteklemiyor. Farklı bir tarayıcı deneyin.');
+                return false;
+            }
+            journeyFallbackActive = true;
+            journeyCanvas.style.display = 'none';
+            journeyFallbackCanvas.style.display = 'block';
+            journeySetStatus('TV uyumlu grafik modu açıldı. Etrafına bakmak için 8 ve 9 tuşlarını kullan.');
+            resizeJourney();
+            return true;
+        }
+
         function initJourney() {
             if (!journeyCanvas) return;
+            journeyFallbackActive = false;
             if (typeof THREE === 'undefined') {
-                journeySetStatus('3D motoru yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yenile.');
+                if (!journeyFallbackCtx && !initJourneyFallback()) return;
+                journeyFallbackActive = true;
+                journeyCanvas.style.display = 'none'; journeyFallbackCanvas.style.display = 'block';
+                journeySetControlsText(); setJourneyScene(journeyType); resizeJourney(); startJourneyLoop();
                 return;
             }
             if (!journeyRenderer) {
                 try {
                     const profile = deviceProfile || { tier:'balanced', dprCap:1.2 };
-                    journeyRenderer = new THREE.WebGLRenderer({ canvas: journeyCanvas, antialias: profile.tier !== 'very-low', alpha:false, powerPreference:'high-performance' });
+                    journeyRenderer = new THREE.WebGLRenderer({ canvas: journeyCanvas, antialias: profile.tier !== 'very-low', alpha:false, powerPreference:'high-performance', stencil:false, depth:true });
                     journeyRenderer.outputColorSpace = THREE.SRGBColorSpace;
                     journeyRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-                    journeyRenderer.toneMappingExposure = 1.05;
+                    journeyRenderer.toneMappingExposure = 1.08;
                     journeyRenderer.shadowMap.enabled = false;
+                    journeyRenderer.setClearColor(0x020817, 1);
                     journeyClock = new THREE.Clock();
+                    journeyCanvas.style.display = 'block';
+                    journeyFallbackCanvas.style.display = 'none';
                 } catch (err) {
-                    journeySetStatus('Bu tarayıcı 3D/WebGL desteği vermiyor. Daha güncel bir tarayıcı dene.');
+                    journeyRenderer = null;
+                    if (!journeyFallbackCtx && !initJourneyFallback()) return;
+                    journeyFallbackActive = true;
+                    journeyCanvas.style.display = 'none'; journeyFallbackCanvas.style.display = 'block';
+                    journeySetControlsText(); setJourneyScene(journeyType); resizeJourney(); startJourneyLoop();
                     return;
                 }
             }
+            journeyFallbackActive = false;
+            journeyCanvas.style.display = 'block';
+            journeyFallbackCanvas.style.display = 'none';
             journeySetControlsText();
             setJourneyScene(journeyType);
             resizeJourney();
-            if (!journeyRAF) {
-                journeyClock.start();
-                journeyLastRender = 0;
-                journeyRAF = requestAnimationFrame(journeyLoop);
-            }
+            startJourneyLoop();
+        }
+
+        function startJourneyLoop() {
+            if (journeyRAF) cancelAnimationFrame(journeyRAF);
+            journeyRAF = null;
+            journeyLastRender = 0;
+            if (journeyClock && !journeyFallbackActive) journeyClock.start();
+            journeyRAF = requestAnimationFrame(journeyLoop);
         }
 
         function setJourneyScene(type) {
-            if (!journeyRenderer) { journeyType=type; return; }
-            journeyType = type;
+            journeyType = ['coaster','home','ocean'].includes(type) ? type : 'coaster';
             journeyYaw = 0; journeyPitch = 0; journeyRideProgress = 0;
             journeyDoorTarget = 0; journeyDoorNpcTimer = 0; journeyBellFlash = 0; journeyActionPulse = 0;
-            journeyTrack = null; journeyDoor = null; journeyDoorNpc = null; journeyFish = []; journeyWhale = null; journeyBubbles = [];
+            journeyTrack = null; journeyDoor = null; journeyDoorNpc = null; journeyFish = []; journeyWhale = null; journeyBubbles = []; journeyJellies = []; journeyCockpit = null;
+            journeyFallbackObjects = [];
+            journeyFallbackCamera = { x:0, y:journeyType==='coaster'?3.3:1.65, z:journeyType==='coaster'?18:5 };
+            journeyBaseHeading = 0;
             if (journeyScene) {
                 journeyScene.traverse(obj => {
                     if (obj.geometry) obj.geometry.dispose();
@@ -2979,93 +3184,115 @@
                     }
                 });
             }
-            journeyScene = new THREE.Scene();
-            journeyCamera = new THREE.PerspectiveCamera(76, 1, 0.1, 260);
-            journeyScene.add(new THREE.HemisphereLight(type==='ocean' ? 0x9cecff : 0xddeaff, type==='ocean' ? 0x063c55 : 0x243047, 1.45));
-            const sun = new THREE.DirectionalLight(type==='ocean' ? 0x7dd3fc : 0xfff0d5, 1.5);
-            sun.position.set(-7,14,8); journeyScene.add(sun);
-            if (type === 'coaster') buildJourneyCoaster();
-            else if (type === 'home') buildJourneyHome();
-            else buildJourneyOcean();
-            journeySceneButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.journeyScene === type));
-            if (type === 'coaster') {
+            if (journeyFallbackActive) {
+                buildJourneyFallbackScene(journeyType);
+            } else if (journeyRenderer) {
+                journeyScene = new THREE.Scene();
+                journeyCamera = new THREE.PerspectiveCamera(78, 1, 0.08, 320);
+                journeyScene.add(journeyCamera);
+                journeyScene.add(new THREE.HemisphereLight(journeyType==='ocean' ? 0x9cecff : 0xe5f2ff, journeyType==='ocean' ? 0x063c55 : 0x243047, 1.6));
+                const sun = new THREE.DirectionalLight(journeyType==='ocean' ? 0x7dd3fc : 0xfff0d5, 1.45);
+                sun.position.set(-7,14,8); journeyScene.add(sun);
+                if (journeyType === 'coaster') { buildJourneyCoaster(); buildJourneyCockpit(); }
+                else if (journeyType === 'home') buildJourneyHome();
+                else buildJourneyOcean();
+            }
+            journeySceneButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.journeyScene === journeyType));
+            if (journeyType === 'coaster') {
                 journeyTitle.textContent='🎢 ROLLER COASTER 360°';
-                journeySubtitle.textContent='VAGON HAREKET EDİYOR · ETRAFINA SERBESTÇE BAK';
+                journeySubtitle.textContent='VAGON HAREKET EDİYOR · 360° ETRAFINA BAK';
                 journeyActionBtn.textContent='GÖRÜŞÜ SIFIRLA';
-                journeySetStatus('Yolculuk başladı! Sağ-sol ve yukarı-aşağı bakarak manzarayı keşfet.');
-            } else if (type === 'home') {
+                journeySetStatus('Yolculuk başladı! Vagon parkın içinde ilerliyor. Her yöne bakabilirsin.');
+            } else if (journeyType === 'home') {
                 journeyTitle.textContent='🏠 KAPI ZİLİ MACERASI';
                 journeySubtitle.textContent='EVİN İÇİNDESİN · KİM GELDİ?';
                 journeyActionBtn.textContent='🔔 ZİLİ ÇAL';
-                journeySetStatus('Kapının yanındaki zile bas. Biraz bekle, kapı açılacak!');
+                journeySetStatus('Kapının yanındaki zile bas. Zil çalacak, kapı açılacak ve misafir gelecek!');
             } else {
                 journeyTitle.textContent='🐋 DERİN OKYANUS 360°';
-                journeySubtitle.textContent='CAM TÜNELİNDE DEV BALİNALARI İZLE';
+                journeySubtitle.textContent='CAM TÜNEL · BALİNALAR · RENKLİ DENİZ CANLILARI';
                 journeyActionBtn.textContent='BALİNA ÇAĞIR';
-                journeySetStatus('Etrafına bak: balıklar, denizanaları ve dev bir balina seni bekliyor.');
+                journeySetStatus('Cam tünelin çevresinde balıklar, denizanaları, kaplumbağa ve dev balina var.');
             }
             resizeJourney();
         }
 
+        function buildJourneyCockpit() {
+            journeyCockpit = new THREE.Group();
+            journeyCamera.add(journeyCockpit);
+            journeyBox(journeyCockpit,[1.7,.16,.85],0x15283a,[0,-1.04,-1.48],{metalness:.45});
+            journeyBox(journeyCockpit,[1.48,.12,.12],0xfbbf24,[0,-.86,-1.86],{metalness:.6});
+            journeyBox(journeyCockpit,[.12,.55,.12],0x253b52,[-.72,-.78,-1.55]);
+            journeyBox(journeyCockpit,[.12,.55,.12],0x253b52,[.72,-.78,-1.55]);
+            journeyBox(journeyCockpit,[1.4,.1,.12],0x60a5fa,[0,-.53,-1.55],{metalness:.55});
+        }
+
         function buildJourneyCoaster() {
-            journeyScene.background = new THREE.Color(0x8ac9e8);
-            journeyScene.fog = new THREE.Fog(0x9bcfe5, 55, 190);
-            const ground = new THREE.Mesh(new THREE.PlaneGeometry(260,260), journeyMat(0x537b48));
+            journeyScene.background = new THREE.Color(0x79c8f0);
+            journeyScene.fog = new THREE.Fog(0x9bcfe5, 75, 230);
+            const ground = new THREE.Mesh(new THREE.PlaneGeometry(340,340), journeyMat(0x4d834d));
             ground.rotation.x=-Math.PI/2; ground.position.y=-1.5; journeyScene.add(ground);
-            // Uzak dağlar
-            for (let i=0;i<16;i++) {
-                const a=(i/16)*Math.PI*2, r=82+Math.random()*16, h=12+Math.random()*22;
-                const m=new THREE.Mesh(new THREE.ConeGeometry(9+Math.random()*7,h,6),journeyMat(i%2?0x718e91:0x829c9c));
-                m.position.set(Math.cos(a)*r,h/2-1.5,Math.sin(a)*r-30); journeyScene.add(m);
+            // Uzak dağlar ve katmanlı bulutlar.
+            for (let i=0;i<28;i++) {
+                const a=(i/28)*Math.PI*2, r=90+Math.random()*32, h=13+Math.random()*31;
+                const m=new THREE.Mesh(new THREE.ConeGeometry(10+Math.random()*11,h,7),journeyMat(i%2?0x718e91:0x829c9c));
+                m.position.set(Math.cos(a)*r,h/2-1.5,Math.sin(a)*r-25); journeyScene.add(m);
             }
-            // Stilize ağaçlar
-            for (let i=0;i<58;i++) {
-                const x=(Math.random()-.5)*100, z=25-Math.random()*145;
-                if (Math.abs(x)<6 && z<25 && z>-85) continue;
-                journeyCylinder(journeyScene,.22,.34,2.6,0x60412d,[x,-.05,z],6);
-                const tree=new THREE.Mesh(new THREE.ConeGeometry(1.7+Math.random()*1.2,4.8+Math.random()*2,7),journeyMat(i%3===0?0x1f6845:0x2b7a4e));
+            for(let i=0;i<16;i++){
+                const cloud=new THREE.Group();
+                for(let j=0;j<4;j++) journeySphere(cloud,1.5+Math.random()*.6,0xffffff,[j*1.25,Math.random()*.45,0],[1.5,.65,1],12);
+                cloud.position.set((Math.random()-.5)*120,18+Math.random()*18,-25-Math.random()*125); journeyScene.add(cloud);
+            }
+            // Stilize orman ve renkli park aydınlatmaları.
+            for (let i=0;i<100;i++) {
+                const a=Math.random()*Math.PI*2, r=9+Math.random()*54, x=Math.cos(a)*r, z=Math.sin(a)*r-35;
+                journeyCylinder(journeyScene,.18,.31,2.8,0x60412d,[x,-.05,z],7);
+                const tree=new THREE.Mesh(new THREE.ConeGeometry(1.7+Math.random()*1.5,4.8+Math.random()*3,7),journeyMat(i%4===0?0x1f6845:0x2b7a4e));
                 tree.position.set(x,3,z); journeyScene.add(tree);
             }
-            const pts=[[-5,3.2,27],[-5,4.5,18],[-2.5,10,9],[2,12,0],[5,5,-10],[4,3.7,-20],[-1,9,-31],[-4,13,-42],[-2,4.2,-53],[4,3.8,-64],[6,9,-76],[1,12,-87],[-4,4,-99]];
-            journeyTrack=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),false,'catmullrom',.25);
+            // Parkın giriş kemeri ve seyir binaları.
+            journeyBox(journeyScene,[12,.35,.5],0x334155,[0,8,-72],{metalness:.35});
+            journeyBox(journeyScene,[.38,8,.45],0x475569,[-5.8,4,-72],{metalness:.35});
+            journeyBox(journeyScene,[.38,8,.45],0x475569,[5.8,4,-72],{metalness:.35});
+            journeyBox(journeyScene,[8,3,6],0xf8fafc,[22,0,-45]);
+            journeyBox(journeyScene,[8,.35,6],0xef4444,[22,1.65,-45]);
+            for(let i=0;i<5;i++) journeyBox(journeyScene,[.14,2.1,.14],0x1e293b,[19+i*1.45,1,-41.8]);
+            // Kapalı pist; vagon son noktada başa sıçramaz.
+            const pts=[[-5,3.2,27],[-10,5.8,13],[-12,11,-3],[-7,17,-19],[2,12,-31],[10,6,-25],[14,4,-9],[12,9,9],[5,14,23]];
+            journeyTrack=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),true,'catmullrom',.28);
             const railPaths=[-0.82,0.82].map(side=>{
-                const arr=[]; for(let i=0;i<=150;i++){const t=i/150, p=journeyTrack.getPointAt(t); p.x+=side; arr.push(p);} return new THREE.CatmullRomCurve3(arr);
+                const arr=[]; for(let i=0;i<=260;i++){const p=journeyTrack.getPointAt(i/260),tan=journeyTrack.getTangentAt(i/260);const right=new THREE.Vector3().crossVectors(tan,new THREE.Vector3(0,1,0)).normalize();p.addScaledVector(right,side);arr.push(p);} return new THREE.CatmullRomCurve3(arr,true,'catmullrom',.2);
             });
-            railPaths.forEach(path=>{const rail=new THREE.Mesh(new THREE.TubeGeometry(path,210,.115,8,false),journeyMat(0x424f62,.32,.72)); journeyScene.add(rail);});
-            for(let i=0;i<=82;i++){
-                const t=i/83, p=journeyTrack.getPointAt(t), tangent=journeyTrack.getTangentAt(t);
-                if(i%1===0){const tie=journeyBox(journeyScene,[2.05,.14,.25],0x6b7280,[p.x,p.y-.12,p.z],{metalness:.35}); tie.rotation.y=Math.atan2(tangent.x,tangent.z);}
-                if(i%5===0){
-                    [-.82,.82].forEach(side=>{
-                        const x=p.x+side; const height=Math.max(.5,p.y+1.4);
-                        journeyBox(journeyScene,[.22,height,.22],0x4b5563,[x,-1.5+height/2,p.z],{metalness:.25});
-                    });
-                    journeyBox(journeyScene,[2.1,.18,.2],0x64748b,[p.x,-1.1,p.z],{metalness:.2});
-                }
+            railPaths.forEach((path,idx)=>{const rail=new THREE.Mesh(new THREE.TubeGeometry(path,280,.12,8,true),journeyMat(idx?0x475569:0x64748b,.28,.72)); journeyScene.add(rail);});
+            for(let i=0;i<140;i++){
+                const t=i/140,p=journeyTrack.getPointAt(t),tan=journeyTrack.getTangentAt(t),right=new THREE.Vector3().crossVectors(tan,new THREE.Vector3(0,1,0)).normalize();
+                const tie=journeyBox(journeyScene,[2.15,.13,.3],0x64748b,p.clone().add(new THREE.Vector3(0,-.13,0)).toArray(),{metalness:.4});
+                tie.rotation.y=Math.atan2(tan.x,tan.z);
+                if(i%7===0){const support=Math.max(.7,p.y+1.45);[-.82,.82].forEach(side=>{const q=p.clone().addScaledVector(right,side);journeyBox(journeyScene,[.22,support,.22],0x475569,[q.x,-1.5+support/2,q.z],{metalness:.3});});}
             }
             journeyCamera.position.set(-5,4.4,27);
         }
 
         function buildJourneyHome() {
             journeyScene.background = new THREE.Color(0x17263a);
-            journeyScene.fog = new THREE.Fog(0x17263a,28,85);
-            // İç mekân: sıcak ışık, ahşap zemin ve duvarlar.
-            const roomLight=new THREE.PointLight(0xffd08b,1.3,18); roomLight.position.set(0,3.4,1); journeyScene.add(roomLight);
+            journeyScene.fog = new THREE.Fog(0x17263a,35,95);
+            const roomLight=new THREE.PointLight(0xffd08b,1.65,25); roomLight.position.set(0,3.4,1); journeyScene.add(roomLight);
+            const warmLamp=new THREE.PointLight(0xffb45f,.65,9); warmLamp.position.set(-3.6,2.7,2.5); journeyScene.add(warmLamp);
             journeyBox(journeyScene,[12,.25,18],0x8b6447,[0,-.15,2]);
             journeyBox(journeyScene,[12,4,.25],0xd6c7ae,[0,2,-6.8]);
             journeyBox(journeyScene,[.25,4,18],0xcbbda8,[-6,2,2]);
             journeyBox(journeyScene,[.25,4,18],0xcbbda8,[6,2,2]);
             journeyBox(journeyScene,[12,4,.25],0xcbbda8,[0,2,10.8]);
-            // Ön duvarın kapı boşluğunun iki yanı ve üst kirişi.
+            journeyBox(journeyScene,[12,.18,18],0xb9a990,[0,4,2]);
+            // Kapı kasası, kapı paneli ve dışarıdaki bahçe.
             journeyBox(journeyScene,[4.1,4,.28],0xe2d5bf,[-4,2,-6.65]);
             journeyBox(journeyScene,[4.1,4,.28],0xe2d5bf,[4.1,2,-6.65]);
             journeyBox(journeyScene,[3.8,1,.28],0xe2d5bf,[0,3.5,-6.65]);
-            // Dışarıdaki veranda ve bahçe.
             journeyBox(journeyScene,[16,.25,9],0x72543c,[0,-.15,-11.5]);
-            for(let i=0;i<8;i++){
-                const x=(Math.random()-.5)*23, z=-16-Math.random()*15;
+            for(let i=0;i<12;i++){
+                const x=(Math.random()-.5)*28, z=-16-Math.random()*27;
                 journeyCylinder(journeyScene,.18,.3,2.4,0x58432d,[x,0,z],7);
-                const crown=journeySphere(journeyScene,1.5,0x2e7046,[x,2,z],[1.1,1.5,1],12); crown.material.color.offsetHSL((Math.random()-.5)*.05,0,0);
+                journeySphere(journeyScene,1.5,0x2e7046,[x,2,z],[1.1,1.5,1],12);
             }
             // Kapı, sol menteşeden açılır.
             journeyDoor=new THREE.Group(); journeyDoor.position.set(-1.78,0,-6.48); journeyScene.add(journeyDoor);
@@ -3074,18 +3301,34 @@
             journeySphere(journeyDoor,.11,0xd9ad55,[1.48,1.4,.25],[1,1,1],12,{metalness:.75});
             journeyBox(journeyScene,[.18,3.2,.3],0xf0dfc6,[-1.9,1.6,-6.48]);
             journeyBox(journeyScene,[.18,3.2,.3],0xf0dfc6,[1.9,1.6,-6.48]);
-            journeyBox(journeyScene,[4, .18,.3],0xf0dfc6,[0,3.2,-6.48]);
-            journeySphere(journeyScene,.12,0xffb52e,[2.32,1.55,-6.25],[1,1,1],12,{emissive:0x6b3a00,emissiveIntensity:.45});
+            journeyBox(journeyScene,[4,.18,.3],0xf0dfc6,[0,3.2,-6.48]);
+            journeySphere(journeyScene,.12,0xffb52e,[2.32,1.55,-6.25],[1,1,1],12,{emissive:0x6b3a00,emissiveIntensity:.7});
+            // Kapı yanında ışıklı zil ve paspas.
+            journeyBox(journeyScene,[.55,.08,.8],0x334155,[2.35,.05,-5.55]);
+            journeyBox(journeyScene,[.18,.36,.12],0x475569,[2.33,1.55,-6.34],{metalness:.5});
+            journeySphere(journeyScene,.09,0xfbbf24,[2.33,1.57,-6.22],[1,1,1],12,{emissive:0x92400e,emissiveIntensity:.7});
+            // Pencere, koltuk, sehpa, kitaplık ve lamba.
+            journeyBox(journeyScene,[.12,2.2,3.2],0x684936,[-5.82,2,1.8]);
+            journeyBox(journeyScene,[.08,1.85,2.8],0x7dd3fc,[-5.72,2.15,1.8],{material:{transparent:true,opacity:.3}});
+            journeyBox(journeyScene,[2.5,.55,1.1],0x36516a,[-3.7,.38,2.5]);
+            journeyBox(journeyScene,[2.5,.22,1.05],0x466783,[-3.7,.78,2.5]);
+            journeyBox(journeyScene,[.22,.95,.22],0x29384d,[-4.7,1.05,2.2]);
+            journeyBox(journeyScene,[.22,.95,.22],0x29384d,[-2.7,1.05,2.2]);
+            journeyBox(journeyScene,[1.4,.13,.9],0x805b3e,[2.6,.55,1.5]);
+            journeyCylinder(journeyScene,.06,.06,.72,0x61412e,[2.6,.17,1.5],8);
+            journeyCylinder(journeyScene,.08,.08,1.6,0x805b3e,[-4.8,1.65,-3.2],10);
+            journeySphere(journeyScene,.38,0xffc66d,[-4.8,2.55,-3.2],[1,1,.9],14,{emissive:0x9a5d22,emissiveIntensity:.45});
+            journeyBox(journeyScene,[1.25,2.4,.4],0x684936,[4.75,1.2,-2.6]);
+            for(let i=0;i<4;i++) journeyBox(journeyScene,[.95,.08,.48],i%2?0x9b7657:0x76543c,[4.75,.45+i*.55,-2.35]);
+            journeyBox(journeyScene,[1.5,.9,.08],0x8b5e3c,[0,2.45,-6.5]);
+            journeySphere(journeyScene,.3,0xfbbf24,[0,2.35,-6.35],[1.3,1, .2],12);
+            // Kapıdaki misafir.
             journeyDoorNpc=new THREE.Group(); journeyDoorNpc.position.set(0,0,-9.2); journeyDoorNpc.visible=false; journeyScene.add(journeyDoorNpc);
             journeyCylinder(journeyDoorNpc,.3,.38,1.25,0x315f9a,[0,.78,0],10);
             journeySphere(journeyDoorNpc,.32,0xe7b98d,[0,1.65,0],[1,1,1],14);
             journeySphere(journeyDoorNpc,.045,0x1f2937,[-.11,1.72,.28],[1,1,1],8);
             journeySphere(journeyDoorNpc,.045,0x1f2937,[.11,1.72,.28],[1,1,1],8);
             journeyBox(journeyDoorNpc,[.22,.18,.13],0x8b3d32,[0,1.48,.29]);
-            // Oturma alanı kenarda, kapıyı kapatmaz.
-            journeyBox(journeyScene,[2.2,.55,1],0x36516a,[-3.5,.38,2.5]);
-            journeyBox(journeyScene,[2.2,.22,.95],0x466783,[-3.5,.78,2.5]);
-            journeyBox(journeyScene,[1.2,.12,.8],0x6a4b36,[2.4,.6,1.5]);
             journeyCamera.position.set(0,1.68,5.2);
         }
 
@@ -3100,68 +3343,238 @@
         }
         function buildJourneyOcean() {
             journeyScene.background = new THREE.Color(0x01415e);
-            journeyScene.fog = new THREE.Fog(0x03506d,18,100);
-            const oceanLight=new THREE.PointLight(0x54d8ff,1.6,70); oceanLight.position.set(0,7,-8); journeyScene.add(oceanLight);
-            const seabed=new THREE.Mesh(new THREE.PlaneGeometry(220,220),journeyMat(0x174e58)); seabed.rotation.x=-Math.PI/2; seabed.position.y=-5; journeyScene.add(seabed);
-            // Geniş cam gözlem tünelini belirginleştiren kemer halkaları.
-            for(let z=4;z>=-34;z-=8){
-                const ring=new THREE.Mesh(new THREE.TorusGeometry(5.8,.12,8,36,Math.PI),journeyMat(0x6cb6c4,.25,.25,{transparent:true,opacity:.36}));
-                ring.position.set(0,1.5,z); ring.rotation.z=Math.PI; journeyScene.add(ring);
-                journeyBox(journeyScene,[.16,.16,.8],0x4a8797,[-5.7,1.5,z]);
-                journeyBox(journeyScene,[.16,.16,.8],0x4a8797,[5.7,1.5,z]);
+            journeyScene.fog = new THREE.Fog(0x03506d,22,120);
+            const oceanLight=new THREE.PointLight(0x54d8ff,1.8,85); oceanLight.position.set(0,7,-8); journeyScene.add(oceanLight);
+            const deepLight=new THREE.PointLight(0x1d8da8,.85,70); deepLight.position.set(0,-1,-25); journeyScene.add(deepLight);
+            const seabed=new THREE.Mesh(new THREE.PlaneGeometry(240,240),journeyMat(0x174e58)); seabed.rotation.x=-Math.PI/2; seabed.position.y=-5; journeyScene.add(seabed);
+            // Cam tünelin 360 derece boyunca tekrar eden kemerleri.
+            for(let z=7;z>=-55;z-=7){
+                const ring=new THREE.Mesh(new THREE.TorusGeometry(5.8,.14,8,48,Math.PI*2),journeyMat(0x70d5e8,.22,.25,{transparent:true,opacity:.48}));
+                ring.position.set(0,1.5,z); ring.rotation.y=Math.PI/2; journeyScene.add(ring);
+                journeyBox(journeyScene,[.18,.18,.85],0x4a8797,[-5.7,1.5,z]);
+                journeyBox(journeyScene,[.18,.18,.85],0x4a8797,[5.7,1.5,z]);
             }
-            journeyBox(journeyScene,[1.2,.18,55],0x39717a,[0,-3.4,-13]);
-            // Deniz yosunları ve mercanlar.
-            for(let i=0;i<34;i++){
-                const x=(Math.random()-.5)*38, z=10-Math.random()*52;
-                journeyCylinder(journeyScene,.08,.16,1.4+Math.random()*2, i%2?0x238b78:0x2b9a8a,[x,-3.9,z],7);
-                for(let j=0;j<2;j++) journeySphere(journeyScene,.25,i%2?0xf08b75:0xf4b36b,[x+(Math.random()-.5)*.5,-3+Math.random()*1.2,z],[1,1.5,1],8);
+            journeyBox(journeyScene,[1.2,.18,70],0x39717a,[0,-3.4,-20]);
+            // Deniz tabanı kayaları, mercan ve yosun.
+            for(let i=0;i<60;i++){
+                const x=(Math.random()-.5)*45, z=8-Math.random()*72;
+                journeySphere(journeyScene,.5+Math.random()*.9, i%3?0x245b67:0x386d73,[x,-4.55,z],[1.5,.8,1.2],10);
+                journeyCylinder(journeyScene,.08,.16,1.4+Math.random()*2.8, i%2?0x238b78:0x2b9a8a,[x,-3.9,z],7);
+                for(let j=0;j<3;j++) journeySphere(journeyScene,.22,i%2?0xf08b75:0xf4b36b,[x+(Math.random()-.5)*.8,-3+Math.random()*1.2,z+(Math.random()-.5)*.5],[1,1.5,1],8);
             }
-            const fishColors=[0xffb347,0x55d6be,0xff7b9c,0xb4a0ff,0xf3e36b];
-            for(let i=0;i<20;i++) makeJourneyFish(fishColors[i%fishColors.length],.55+Math.random()*.55,(Math.random()-.5)*24,-1+Math.random()*5,-8-Math.random()*43,.45+Math.random()*.5);
-            // Balina grubu
+            const fishColors=[0xffb347,0x55d6be,0xff7b9c,0xb4a0ff,0xf3e36b,0x62c9ff];
+            const fishCount=Math.round(34*(deviceProfile?.particleFactor||.8));
+            for(let i=0;i<fishCount;i++) makeJourneyFish(fishColors[i%fishColors.length],.48+Math.random()*.75,(Math.random()-.5)*31,-1+Math.random()*6,-7-Math.random()*62,.42+Math.random()*.65);
+            // Denizanası.
+            for(let i=0;i<7;i++){
+                const jelly=new THREE.Group();
+                journeySphere(jelly,.55,0x9b8bff,[0,0,0],[1.25,.65,1.1],14,{transparent:true,opacity:.65,emissive:0x3f2c85,emissiveIntensity:.35});
+                for(let t=0;t<5;t++) journeyCylinder(jelly,.025,.035,1.0,0xb4e7ff,[(t-2)*.18,-.72,0],6);
+                jelly.position.set((Math.random()-.5)*25,Math.random()*5,-12-Math.random()*45); journeyScene.add(jelly);
+                jelly.userData={phase:Math.random()*6,speed:.22+Math.random()*.25}; journeyJellies.push(jelly);
+            }
+            // Büyük balina: gövde, karın, kuyruk ve yüzgeçler.
             journeyWhale=new THREE.Group();
-            journeySphere(journeyWhale,1,0x315f86,[0,0,0],[3.8,1.25,1.35],20);
-            journeySphere(journeyWhale,1,0x8bb7c4,[.25,-.72,.05],[2.55,.28,1.12],16);
+            journeySphere(journeyWhale,1,0x315f86,[0,0,0],[3.8,1.25,1.35],24);
+            journeySphere(journeyWhale,1,0x8bb7c4,[.25,-.72,.05],[2.55,.28,1.12],18);
             const tail=new THREE.Mesh(new THREE.ConeGeometry(.85,1.7,3),journeyMat(0x315f86)); tail.rotation.z=Math.PI/2; tail.position.x=-3.7; journeyWhale.add(tail);
             journeySphere(journeyWhale,.12,0xffffff,[2.75,.24,1.02],[1,1,1],8);
-            journeyWhale.position.set(-18,1.4,-22); journeyScene.add(journeyWhale);
-            // Bubbles
-            for(let i=0;i<24;i++){
-                const b=journeySphere(journeyScene,.055+Math.random()*.06,0xa6f3ff,[(Math.random()-.5)*22,-2+Math.random()*7,-8-Math.random()*38],[1,1,1],8,{transparent:true,opacity:.5});
+            const fin1=journeySphere(journeyWhale,.55,0x315f86,[-.2,-.8,1.25],[1.8,.16,.55],12); fin1.rotation.z=-.18;
+            const fin2=journeySphere(journeyWhale,.55,0x315f86,[-.2,-.8,-1.25],[1.8,.16,.55],12); fin2.rotation.z=-.18;
+            journeyWhale.position.set(-20,1.4,-28); journeyScene.add(journeyWhale);
+            // Kabarcıklar.
+            const bubbleCount=Math.round(42*(deviceProfile?.particleFactor||.8));
+            for(let i=0;i<bubbleCount;i++){
+                const b=journeySphere(journeyScene,.055+Math.random()*.085,0xa6f3ff,[(Math.random()-.5)*24,-2+Math.random()*7,-8-Math.random()*58],[1,1,1],8,{transparent:true,opacity:.5});
                 b.userData={baseY:b.position.y,speed:.25+Math.random()*.4,phase:Math.random()*6}; journeyBubbles.push(b);
             }
             journeyCamera.position.set(0,1.6,5);
         }
 
+        // Three.js bulunmayan TV / eski tarayıcılar için hafif perspektifli 3D yedek sahne.
+        function fallbackAdd(type,x,y,z,sx,sy,sz,color,extra={}) {
+            const o={type,x,y,z,sx,sy,sz,color,extra}; journeyFallbackObjects.push(o); return o;
+        }
+        function buildJourneyFallbackScene(type) {
+            journeyFallbackObjects=[];
+            if(type==='coaster'){
+                for(let i=0;i<22;i++) fallbackAdd('cone',Math.cos(i/22*Math.PI*2)*78,10+Math.random()*12,-35+Math.sin(i/22*Math.PI*2)*80,12,22+Math.random()*20,12,i%2?'#849ba6':'#748f9c');
+                for(let i=0;i<90;i++){
+                    const a=Math.random()*Math.PI*2,r=10+Math.random()*52;
+                    const x=Math.cos(a)*r,z=-12-Math.random()*125;
+                    fallbackAdd('box',x,.9,z,.35,2.2,.35,'#684b35');
+                    fallbackAdd('cone',x,3.2,z,1.5,4.8,1.5,i%3?'#26734c':'#1d6343');
+                }
+                for(let i=0;i<15;i++) fallbackAdd('sphere',(Math.random()-.5)*120,18+Math.random()*18,-20-Math.random()*130,4,1.8,2.2,'#ffffff');
+                for(let i=0;i<100;i++){
+                    const z=14-i*1.45, y=3.5+Math.sin(i*.075)*4;
+                    fallbackAdd('line',-.85,y,z,.85,y,z,'#64748b',{width:4});
+                    if(i%2===0){fallbackAdd('line',-.85,y-.1,z,.85,y-.1,z,'#94a3b8',{width:2});}
+                    if(i%8===0){fallbackAdd('line',-.85,-1.4,z,-.85,y,z,'#475569',{width:5});fallbackAdd('line',.85,-1.4,z,.85,y,z,'#475569',{width:5});}
+                }
+                fallbackAdd('box',0,0,-100,18,4,8,'#f8fafc');
+            } else if(type==='home'){
+                fallbackAdd('box',0,-.2,1,12,.25,18,'#8b6447');
+                fallbackAdd('box',0,2,-6.8,12,4,.25,'#d6c7ae');
+                fallbackAdd('box',-6,2,2,.25,4,18,'#cbbda8');
+                fallbackAdd('box',6,2,2,.25,4,18,'#cbbda8');
+                fallbackAdd('box',0,2,10.8,12,4,.25,'#cbbda8');
+                fallbackAdd('box',0,4,2,12,.18,18,'#9e8b73');
+                fallbackAdd('box',-3.7,.6,2.5,2.5,1.1,1.2,'#466783');
+                fallbackAdd('box',2.6,.6,1.5,1.5,.8,.9,'#805b3e');
+                fallbackAdd('box',4.7,1.2,-2.6,1.2,2.4,.4,'#684936');
+                fallbackAdd('box',-5.7,2,1.8,.12,2.2,3.2,'#7dd3fc');
+                fallbackAdd('box',0,1.5,-6.35,3.55,2.95,.18,'#8c5a38',{id:'door'});
+                fallbackAdd('box',2.33,1.6,-6.05,.2,.2,.1,'#fbbf24',{id:'bell'});
+                for(let i=0;i<12;i++){
+                    const x=(Math.random()-.5)*27,z=-17-Math.random()*25;
+                    fallbackAdd('box',x,1,z,.25,2,.25,'#684936');
+                    fallbackAdd('cone',x,3,z,1.3,3.3,1.3,'#2e7046');
+                }
+                fallbackAdd('box',0,1.1,-9.2,.65,1.4,.45,'#315f9a',{id:'visitor',visible:false});
+                fallbackAdd('sphere',0,2,-9.2,.33,.33,.33,'#e7b98d',{id:'visitorHead',visible:false});
+            } else {
+                for(let z=2;z>-58;z-=7){
+                    for(let i=0;i<64;i++){
+                        const a=i/64*Math.PI*2;
+                        const x=Math.cos(a)*5.8,y=1.5+Math.sin(a)*5.8;
+                        const a2=(i+1)/64*Math.PI*2;
+                        fallbackAdd('line',x,y,z,Math.cos(a2)*5.8,1.5+Math.sin(a2)*5.8,z,'#6ed3e5',{width:2});
+                    }
+                }
+                fallbackAdd('box',0,-4.8,-20,220,.5,220,'#174e58');
+                for(let i=0;i<55;i++){
+                    const x=(Math.random()-.5)*42,z=4-Math.random()*68;
+                    fallbackAdd('sphere',x,-4.0,z,.8,.55,.8,i%2?'#f08b75':'#f4b36b');
+                    fallbackAdd('cone',x,-2.3,z,.32,2.4,.32,i%2?'#238b78':'#2b9a8a');
+                }
+                const colors=['#ffb347','#55d6be','#ff7b9c','#b4a0ff','#f3e36b','#62c9ff'];
+                for(let i=0;i<30;i++) fallbackAdd('sphere',(Math.random()-.5)*30,-1+Math.random()*6,-8-Math.random()*62,.58,.38,.45,colors[i%colors.length],{id:'fish',speed:.4+Math.random()*.7,originY:-1+Math.random()*6,phase:Math.random()*6});
+                for(let i=0;i<7;i++) fallbackAdd('sphere',(Math.random()-.5)*24,Math.random()*5,-12-Math.random()*48,.75,.55,.75,'#9b8bff',{id:'jelly',phase:Math.random()*6});
+                fallbackAdd('sphere',-20,1.4,-28,4.0,1.3,1.45,'#315f86',{id:'whale'});
+                for(let i=0;i<42;i++) fallbackAdd('sphere',(Math.random()-.5)*24,-2+Math.random()*7,-8-Math.random()*58,.08,.08,.08,'#a6f3ff',{id:'bubble',speed:.25+Math.random()*.4});
+            }
+        }
+        function fallbackProject(x,y,z,w,h) {
+            const dx=x-journeyFallbackCamera.x, dy=y-journeyFallbackCamera.y, dz=z-journeyFallbackCamera.z;
+            const yaw=journeyYaw+journeyBaseHeading, pitch=journeyPitch;
+            const depth=-dx*Math.sin(yaw)-dz*Math.cos(yaw);
+            if(depth<=.08) return null;
+            const side=dx*Math.cos(yaw)-dz*Math.sin(yaw);
+            const f=(w*.5)/Math.tan(78*Math.PI/360);
+            const vertical=dy*Math.cos(pitch)-depth*Math.sin(pitch);
+            return {x:w*.5+side*f/depth,y:h*.5-vertical*f/depth,depth,scale:f/depth};
+        }
+        function fallbackHexShade(hex,factor){
+            const n=parseInt(hex.replace('#',''),16); if(!Number.isFinite(n)) return hex;
+            const r=Math.max(0,Math.min(255,((n>>16)&255)*factor));
+            const g=Math.max(0,Math.min(255,((n>>8)&255)*factor));
+            const b=Math.max(0,Math.min(255,(n&255)*factor));
+            return `rgb(${r|0},${g|0},${b|0})`;
+        }
+        function fallbackDrawObject(ctx,o,w,h){
+            if(o.extra?.visible===false) return;
+            if(o.type==='line'){
+                const a=fallbackProject(o.x,o.y,o.z,w,h),b=fallbackProject(o.sx,o.sy,o.sz,w,h); if(!a||!b)return;
+                ctx.strokeStyle=o.color;ctx.lineWidth=Math.max(1,Math.min(18,(o.extra?.width||2)*((a.scale+b.scale)*.5)));ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();return;
+            }
+            const c=fallbackProject(o.x,o.y,o.z,w,h); if(!c || c.x<-w || c.x>w*2 || c.y<-h || c.y>h*2)return;
+            const rx=Math.max(1,o.sx*c.scale), ry=Math.max(1,o.sy*c.scale);
+            if(o.type==='sphere'){
+                const grd=ctx.createRadialGradient(c.x-rx*.32,c.y-ry*.35,1,c.x,c.y,Math.max(rx,ry));
+                grd.addColorStop(0,fallbackHexShade(o.color,1.4));grd.addColorStop(1,o.color);
+                ctx.fillStyle=grd;ctx.beginPath();ctx.ellipse(c.x,c.y,rx,ry,0,0,Math.PI*2);ctx.fill();
+            } else if(o.type==='cone'){
+                ctx.fillStyle=o.color;ctx.beginPath();ctx.moveTo(c.x,c.y-ry);ctx.lineTo(c.x-rx,c.y+ry*.5);ctx.lineTo(c.x+rx,c.y+ry*.5);ctx.closePath();ctx.fill();
+                ctx.fillStyle=fallbackHexShade(o.color,.72);ctx.beginPath();ctx.moveTo(c.x,c.y-ry);ctx.lineTo(c.x,c.y+ry*.5);ctx.lineTo(c.x+rx,c.y+ry*.5);ctx.closePath();ctx.fill();
+            } else {
+                const top=c.y-ry*.5, left=c.x-rx, right=c.x+rx, bottom=c.y+ry*.5;
+                ctx.fillStyle=fallbackHexShade(o.color,.76);ctx.fillRect(left,top,rx*2,ry);
+                ctx.fillStyle=fallbackHexShade(o.color,1.18);ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(c.x-rx*.72,top-ry*.25);ctx.lineTo(right-rx*.28,top-ry*.25);ctx.lineTo(right,top);ctx.closePath();ctx.fill();
+                ctx.fillStyle=o.color;ctx.beginPath();ctx.moveTo(right,top);ctx.lineTo(right-rx*.28,top-ry*.25);ctx.lineTo(right-rx*.28,bottom-ry*.25);ctx.lineTo(right,bottom);ctx.closePath();ctx.fill();
+            }
+        }
+        function drawJourneyFallback(now,dt){
+            if(!journeyFallbackCtx)return;
+            const rect=journeyViewport.getBoundingClientRect();
+            const w=Math.max(1,rect.width||window.innerWidth),h=Math.max(1,rect.height||window.innerHeight),ctx=journeyFallbackCtx;
+            journeyFallbackTime+=dt;
+            if(journeyType==='coaster'){
+                journeyRideProgress=(journeyRideProgress+dt*.035)%1;
+                journeyFallbackCamera.x=Math.sin(journeyRideProgress*Math.PI*2)*4.5;
+                journeyFallbackCamera.y=3.2+Math.sin(journeyRideProgress*Math.PI*6)*2.2;
+                journeyFallbackCamera.z=18-journeyRideProgress*130;
+            } else journeyFallbackCamera={x:0,y:journeyType==='home'?1.65:1.6,z:journeyType==='home'?5.2:5};
+            const grad=ctx.createLinearGradient(0,0,0,h);
+            if(journeyType==='coaster'){grad.addColorStop(0,'#61b9eb');grad.addColorStop(.58,'#c4e8f6');grad.addColorStop(1,'#4c7f4c');}
+            else if(journeyType==='home'){grad.addColorStop(0,'#17263a');grad.addColorStop(.6,'#3d3b40');grad.addColorStop(1,'#60442f');}
+            else {grad.addColorStop(0,'#00344e');grad.addColorStop(.6,'#05617b');grad.addColorStop(1,'#092f43');}
+            ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+            const horizon=h*.53+journeyPitch*h*.35;
+            if(journeyType==='coaster'){
+                ctx.fillStyle='#4c804b';ctx.fillRect(0,horizon,w,h-horizon);
+                const sun=fallbackProject(48,34,-90,w,h);if(sun){ctx.fillStyle='rgba(255,244,190,.9)';ctx.shadowColor='#fff1b6';ctx.shadowBlur=32;ctx.beginPath();ctx.arc(sun.x,sun.y,Math.max(15,sun.scale*5),0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}
+            } else if(journeyType==='ocean'){
+                ctx.fillStyle='rgba(2,33,52,.36)';ctx.fillRect(0,horizon,w,h-horizon);
+                for(let i=0;i<6;i++){ctx.strokeStyle=`rgba(117,224,255,${.08+i*.015})`;ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(w*.5,h*.55+i*32,w*.35+i*42,20+i*6,0,0,Math.PI*2);ctx.stroke();}
+            }
+            // Sahnedeki hareketli objeleri güncelle.
+            for(const o of journeyFallbackObjects){
+                if(o.extra?.id==='fish'){o.x+=dt*(o.extra.speed||.5);o.y=o.extra.originY+Math.sin(now*.001+(o.extra.phase||0))*.3;if(o.x>20)o.x=-20;}
+                if(o.extra?.id==='jelly')o.y+=Math.sin(now*.0008+(o.extra.phase||0))*dt*.35;
+                if(o.extra?.id==='bubble'){o.y+=dt*(o.extra.speed||.3);if(o.y>5)o.y=-3;}
+                if(o.extra?.id==='whale'){o.x+=dt*(journeyActionPulse>0?2.5:.7);o.y=1.4+Math.sin(now*.00055)*.4;if(o.x>22)o.x=-22;}
+                if(o.extra?.id==='door')o.x=-1.78+journeyDoorTarget*.7;
+                if(o.extra?.id==='visitor' || o.extra?.id==='visitorHead')o.extra.visible=journeyDoorNpcTimer<=0 && journeyDoorTarget>.35;
+            }
+            const sorted=journeyFallbackObjects.map(o=>({o,p:fallbackProject(o.x,o.y,o.z,w,h)})).filter(v=>v.p).sort((a,b)=>b.p.depth-a.p.depth);
+            sorted.forEach(v=>fallbackDrawObject(ctx,v.o,w,h));
+            // Balina hareketine çağrı eylemiyle kısa bir hız artışı ver.
+            journeyActionPulse=Math.max(0,journeyActionPulse-dt*.3);
+            // Sinematik kenar karartması ve merkez nişangâhı.
+            const vignette=ctx.createRadialGradient(w*.5,h*.5,Math.min(w,h)*.2,w*.5,h*.5,Math.max(w,h)*.72);
+            vignette.addColorStop(0,'rgba(0,0,0,0)');vignette.addColorStop(1,'rgba(0,0,0,.34)');ctx.fillStyle=vignette;ctx.fillRect(0,0,w,h);
+            if(journeyType==='coaster'){
+                // Görüşün altındaki vagon burnu: birinci şahıs hissi.
+                ctx.fillStyle='#182b3d';ctx.beginPath();ctx.moveTo(w*.35,h);ctx.lineTo(w*.43,h*.88);ctx.lineTo(w*.57,h*.88);ctx.lineTo(w*.65,h);ctx.closePath();ctx.fill();
+                ctx.strokeStyle='#fbbf24';ctx.lineWidth=Math.max(2,w*.002);ctx.beginPath();ctx.moveTo(w*.42,h*.9);ctx.lineTo(w*.58,h*.9);ctx.stroke();
+            }
+        }
+
         function journeySetControlsText() {
-            if (controlMode==='pc') journeyHint.textContent='PC: ← → etrafa bak · ↑ ↓ yukarı/aşağı bak · Fareyle sürükle · E etkileşim';
-            else if (controlMode==='tv') journeyHint.textContent='TV: 8 sola bak · 9 sağa bak · 7 yukarı · 1 aşağı · 5 sıfırla · 0 etkileşim';
-            else journeyHint.textContent='MOBİL: Ekranı parmağınla sürükle veya yön tuşlarına dokun';
+            if (controlMode==='pc') journeyHint.textContent='PC: ← → 360° bak · ↑ ↓ yukarı/aşağı · Fareyle sürükle · E etkileşim · R sıfırla';
+            else if (controlMode==='tv') journeyHint.textContent='TV KUMANDA: 8 sola · 9 sağa · 7 yukarı · 1 aşağı · 5 sıfırla · 0 etkileşim · OK = etkileşim';
+            else journeyHint.textContent='MOBİL: Parmağınla sürükle veya ekrandaki yön tuşlarını kullan · ZİL / ETKİLEŞİM düğmesine dokun';
             const pad=document.getElementById('journey-mobile-pad');
             if(pad) pad.style.display=controlMode==='mobile'?'flex':'none';
         }
         function resizeJourney() {
-            if (!journeyRenderer || !journeyCamera) return;
-            const rect=document.getElementById('journey-viewport').getBoundingClientRect();
-            const w=Math.max(1,Math.floor(rect.width||window.innerWidth));
-            const h=Math.max(1,Math.floor(rect.height||window.innerHeight));
+            if (!journeyCamera && !journeyFallbackActive) return;
+            const rect=journeyViewport.getBoundingClientRect();
+            const w=Math.max(1,Math.floor(rect.width||window.innerWidth||1280));
+            const h=Math.max(1,Math.floor(rect.height||window.innerHeight||720));
             const isTv=controlMode==='tv';
-            const maxDpr=isTv?1.3:(deviceProfile?.tier==='very-low'?0.8:deviceProfile?.tier==='low'?1:1.35);
-            const defaultBudget=isTv?3400000:2800000;
+            const maxDpr=isTv?1.45:(deviceProfile?.tier==='very-low'?0.8:deviceProfile?.tier==='low'?1:1.4);
+            const defaultBudget=isTv?4200000:3000000;
             const pixelBudget=Math.min(deviceProfile?.maxPixels||defaultBudget,defaultBudget);
             const pixelScale=Math.sqrt(pixelBudget/Math.max(1,w*h));
-            journeyRenderer.setPixelRatio(Math.min(window.devicePixelRatio||1,maxDpr,pixelScale));
-            journeyRenderer.setSize(w,h,false);
-            journeyCamera.aspect=w/h; journeyCamera.updateProjectionMatrix();
+            const dpr=Math.max(.55,Math.min(window.devicePixelRatio||1,maxDpr,pixelScale));
+            if(journeyFallbackActive && journeyFallbackCtx){
+                journeyFallbackCanvas.width=Math.max(1,Math.floor(w*dpr));
+                journeyFallbackCanvas.height=Math.max(1,Math.floor(h*dpr));
+                journeyFallbackCtx.setTransform(dpr,0,0,dpr,0,0);
+            }
+            if(journeyRenderer && journeyCamera){
+                journeyRenderer.setPixelRatio(dpr);
+                journeyRenderer.setSize(w,h,false);
+                journeyCamera.aspect=w/h; journeyCamera.updateProjectionMatrix();
+            }
         }
 
         function journeyRingDoor() {
             if(journeyType!=='home') return;
             if(journeyDoorTarget<.5){
-                journeyBellFlash=1;
-                journeyDoorTarget=1.12;
-                journeyDoorNpcTimer=1.2;
+                journeyBellFlash=1; journeyDoorTarget=1.12; journeyDoorNpcTimer=1.2;
                 journeySetStatus('Ding-dong! Kapının arkasından ayak sesleri geliyor...');
                 if(soundEnabled){ playTone(880,.18,'sine',.12); setTimeout(()=>playTone(660,.22,'sine',.1),190); }
             } else {
@@ -3173,21 +3586,22 @@
         }
         function journeyDoAction() {
             if(journeyType==='home') journeyRingDoor();
-            else if(journeyType==='coaster') { journeyYaw=0; journeyPitch=0; journeySetStatus('Görüş açısı sıfırlandı. Yolculuk devam ediyor!'); }
-            else { journeyActionPulse=1; journeySetStatus('Uzakta dev balina sana doğru yaklaşıyor!'); if(soundEnabled) playTone(330,.4,'sine',.08,520); }
+            else if(journeyType==='coaster') { journeyYaw=0; journeyPitch=0; journeySetStatus('Görüş açısı sıfırlandı. Vagon ilerlemeye devam ediyor!'); }
+            else { journeyActionPulse=1; journeySetStatus('Balina sesini duydu ve sana doğru yaklaşıyor!'); if(soundEnabled) playTone(330,.4,'sine',.08,520); }
         }
-        function journeyLook(dir,amount=.1) {
+        function journeyLook(dir,amount=.11) {
             if(dir==='left') journeyYaw+=amount;
             if(dir==='right') journeyYaw-=amount;
-            if(dir==='up') journeyPitch=Math.min(1.05,journeyPitch+amount);
-            if(dir==='down') journeyPitch=Math.max(-1.05,journeyPitch-amount);
+            if(dir==='up') journeyPitch=Math.min(1.42,journeyPitch+amount);
+            if(dir==='down') journeyPitch=Math.max(-1.42,journeyPitch-amount);
         }
         function journeyUpdateCamera() {
+            if(!journeyCamera || !journeyScene) return;
             let forward=journeyLookBase.clone();
             if(journeyType==='coaster' && journeyTrack){
-                const t=Math.min(.999,journeyRideProgress);
-                const pos=journeyTrack.getPointAt(t);
-                forward=journeyTrack.getTangentAt(t).normalize();
+                const t=Math.min(.9999,journeyRideProgress);
+                const pos=journeyTrack.getPointAt(t), tangent=journeyTrack.getTangentAt(t).normalize();
+                forward=tangent.clone();
                 journeyCamera.position.set(pos.x,pos.y+1.18,pos.z);
             }
             forward.applyAxisAngle(journeyUp,journeyYaw);
@@ -3197,39 +3611,55 @@
             journeyCamera.lookAt(journeyCamera.position.clone().add(forward));
         }
         function journeyLoop(now) {
-            if(currentGame!=='journey' || !journeyRenderer || !journeyScene) { journeyRAF=null; return; }
+            if(currentGame!=='journey' || journeyStage.classList.contains('hidden') || (!journeyFallbackActive && (!journeyRenderer || !journeyScene))){ journeyRAF=null; return; }
             journeyRAF=requestAnimationFrame(journeyLoop);
             const profile=deviceProfile||{fps:30};
             const minInterval=1000/Math.max(20,Math.min(60,profile.fps||30));
             if(now-journeyLastRender<minInterval) return;
-            const dt=Math.min(.05,journeyClock?journeyClock.getDelta():.016);
+            const dt=Math.min(.05,journeyFallbackActive ? (journeyLastRender?((now-journeyLastRender)/1000):.016) : (journeyClock?journeyClock.getDelta():.016));
             journeyLastRender=now;
-            if(journeyType==='coaster') journeyRideProgress=(journeyRideProgress+dt*.032)%0.999;
-            if(journeyDoor){ journeyDoor.rotation.y+=(journeyDoorTarget-journeyDoor.rotation.y)*Math.min(1,dt*2.4); }
-            if(journeyDoorNpcTimer>0){ journeyDoorNpcTimer-=dt; if(journeyDoorNpcTimer<=0 && journeyDoorNpc){journeyDoorNpc.visible=true; journeySetStatus('Kapıda biri var! Dilersen tekrar zili çal.');} }
+            if(journeyFallbackActive){
+                if(journeyType==='home'){
+                    if(journeyDoorTarget>0) journeyDoorTarget=Math.max(0,journeyDoorTarget-dt*.03);
+                    if(journeyDoorNpcTimer>0){journeyDoorNpcTimer-=dt;if(journeyDoorNpcTimer<=0)journeySetStatus('Kapıda biri var! İstersen kapıyı kapatabilir veya tekrar zile basabilirsin.');}
+                }
+                drawJourneyFallback(now,dt); return;
+            }
+            if(journeyType==='coaster' && journeyTrack) journeyRideProgress=(journeyRideProgress+dt*.026)%1;
+            if(journeyDoor) journeyDoor.rotation.y+=(journeyDoorTarget-journeyDoor.rotation.y)*Math.min(1,dt*2.4);
+            if(journeyDoorNpcTimer>0){journeyDoorNpcTimer-=dt;if(journeyDoorNpcTimer<=0 && journeyDoorNpc){journeyDoorNpc.visible=true;journeySetStatus('Kapıda biri var! Dilersen tekrar zili çal.');}}
             journeyBellFlash=Math.max(0,journeyBellFlash-dt*1.8);
             if(journeyWhale){
-                const speed=journeyActionPulse>0?1.9:.68;
+                const speed=journeyActionPulse>0?2.2:.68;
                 journeyWhale.position.x+=dt*speed;
                 journeyWhale.position.y=1.4+Math.sin(now*.0006)*.45;
-                if(journeyWhale.position.x>20) journeyWhale.position.x=-22;
+                if(journeyWhale.position.x>23)journeyWhale.position.x=-24;
                 journeyActionPulse=Math.max(0,journeyActionPulse-dt*.28);
             }
-            journeyFish.forEach((f,i)=>{f.position.x+=dt*f.userData.speed*(i%2?1:-1);f.position.y=f.userData.originY+Math.sin(now*.001+f.userData.phase)*.25;if(f.position.x>18)f.position.x=-18;if(f.position.x< -18)f.position.x=18;});
+            journeyFish.forEach((f,i)=>{f.position.x+=dt*f.userData.speed*(i%2?1:-1);f.position.y=f.userData.originY+Math.sin(now*.001+f.userData.phase)*.25;if(f.position.x>19)f.position.x=-19;if(f.position.x< -19)f.position.x=19;});
             journeyBubbles.forEach(b=>{b.position.y+=dt*b.userData.speed;if(b.position.y>5)b.position.y=-3;b.position.x+=Math.sin(now*.0007+b.userData.phase)*dt*.12;});
+            journeyJellies.forEach(j=>{j.position.y+=Math.sin(now*.0008+j.userData.phase)*dt*.35;j.rotation.z=Math.sin(now*.001+j.userData.phase)*.08;});
             journeyUpdateCamera();
             journeyRenderer.render(journeyScene,journeyCamera);
         }
         function stopJourney() {
             if(journeyRAF){cancelAnimationFrame(journeyRAF);journeyRAF=null;}
             if(journeyClock) journeyClock.stop();
+            journeyHeldKeys=Object.create(null);
         }
         journeySceneButtons.forEach(btn=>btn.addEventListener('click',()=>setJourneyScene(btn.dataset.journeyScene)));
         journeyActionBtn.addEventListener('click',journeyDoAction);
         document.getElementById('journey-reset-btn').addEventListener('click',()=>{journeyYaw=0;journeyPitch=0;});
+        document.getElementById('journey-exit-btn').addEventListener('click',()=>{menuOpenBtn.click();});
+        document.getElementById('journey-fullscreen-btn').addEventListener('click',async()=>{
+            try{if(!document.fullscreenElement){await journeyStage.requestFullscreen?.();}else{await document.exitFullscreen?.();}}
+            catch(e){journeySetStatus('Tarayıcı tam ekran izni vermedi; oyun zaten ekranı kaplıyor.');}
+        });
         journeyCanvas.addEventListener('pointerdown',e=>{journeyDragging=true;journeyLastPointer={x:e.clientX,y:e.clientY};try{journeyCanvas.setPointerCapture(e.pointerId);}catch(err){};});
-        journeyCanvas.addEventListener('pointermove',e=>{if(!journeyDragging||!journeyLastPointer)return;const dx=e.clientX-journeyLastPointer.x,dy=e.clientY-journeyLastPointer.y;journeyYaw-=dx*.0045;journeyPitch=Math.max(-1.05,Math.min(1.05,journeyPitch-dy*.004));journeyLastPointer={x:e.clientX,y:e.clientY};});
-        ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>journeyCanvas.addEventListener(ev,()=>{journeyDragging=false;journeyLastPointer=null;}));
+        journeyFallbackCanvas.addEventListener('pointerdown',e=>{journeyDragging=true;journeyLastPointer={x:e.clientX,y:e.clientY};try{journeyFallbackCanvas.setPointerCapture(e.pointerId);}catch(err){};});
+        function journeyPointerMove(e){if(!journeyDragging||!journeyLastPointer)return;const dx=e.clientX-journeyLastPointer.x,dy=e.clientY-journeyLastPointer.y;journeyYaw-=dx*.0045;journeyPitch=Math.max(-1.42,Math.min(1.42,journeyPitch-dy*.004));journeyLastPointer={x:e.clientX,y:e.clientY};}
+        [journeyCanvas,journeyFallbackCanvas].forEach(c=>c.addEventListener('pointermove',journeyPointerMove));
+        ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>[journeyCanvas,journeyFallbackCanvas].forEach(c=>c.addEventListener(ev,()=>{journeyDragging=false;journeyLastPointer=null;})));
         document.querySelectorAll('[data-look]').forEach(btn=>{
             const dir=btn.dataset.look;
             const act=e=>{e.preventDefault();journeyLook(dir,.16);};
@@ -3237,14 +3667,16 @@
         });
         window.addEventListener('keydown',e=>{
             if(currentGame!=='journey' || journeyStage.classList.contains('hidden')) return;
-            const code=e.code, key=e.key;
-            if(controlMode==='tv'){
+            const code=e.code,key=e.key;
+            const isTV=controlMode==='tv';
+            if(isTV){
                 if(code==='Digit8'||code==='Numpad8'||key==='8'){e.preventDefault();journeyLook('left');}
                 else if(code==='Digit9'||code==='Numpad9'||key==='9'){e.preventDefault();journeyLook('right');}
                 else if(code==='Digit7'||code==='Numpad7'||key==='7'){e.preventDefault();journeyLook('up');}
                 else if(code==='Digit1'||code==='Numpad1'||key==='1'){e.preventDefault();journeyLook('down');}
                 else if(code==='Digit5'||code==='Numpad5'||key==='5'){e.preventDefault();journeyYaw=0;journeyPitch=0;}
                 else if(code==='Digit0'||code==='Numpad0'||key==='0'||code==='Enter'||code==='NumpadEnter'){e.preventDefault();journeyDoAction();}
+                else if(code==='Escape'||code==='Backspace'){e.preventDefault();menuOpenBtn.click();}
             } else if(controlMode==='pc'){
                 if(code==='ArrowLeft'){e.preventDefault();journeyLook('left');}
                 else if(code==='ArrowRight'){e.preventDefault();journeyLook('right');}
@@ -3252,19 +3684,23 @@
                 else if(code==='ArrowDown'){e.preventDefault();journeyLook('down');}
                 else if(code==='KeyE'||code==='Space'){e.preventDefault();journeyDoAction();}
                 else if(code==='KeyR'){e.preventDefault();journeyYaw=0;journeyPitch=0;}
-            } else {
-                if(code==='KeyE'||code==='Space') {e.preventDefault();journeyDoAction();}
-            }
+                else if(code==='Escape'){e.preventDefault();menuOpenBtn.click();}
+            } else if(code==='KeyE'||code==='Space') {e.preventDefault();journeyDoAction();}
         });
         window.addEventListener('resize',()=>{if(currentGame==='journey')resizeJourney();});
-
+        if(window.visualViewport) window.visualViewport.addEventListener('resize',()=>{if(currentGame==='journey')resizeJourney();});
+        document.addEventListener('fullscreenchange',()=>{if(currentGame==='journey')setTimeout(resizeJourney,80);});
         // ==========================================
         // BAŞLANGIÇ
         // ==========================================
         window.onload = function () {
             players = createPlayers();
             refreshDeviceProfile();
-            setControlMode('pc');
+            const ua = navigator.userAgent || '';
+            const tvAgent = /SmartTV|SMART-TV|Tizen|Web0S|webOS|NetCast|Android TV|GoogleTV|AppleTV|AFT[A-Z0-9]+|HbbTV|BRAVIA|Viera|Roku|Hisense|Philips.*TV|AQUOS/i.test(ua);
+            const maxScreenSide = Math.max(screen.width || 0, screen.height || 0);
+            const tvViewport = maxScreenSide >= 2500 || (maxScreenSide >= 1900 && matchMedia('(pointer: coarse)').matches);
+            setControlMode((tvAgent || tvViewport) ? 'tv' : 'pc');
             updateGameSwitcherUI();
             updateMenuFocus();
             resizeCanvas();
