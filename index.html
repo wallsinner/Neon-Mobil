@@ -16,8 +16,8 @@
         html, body {
             margin: 0;
             padding: 0;
-            width: 100vw;
-            height: 100vh;
+            width: 100%;
+            height: 100%;
             font-family: 'Inter', sans-serif;
             touch-action: none;
             user-select: none;
@@ -54,6 +54,21 @@
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
+        }
+        /* TV ve buyuk ekranlarda karakter SVGlerinin kesin gorunmesi icin acik boyutlandirma */
+        .barbie-mini-doll-box svg {
+            width: 88px;
+            height: 138px;
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+        .barbie-podium-doll-box svg {
+            width: 118px;
+            height: 185px;
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
         }
     </style>
 </head>
@@ -138,22 +153,22 @@
                 </div>
 
                 <!-- 3 Oyuncunun Giydirdigi Kucuk Barbie Onizlemeleri (Canli Guncellenir) -->
-                <div class="flex-1 w-full grid grid-cols-3 gap-2 my-1.5 items-stretch">
+                <div class="flex-1 w-full min-h-[145px] grid grid-cols-3 gap-2 my-1.5 items-stretch">
                     <div id="barbie-mini-card-0" class="bg-slate-950 rounded-2xl border-2 border-cyan-400 flex flex-col items-center justify-between p-1.5 shadow-lg transition">
                         <span class="text-[10px] sm:text-xs font-extrabold text-cyan-300">1. OYUNCU</span>
-                        <div id="barbie-doll-0" class="w-full flex-1 flex items-center justify-center overflow-hidden"></div>
+                        <div id="barbie-doll-0" class="barbie-mini-doll-box w-full h-36 sm:h-44 flex items-center justify-center overflow-hidden"></div>
                         <span id="barbie-status-0" class="text-[9px] font-bold text-cyan-200 bg-cyan-500/20 px-1.5 py-0.5 rounded-full">GIYINIYOR</span>
                     </div>
 
                     <div id="barbie-mini-card-1" class="bg-slate-950 rounded-2xl border-2 border-slate-800 flex flex-col items-center justify-between p-1.5 transition">
                         <span class="text-[10px] sm:text-xs font-extrabold text-rose-300">2. OYUNCU</span>
-                        <div id="barbie-doll-1" class="w-full flex-1 flex items-center justify-center overflow-hidden"></div>
+                        <div id="barbie-doll-1" class="barbie-mini-doll-box w-full h-36 sm:h-44 flex items-center justify-center overflow-hidden"></div>
                         <span id="barbie-status-1" class="text-[9px] font-bold text-slate-400 px-1.5 py-0.5 rounded-full">BEKLIYOR</span>
                     </div>
 
                     <div id="barbie-mini-card-2" class="bg-slate-950 rounded-2xl border-2 border-slate-800 flex flex-col items-center justify-between p-1.5 transition">
                         <span class="text-[10px] sm:text-xs font-extrabold text-emerald-300">3. OYUNCU</span>
-                        <div id="barbie-doll-2" class="w-full flex-1 flex items-center justify-center overflow-hidden"></div>
+                        <div id="barbie-doll-2" class="barbie-mini-doll-box w-full h-36 sm:h-44 flex items-center justify-center overflow-hidden"></div>
                         <span id="barbie-status-2" class="text-[9px] font-bold text-slate-400 px-1.5 py-0.5 rounded-full">BEKLIYOR</span>
                     </div>
                 </div>
@@ -1137,6 +1152,13 @@
             }
         }
 
+        // Baslangic menusunde mod degistirilirken barbieOutfits dizisinin hazir olmasini sagla
+        barbieOutfits = [
+            createDefaultOutfit(0),
+            createDefaultOutfit(1),
+            createDefaultOutfit(2)
+        ];
+
         function initBarbieGame() {
             barbieCurrentPlayer = 0;
             barbieActiveCatIndex = 0;
@@ -1154,7 +1176,7 @@
         function buildItemIconSVG(catKey, item) {
             if (item.color === 'none') {
                 return `
-                    <svg viewBox="0 0 64 64" class="w-11 h-11 sm:w-12 sm:h-12">
+                    <svg viewBox="0 0 64 64" width="44" height="44">
                         <circle cx="32" cy="32" r="22" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
                         <line x1="18" y1="46" x2="46" y2="18" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
                     </svg>
@@ -1165,9 +1187,8 @@
 
             if (catKey === 'shoes') {
                 if (item.style === 'sandal') {
-                    // Pembe / Altin Sandalet Sembolu
                     return `
-                        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
                             <path d="M10 46 Q32 48 54 44 L56 49 Q32 53 8 50 Z" fill="#d97706"/>
                             <path d="M12 45 Q32 46 52 43" stroke="${c}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
                             <path d="M16 45 L16 30 L24 30 L24 45" stroke="${c}" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
@@ -1179,21 +1200,21 @@
                     `;
                 } else if (item.style === 'heel') {
                     return `
-                        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
                             <path d="M14 24 L20 24 L20 48 L15 48 L15 32 Q26 36 38 44 L54 44 Q56 48 50 49 L34 49 Q24 40 14 34 Z" fill="${c}"/>
                             <path d="M36 44 Q44 38 52 44" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.7"/>
                         </svg>
                     `;
                 } else if (item.style === 'boot') {
                     return `
-                        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
                             <path d="M18 14 L34 14 L34 36 Q44 38 52 43 L52 50 L16 50 L16 44 L18 44 Z" fill="${c}" stroke="#ffffff" stroke-width="1.5"/>
                             <line x1="26" y1="18" x2="26" y2="34" stroke="#0f172a" stroke-width="2.5"/>
                         </svg>
                     `;
                 } else {
                     return `
-                        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
                             <path d="M12 34 L24 30 L32 35 Q44 37 54 42 L54 49 L12 49 Z" fill="${c}" stroke="#94a3b8" stroke-width="1.5"/>
                             <rect x="12" y="45" width="42" height="4" rx="2" fill="#cbd5e1"/>
                         </svg>
@@ -1203,7 +1224,7 @@
 
             if (catKey === 'hair') {
                 return `
-                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                    <svg viewBox="0 0 64 64" width="48" height="48">
                         <path d="M14 34 Q12 12 32 10 Q52 12 50 34 Q54 48 46 54 Q40 42 32 42 Q24 42 18 54 Q10 48 14 34 Z" fill="${c}"/>
                         <circle cx="32" cy="30" r="10" fill="#fde68a"/>
                         <path d="M21 26 Q32 16 43 26" stroke="${c}" stroke-width="5" fill="none"/>
@@ -1213,7 +1234,7 @@
 
             if (catKey === 'eyes') {
                 return `
-                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                    <svg viewBox="0 0 64 64" width="48" height="48">
                         <path d="M8 32 Q32 14 56 32 Q32 50 8 32 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
                         <circle cx="32" cy="32" r="10" fill="${c}"/>
                         <circle cx="32" cy="32" r="5" fill="#0f172a"/>
@@ -1225,7 +1246,7 @@
 
             if (catKey === 'top') {
                 return `
-                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                    <svg viewBox="0 0 64 64" width="48" height="48">
                         <path d="M18 16 L26 14 Q32 20 38 14 L46 16 L54 28 L46 33 L42 26 L42 48 L22 48 L22 26 L18 33 L10 28 Z" fill="${c}" stroke="#ffffff" stroke-width="1.5"/>
                     </svg>
                 `;
@@ -1233,7 +1254,7 @@
 
             if (catKey === 'bottom') {
                 return `
-                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                    <svg viewBox="0 0 64 64" width="48" height="48">
                         <path d="M20 16 L44 16 L52 48 L12 48 Z" fill="${c}" stroke="#ffffff" stroke-width="1.5"/>
                         <line x1="20" y1="21" x2="44" y2="21" stroke="#ffffff" stroke-width="2" opacity="0.6"/>
                     </svg>
@@ -1242,7 +1263,7 @@
 
             if (catKey === 'dress') {
                 return `
-                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                    <svg viewBox="0 0 64 64" width="48" height="48">
                         <path d="M23 12 L27 12 L32 18 L37 12 L41 12 L40 28 L52 52 L12 52 L24 28 Z" fill="${c}" stroke="#ffffff" stroke-width="1.5"/>
                         <line x1="23" y1="28" x2="41" y2="28" stroke="#facc15" stroke-width="3"/>
                     </svg>
@@ -1252,7 +1273,7 @@
             if (catKey === 'jewelry') {
                 if (item.style === 'crown') {
                     return `
-                        <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                        <svg viewBox="0 0 64 64" width="48" height="48">
                             <path d="M12 44 L16 22 L26 34 L32 16 L38 34 L48 22 L52 44 Z" fill="${c}" stroke="#ffffff" stroke-width="1.5"/>
                             <circle cx="32" cy="14" r="3" fill="#ffffff"/>
                             <circle cx="16" cy="20" r="2.5" fill="#ffffff"/>
@@ -1261,7 +1282,7 @@
                     `;
                 }
                 return `
-                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                    <svg viewBox="0 0 64 64" width="48" height="48">
                         <path d="M16 18 Q32 42 48 18" stroke="#e2e8f0" stroke-width="3" fill="none"/>
                         <polygon points="32,32 39,40 32,50 25,40" fill="${c}" stroke="#ffffff" stroke-width="1.5"/>
                     </svg>
@@ -1270,7 +1291,7 @@
 
             if (catKey === 'bag') {
                 return `
-                    <svg viewBox="0 0 64 64" class="w-12 h-12 sm:w-14 sm:h-14">
+                    <svg viewBox="0 0 64 64" width="48" height="48">
                         <path d="M24 24 Q24 12 32 12 Q40 12 40 24" stroke="#facc15" stroke-width="3.5" fill="none"/>
                         <rect x="14" y="24" width="36" height="26" rx="6" fill="${c}" stroke="#ffffff" stroke-width="1.5"/>
                         <circle cx="32" cy="36" r="3" fill="#facc15"/>
@@ -1282,14 +1303,15 @@
         }
 
         function buildDollSVG(outfit) {
-            const hair = BARBIE_CATEGORIES[0].items[outfit.hair];
-            const eyes = BARBIE_CATEGORIES[1].items[outfit.eyes];
-            const top = BARBIE_CATEGORIES[2].items[outfit.top];
-            const bottom = BARBIE_CATEGORIES[3].items[outfit.bottom];
-            const dress = BARBIE_CATEGORIES[4].items[outfit.dress];
-            const shoes = BARBIE_CATEGORIES[5].items[outfit.shoes];
-            const jewelry = BARBIE_CATEGORIES[6].items[outfit.jewelry];
-            const bag = BARBIE_CATEGORIES[7].items[outfit.bag];
+            const safeOutfit = outfit || createDefaultOutfit(0);
+            const hair = BARBIE_CATEGORIES[0].items[safeOutfit.hair] || BARBIE_CATEGORIES[0].items[0];
+            const eyes = BARBIE_CATEGORIES[1].items[safeOutfit.eyes] || BARBIE_CATEGORIES[1].items[0];
+            const top = BARBIE_CATEGORIES[2].items[safeOutfit.top] || BARBIE_CATEGORIES[2].items[0];
+            const bottom = BARBIE_CATEGORIES[3].items[safeOutfit.bottom] || BARBIE_CATEGORIES[3].items[0];
+            const dress = BARBIE_CATEGORIES[4].items[safeOutfit.dress] || BARBIE_CATEGORIES[4].items[0];
+            const shoes = BARBIE_CATEGORIES[5].items[safeOutfit.shoes] || BARBIE_CATEGORIES[5].items[0];
+            const jewelry = BARBIE_CATEGORIES[6].items[safeOutfit.jewelry] || BARBIE_CATEGORIES[6].items[0];
+            const bag = BARBIE_CATEGORIES[7].items[safeOutfit.bag] || BARBIE_CATEGORIES[7].items[0];
 
             let hairBack = '';
             if (hair.style === 'long') {
@@ -1366,7 +1388,7 @@
             }
 
             return `
-                <svg viewBox="0 0 200 315" class="h-full max-h-full w-auto drop-shadow-xl">
+                <svg viewBox="0 0 200 315" width="100" height="158">
                     <!-- Podyum Zemini -->
                     <ellipse cx="100" cy="300" rx="58" ry="10" fill="#1e293b" stroke="#475569" stroke-width="2"/>
                     
@@ -1623,7 +1645,7 @@
             podiumContainer.innerHTML = results.map((r) => `
                 <div class="bg-slate-900 border-2 rounded-2xl p-2 sm:p-3 flex flex-col items-center text-center" style="border-color:${r.color}">
                     <span class="text-xs sm:text-sm font-black mb-1" style="color:${r.color}">${r.name}</span>
-                    <div class="h-36 sm:h-48 w-full flex items-center justify-center my-1">
+                    <div class="barbie-podium-doll-box h-36 sm:h-48 w-full flex items-center justify-center my-1">
                         ${buildDollSVG(r.outfit)}
                     </div>
                     <div class="w-full bg-slate-950 rounded-xl py-1.5 px-2 mt-1 border border-slate-800">
