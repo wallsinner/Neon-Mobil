@@ -742,68 +742,6 @@
             #fight-gym-ui { bottom:6px; }
         }
 
-    
-        /* ===== 8. OYUN: KARA KULE TYCOON ===== */
-        #tower-stage {
-            position: fixed !important;
-            inset: 0 !important;
-            width: 100vw !important;
-            height: 100vh !important;
-            height: 100dvh !important;
-            z-index: 2147482100 !important;
-            background: radial-gradient(circle at 50% 15%, #1e1b4b 0%, #090d16 55%, #020617 100%);
-            color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            isolation: isolate;
-        }
-        .kt-glass {
-            background: linear-gradient(145deg, rgba(15, 23, 42, 0.92), rgba(30, 27, 75, 0.78));
-            border: 1px solid rgba(168, 85, 247, 0.35);
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        .kt-btn {
-            border: 1px solid rgba(168, 85, 247, 0.45);
-            border-radius: 14px;
-            font-weight: 900;
-            transition: transform 0.12s ease, filter 0.12s ease, background 0.12s ease;
-        }
-        .kt-btn:active:not(:disabled) { transform: scale(0.96); }
-        .kt-btn:disabled { opacity: 0.48; filter: grayscale(0.75); cursor: not-allowed; }
-        .kt-floor-card {
-            border: 1.5px solid rgba(148, 163, 184, 0.25);
-            background: rgba(15, 23, 42, 0.85);
-            border-radius: 16px;
-            transition: border-color 0.15s, transform 0.15s, background 0.15s;
-        }
-        .kt-floor-card.selected {
-            border-color: #c084fc;
-            background: linear-gradient(135deg, rgba(88, 28, 135, 0.45), rgba(15, 23, 42, 0.95));
-            box-shadow: 0 0 20px rgba(192, 132, 252, 0.22);
-        }
-        .kt-floor-card.locked {
-            border-style: dashed;
-            opacity: 0.82;
-        }
-        @keyframes ktFloatUp {
-            0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
-            100% { opacity: 0; transform: translate(-50%, -46px) scale(1.15); }
-        }
-        .kt-float-text {
-            position: absolute;
-            pointer-events: none;
-            font-weight: 900;
-            color: #fde047;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.9);
-            animation: ktFloatUp 0.85s ease-out forwards;
-            z-index: 30;
-        }
-        body.mode-tv #tower-stage { font-size: 1.15rem; }
-        body.mode-tv #tower-stage .kt-tv-lg { font-size: clamp(16px, 1.15vw, 24px); padding: 14px 20px; }
-
     </style>
 </head>
 <body class="flex flex-col">
@@ -1089,78 +1027,6 @@
             <div id="fight-hint">PC: J hızlı · K güçlü · L blok · SHIFT kaçın | TV: 1-4 | Menü: ESC</div>
         </section>
 
-
-        <!-- 8. OYUN: KARA KULE TYCOON -->
-        <section id="tower-stage" class="hidden" aria-label="Kara Kule Tycoon oyunu">
-            <div class="px-3 sm:px-6 py-2.5 bg-slate-950/90 border-b border-purple-500/30 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                <div class="flex items-center gap-2.5">
-                    <span class="text-xl sm:text-2xl">🏰</span>
-                    <div>
-                        <div class="text-sm sm:text-xl font-black tracking-wider bg-gradient-to-r from-purple-300 via-amber-300 to-cyan-300 bg-clip-text text-transparent">KARA KULE TYCOON</div>
-                        <div id="kt-rank-badge" class="text-[10px] sm:text-xs font-extrabold text-purple-300">KULE SEVİYESİ 1 · GÖLGE ÇIRAĞI</div>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <div class="kt-glass px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black text-amber-300">🪙 <span id="kt-gold">0</span> ALTIN</div>
-                    <div class="kt-glass px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black text-cyan-300">⚡ <span id="kt-gps">0</span>/sn</div>
-                    <div class="kt-glass px-3 py-1.5 rounded-xl text-xs sm:text-sm font-black text-fuchsia-300">🔮 <span id="kt-shards">0</span> KRISTAL</div>
-                    <button id="kt-menu-btn" type="button" class="kt-btn kt-tv-lg px-3 py-1.5 bg-slate-900 hover:bg-slate-800 text-slate-200 text-xs">☰ OYUNLAR</button>
-                </div>
-            </div>
-
-            <div class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-3 p-3 sm:p-4 overflow-hidden">
-                <!-- Sol: Kara Kule Görünümü ve Kristal Çekirdek -->
-                <div class="lg:col-span-5 flex flex-col justify-between kt-glass rounded-3xl p-3 sm:p-4 relative overflow-hidden min-h-[230px]">
-                    <div class="flex items-center justify-between gap-2 z-10">
-                        <div>
-                            <div class="text-[11px] font-black tracking-widest text-purple-300">KARA KULE ÇEKİRDEĞİ</div>
-                            <div id="kt-tower-stats" class="text-xs text-slate-300 font-bold mt-0.5">Açık Kat: 1 / 6 · Tıklama Gücü: +1</div>
-                        </div>
-                        <button id="kt-prestige-btn" type="button" class="kt-btn px-3 py-1.5 bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white text-[11px] sm:text-xs">🔮 YÜKSELİŞ (+0 Kristal)</button>
-                    </div>
-
-                    <div id="kt-visual-wrap" class="relative flex-1 my-2 rounded-2xl bg-slate-950/80 border border-purple-500/25 overflow-hidden flex items-center justify-center">
-                        <canvas id="kt-tower-canvas" class="w-full h-full block"></canvas>
-                        <button id="kt-tap-core-btn" type="button" class="kt-btn absolute bottom-3 left-1/2 -translate-x-1/2 px-5 py-2.5 bg-gradient-to-r from-amber-400 via-purple-500 to-cyan-400 text-slate-950 text-xs sm:text-sm shadow-xl">
-                            ⚡ KARANLIK ENERJİ TOPLA (+<span id="kt-click-power">1</span>)
-                        </button>
-                    </div>
-
-                    <div id="kt-feedback" class="text-xs font-bold text-center text-amber-200 bg-slate-950/75 border border-slate-800 rounded-xl px-3 py-2 truncate">
-                        Kule katları inşa et, büyücü ve muhafızları geliştir, Kara Kule'yi zirveye taşı!
-                    </div>
-                </div>
-
-                <!-- Sağ: Kule Katları ve Yükseltmeler -->
-                <div class="lg:col-span-7 flex flex-col kt-glass rounded-3xl p-3 sm:p-4 min-h-0 overflow-hidden">
-                    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-800 shrink-0">
-                        <div>
-                            <div class="text-xs sm:text-sm font-black text-white">KULE KATLARI & ÜRETİM BİRİMLERİ</div>
-                            <div id="kt-controls-hint" class="text-[11px] text-slate-400 font-semibold">PC: Space enerji · 1-6 kat seç · E geliştir | TV: OK enerji · 1-6 kat · 0 geliştir</div>
-                        </div>
-                        <button id="kt-collect-surge-btn" type="button" class="kt-btn px-3 py-1.5 bg-amber-500/20 border-amber-400/50 text-amber-300 text-xs shrink-0">✨ BONUS SANDIK</button>
-                    </div>
-
-                    <div id="kt-floors-list" class="flex-1 overflow-y-auto space-y-2 my-2.5 pr-1"></div>
-
-                    <div class="pt-2.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
-                        <div class="min-w-0">
-                            <div id="kt-selected-title" class="text-xs sm:text-sm font-black text-purple-200 truncate">1. Zindan Ocağı (Sv. 1)</div>
-                            <div id="kt-selected-desc" class="text-[11px] text-slate-300 truncate">Karanlık cevher eritir ve saniyede altın üretir.</div>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button id="kt-upgrade-btn" type="button" class="kt-btn kt-tv-lg px-4 py-2.5 bg-gradient-to-r from-purple-500 to-cyan-500 text-slate-950 text-xs sm:text-sm">
-                                ⬆️ GELİŞTİR (15 Altın)
-                            </button>
-                            <button id="kt-upgrade-max-btn" type="button" class="kt-btn px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs">
-                                x5
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- BAŞLANGIÇ EKRANI -->
         <div id="start-overlay" class="absolute inset-0 bg-slate-950 flex items-center justify-center p-3 pb-20 z-30 screen-fade">
             <div class="max-w-lg w-full bg-slate-900 border-2 border-slate-700 rounded-3xl p-5 sm:p-6 text-center shadow-2xl">
@@ -1168,7 +1034,7 @@
                 <p class="text-slate-300 text-xs sm:text-sm mb-3">Oyunu ve cihaz kontrol modunu seçin!</p>
                 <div class="mb-3">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">1. OYUN SEÇ</p>
-                    <div class="grid grid-cols-4 sm:grid-cols-8 gap-1">
+                    <div class="grid grid-cols-3 sm:grid-cols-7 gap-1">
                         <button id="game-pick-rush" type="button" data-focus-idx="0" class="menu-focus-item py-2 px-1 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-[10px] sm:text-[11px] transition">RUSH</button>
                         <button id="game-pick-barbie" type="button" data-focus-idx="1" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition">BARBIE</button>
                         <button id="game-pick-cards" type="button" data-focus-idx="2" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition">KART</button>
@@ -1176,19 +1042,18 @@
                         <button id="game-pick-feed" type="button" data-focus-idx="4" class="menu-focus-item py-2 px-1 rounded-2xl bg-gradient-to-r from-pink-500/30 to-cyan-500/30 border-2 border-pink-400 text-pink-200 font-extrabold text-[10px] sm:text-[11px] transition">FEED</button>
                         <button id="game-pick-journey" type="button" data-focus-idx="5" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-cyan-200 font-extrabold text-[10px] sm:text-[11px] transition">360° 3D</button>
                         <button id="game-pick-fight" type="button" data-focus-idx="6" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-amber-200 font-extrabold text-[10px] sm:text-[11px] transition">FIGHT</button>
-                        <button id="game-pick-tower" type="button" data-focus-idx="7" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-purple-200 font-extrabold text-[10px] sm:text-[11px] transition">KARA KULE</button>
                     </div>
                 </div>
                 <div class="mb-3">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">2. CİHAZ MODU SEÇ</p>
                     <div class="grid grid-cols-3 gap-2">
-                        <button id="mode-btn-pc" type="button" data-focus-idx="8" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition">PC MODU</button>
-                        <button id="mode-btn-tv" type="button" data-focus-idx="9" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">TV MODU</button>
-                        <button id="mode-btn-mobile" type="button" data-focus-idx="10" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">MOBİL MODU</button>
+                        <button id="mode-btn-pc" type="button" data-focus-idx="7" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition">PC MODU</button>
+                        <button id="mode-btn-tv" type="button" data-focus-idx="8" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">TV MODU</button>
+                        <button id="mode-btn-mobile" type="button" data-focus-idx="9" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">MOBİL MODU</button>
                     </div>
                 </div>
                 <div id="mode-info-box" class="bg-slate-950 rounded-2xl p-3 mb-4 border border-slate-800 text-left space-y-1.5 min-h-[80px]"></div>
-                <button id="start-btn" type="button" data-focus-idx="11" class="menu-focus-item w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-emerald-500 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">OYNA (TV: OK / 0)</button>
+                <button id="start-btn" type="button" data-focus-idx="10" class="menu-focus-item w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-emerald-500 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">OYNA (TV: OK / 0)</button>
             </div>
         </div>
 
@@ -1215,7 +1080,6 @@
             <button id="switch-feed-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 font-black text-xs transition">FEED</button>
             <button id="switch-journey-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 font-black text-xs transition">360°</button>
             <button id="switch-fight-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 font-black text-xs transition">FIGHT</button>
-            <button id="switch-tower-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-200 font-black text-xs transition">KARA KULE</button>
         </div>
 
     </main>
@@ -1318,7 +1182,7 @@
 
         let currentGame = 'rush';
         let controlMode = 'pc';
-        let menuFocusIndex = 11;
+        let menuFocusIndex = 10;
         let gameState = 'menu';
         let soundEnabled = true;
         let audioCtx = null;
@@ -1395,7 +1259,6 @@
             switchFeedBtn.className = base + ' text-pink-300';
             switchJourneyBtn.className = base + ' text-cyan-200';
             switchFightBtn.className = base + ' text-amber-200';
-            switchTowerBtn.className = base + ' text-purple-200';
             gamePickRush.className = menuBase;
             gamePickBarbie.className = menuBase;
             gamePickCards.className = menuBase;
@@ -1403,7 +1266,6 @@
             gamePickFeed.className = menuBase;
             gamePickJourney.className = menuBase;
             gamePickFight.className = menuBase;
-            gamePickTower.className = menuBase;
 
             if (currentGame === 'rush') {
                 switchRushBtn.className = 'px-2.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs transition';
@@ -1423,12 +1285,9 @@
             } else if (currentGame === 'journey') {
                 switchJourneyBtn.className = 'px-2.5 py-1.5 rounded-xl bg-cyan-400 text-slate-950 font-black text-xs transition';
                 gamePickJourney.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-cyan-500/20 border-2 border-cyan-300 text-cyan-100 font-extrabold text-[10px] sm:text-[11px] transition';
-            } else if (currentGame === 'fight') {
+            } else {
                 switchFightBtn.className = 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs transition';
                 gamePickFight.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-amber-500/20 border-2 border-amber-300 text-amber-100 font-extrabold text-[10px] sm:text-[11px] transition';
-            } else {
-                switchTowerBtn.className = 'px-2.5 py-1.5 rounded-xl bg-purple-400 text-slate-950 font-black text-xs transition';
-                gamePickTower.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-purple-500/25 border-2 border-purple-300 text-purple-100 font-extrabold text-[10px] sm:text-[11px] transition';
             }
             updateMenuInfoBox();
             updateMenuFocus();
@@ -1448,7 +1307,6 @@
             const previousGame = currentGame;
             currentGame = game;
             if (previousGame === 'fight' && game !== 'fight') stopFightLoop();
-            if (previousGame === 'tower' && game !== 'tower') stopKaraKuleTycoon();
             if (game === 'rush' && !document.hidden && !rafId) {
                 lastTime = performance.now();
                 lastRushRenderTime = 0;
@@ -1469,10 +1327,8 @@
                 feedStage.classList.add('hidden');
                 journeyStage.classList.add('hidden');
                 fightStage.classList.add('hidden');
-                if (towerStage) towerStage.classList.add('hidden');
                 stopJourney();
                 stopFightLoop();
-                stopKaraKuleTycoon();
                 mobileControls.style.display = 'none';
 
                 if (currentGame === 'rush') {
@@ -1514,13 +1370,6 @@
                     fightStage.classList.remove('hidden');
                     fightStage.classList.add('screen-fade');
                     startFightGame();
-                } else if (currentGame === 'tower') {
-                    gameState = 'tower';
-                    if (towerStage) {
-                        towerStage.classList.remove('hidden');
-                        towerStage.classList.add('screen-fade');
-                    }
-                    initKaraKuleTycoon();
                 }
             }
         }
@@ -1539,8 +1388,6 @@
         gamePickFeed.addEventListener('click', () => switchGame('feed', false));
         gamePickJourney.addEventListener('click', () => switchGame('journey', false));
         gamePickFight.addEventListener('click', () => switchGame('fight', false));
-        switchTowerBtn.addEventListener('click', () => switchGame('tower', true));
-        gamePickTower.addEventListener('click', () => switchGame('tower', false));
 
         function updateMenuFocus() {
             document.querySelectorAll('.menu-focus-item').forEach((el) => {
@@ -1575,9 +1422,6 @@
             } else if (currentGame === 'fight') {
                 const hint = controlMode === 'pc' ? 'J hızlı hamle · K güçlü hamle · L blok · SHIFT kaçın · ESC menü' : controlMode === 'tv' ? '1 hızlı · 2 güçlü · 3 blok · 4 kaçın · Salon: 1-5 seç / 0 işlem' : 'Ekrandaki büyük dövüş tuşlarını kullan. Salon kartlarına dokunarak istasyon seç.';
                 modeInfoBox.innerHTML = `<p class="text-xs text-amber-200 font-bold text-center">🥊 NEON FIGHT: rastgele rakiplere karşı tek kişilik arena + 5 istasyonlu halter salonu. Kazan, coin biriktir, yeni salonları aç ve gücünü yükselt.<br><span class="text-slate-400 text-[11px]">${hint}</span></p>`;
-            } else if (currentGame === 'tower') {
-                const hint = controlMode === 'pc' ? 'Space enerji topla · 1-6 kat seç · E geliştir · ESC menü' : controlMode === 'tv' ? 'OK / 0 enerji topla · 1-6 kat seç · 9 geliştir · GERİ menü' : 'Enerji butonuna dokunarak altın topla, yeni kule katları inşa et ve yükselt.';
-                modeInfoBox.innerHTML = `<p class="text-xs text-purple-200 font-bold text-center">🏰 KARA KULE TYCOON: Zindan Ocağı'ndan Karanlık Taht Odası'na kadar 6 katlı karanlık kuleyi inşa et, saniyelik altın üretimini katla ve kristal yükselişi yap.<br><span class="text-slate-400 text-[11px]">${hint}</span></p>`;
             } else {
                 const hint = controlMode === 'pc' ? '← → etrafa bak · ↑ ↓ yukarı/aşağı bak · Fareyle sürükle' : controlMode === 'tv' ? '8 = sola bak · 9 = sağa bak · 5 = sıfırla · 0 = etkileşim' : 'Ekranı sürükle veya yön tuşlarına dokun · ETKİLEŞİM butonunu kullan';
                 modeInfoBox.innerHTML = `<p class="text-xs text-cyan-200 font-bold text-center">🎮 360° gerçek 3D keşif: Roller coaster, kapı zili macerası ve dev balinalı okyanus.<br><span class="text-slate-400 text-[11px]">${hint}</span></p>`;
@@ -1626,7 +1470,6 @@
             else if (currentGame === 'cards') renderCardsBoard();
             else if (currentGame === 'xox') renderXoxBoard();
             else if (currentGame === 'fight') resizeFightRenderer();
-            else if (currentGame === 'tower') updateKtUI();
         }
 
         modeBtnPc.addEventListener('click', () => { setControlMode('pc'); sfx.select(); });
@@ -1649,10 +1492,8 @@
             if (feedStage) feedStage.classList.add('hidden');
             if (journeyStage) journeyStage.classList.add('hidden');
             if (fightStage) fightStage.classList.add('hidden');
-            if (towerStage) towerStage.classList.add('hidden');
             stopJourney();
             stopFightLoop();
-            stopKaraKuleTycoon();
             const mainGameContainer = document.getElementById('game-container');
             if (journeyStage && mainGameContainer && journeyStage.parentElement === document.body) {
                 mainGameContainer.appendChild(journeyStage);
@@ -3333,28 +3174,14 @@
             const key = e.key;
 
             if (!startOverlay.classList.contains('hidden')) {
-                if (code === 'ArrowLeft' || code === 'ArrowUp') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 11) % 12; updateMenuFocus(); sfx.select(); }
-                else if (code === 'ArrowRight' || code === 'ArrowDown') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 1) % 12; updateMenuFocus(); sfx.select(); }
+                if (code === 'ArrowLeft' || code === 'ArrowUp') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 10) % 11; updateMenuFocus(); sfx.select(); }
+                else if (code === 'ArrowRight' || code === 'ArrowDown') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 1) % 11; updateMenuFocus(); sfx.select(); }
                 else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') {
                     e.preventDefault();
                     const focusedEl = document.querySelector(`.menu-focus-item[data-focus-idx="${menuFocusIndex}"]`);
                     if (focusedEl) focusedEl.click();
                 } else if (code === 'Digit0' || code === 'Numpad0' || key === '0') { e.preventDefault(); setControlMode('tv'); switchGame(currentGame, true); }
                 return;
-            }
-
-            // KARA KULE TYCOON klavye / TV kumanda kontrolleri
-            if (currentGame === 'tower' && towerStage && !towerStage.classList.contains('hidden')) {
-                if (code === 'Escape' || code === 'Backspace') { e.preventDefault(); menuOpenBtn.click(); return; }
-                if (code === 'Space' || code === 'Enter' || code === 'NumpadEnter' || code === 'Digit0' || code === 'Numpad0') {
-                    e.preventDefault(); ktTapCore(); return;
-                }
-                if (code === 'ArrowUp') { e.preventDefault(); ktSelectFloor((ktSelectedFloor + 5) % 6); return; }
-                if (code === 'ArrowDown') { e.preventDefault(); ktSelectFloor((ktSelectedFloor + 1) % 6); return; }
-                if (code === 'KeyE' || code === 'Digit9' || code === 'Numpad9') { e.preventDefault(); ktUpgradeFloor(1); return; }
-                if (code === 'KeyB' || code === 'Digit8' || code === 'Numpad8') { e.preventDefault(); ktClaimBonus(); return; }
-                const numMap = { Digit1: 0, Numpad1: 0, Digit2: 1, Numpad2: 1, Digit3: 2, Numpad3: 2, Digit4: 3, Numpad4: 3, Digit5: 4, Numpad5: 4, Digit6: 5, Numpad6: 5 };
-                if (code in numMap) { e.preventDefault(); ktSelectFloor(numMap[code]); return; }
             }
 
             // NEON FIGHT klavye / TV kumanda kontrolleri
@@ -4697,391 +4524,6 @@
         window.addEventListener('resize',()=>{if(currentGame==='journey')resizeJourney();});
         if(window.visualViewport) window.visualViewport.addEventListener('resize',()=>{if(currentGame==='journey')resizeJourney();});
         document.addEventListener('fullscreenchange',()=>{if(currentGame==='journey')setTimeout(resizeJourney,80);});
-
-        // ==========================================
-        // OYUN 8: KARA KULE TYCOON
-        // ==========================================
-        const towerStage = document.getElementById('tower-stage');
-        const switchTowerBtn = document.getElementById('switch-tower-btn');
-        const gamePickTower = document.getElementById('game-pick-tower');
-
-        const KT_FLOORS = [
-            { id: 0, icon: '🔥', name: 'Zindan Ocağı', baseCost: 15, costMult: 1.42, baseIncome: 2, color: '#f97316', desc: 'Karanlık cevherleri eritip kesintisiz altın üretir.' },
-            { id: 1, icon: '🧪', name: 'Simya Laboratuvarı', baseCost: 110, costMult: 1.45, baseIncome: 12, color: '#22d3ee', desc: 'Gölge iksirleri damıtarak kule hazinesini büyütür.' },
-            { id: 2, icon: '⚔️', name: 'Gölge Kışlası', baseCost: 650, costMult: 1.48, baseIncome: 58, color: '#a855f7', desc: 'Kara şövalyeleri sefere gönderip ganimet toplar.' },
-            { id: 3, icon: '🔮', name: 'Rün Kütüphanesi', baseCost: 3400, costMult: 1.5, baseIncome: 260, color: '#ec4899', desc: 'Kadim büyü parşömenleriyle altın akışını katlar.' },
-            { id: 4, icon: '🐉', name: 'Ejderha Yuvası', baseCost: 18500, costMult: 1.52, baseIncome: 1250, color: '#eab308', desc: 'Kule zirvesindeki kadim ejderha hazine korur.' },
-            { id: 5, icon: '👑', name: 'Karanlık Taht Odası', baseCost: 95000, costMult: 1.55, baseIncome: 6200, color: '#38bdf8', desc: 'Tüm diyarlardan haraç toplayan mutlak güç merkezi.' }
-        ];
-
-        let ktState = {
-            gold: 25,
-            totalEarned: 25,
-            shards: 0,
-            clickLevel: 1,
-            levels: [1, 0, 0, 0, 0, 0]
-        };
-        let ktSelectedFloor = 0;
-        let ktRAF = null;
-        let ktLastTick = 0;
-        let ktLastUiTick = 0;
-        let ktBonusReadyAt = 0;
-
-        function loadKtProgress() {
-            try {
-                const raw = localStorage.getItem('neonMobileKaraKuleTycoonV1');
-                if (raw) {
-                    const d = JSON.parse(raw);
-                    ktState.gold = Math.max(0, Number(d.gold) || 0);
-                    ktState.totalEarned = Math.max(ktState.gold, Number(d.totalEarned) || ktState.gold);
-                    ktState.shards = Math.max(0, Math.floor(Number(d.shards) || 0));
-                    ktState.clickLevel = Math.max(1, Math.floor(Number(d.clickLevel) || 1));
-                    if (Array.isArray(d.levels) && d.levels.length === KT_FLOORS.length) {
-                        ktState.levels = d.levels.map((v, i) => Math.max(i === 0 ? 1 : 0, Math.floor(Number(v) || 0)));
-                    }
-                }
-            } catch (err) {}
-        }
-
-        function saveKtProgress() {
-            try { localStorage.setItem('neonMobileKaraKuleTycoonV1', JSON.stringify(ktState)); } catch (err) {}
-        }
-
-        function ktFormatNum(n) {
-            if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
-            if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
-            if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
-            return Math.floor(n).toLocaleString('tr-TR');
-        }
-
-        function ktShardMultiplier() {
-            return 1 + ktState.shards * 0.25;
-        }
-
-        function ktFloorCost(idx, offset = 0) {
-            const f = KT_FLOORS[idx];
-            const lvl = ktState.levels[idx] + offset;
-            return Math.floor(f.baseCost * Math.pow(f.costMult, lvl));
-        }
-
-        function ktFloorMultiCost(idx, count) {
-            let sum = 0;
-            for (let i = 0; i < count; i++) sum += ktFloorCost(idx, i);
-            return sum;
-        }
-
-        function ktFloorIncome(idx) {
-            const lvl = ktState.levels[idx];
-            if (lvl <= 0) return 0;
-            return KT_FLOORS[idx].baseIncome * lvl * ktShardMultiplier();
-        }
-
-        function ktTotalGps() {
-            let sum = 0;
-            for (let i = 0; i < KT_FLOORS.length; i++) sum += ktFloorIncome(i);
-            return sum;
-        }
-
-        function ktClickGain() {
-            const unlockedCount = ktState.levels.filter(l => l > 0).length;
-            return Math.max(1, Math.round((1 + unlockedCount * 2 + ktTotalGps() * 0.08) * ktShardMultiplier()));
-        }
-
-        function ktPendingShards() {
-            return Math.floor(Math.sqrt(ktState.totalEarned / 25000));
-        }
-
-        function ktSetFeedback(msg) {
-            const el = document.getElementById('kt-feedback');
-            if (el) el.textContent = msg;
-        }
-
-        function ktSpawnFloat(text) {
-            const wrap = document.getElementById('kt-visual-wrap');
-            if (!wrap) return;
-            const span = document.createElement('span');
-            span.className = 'kt-float-text text-sm sm:text-base';
-            span.textContent = text;
-            span.style.left = (42 + Math.random() * 16) + '%';
-            span.style.top = (45 + Math.random() * 14) + '%';
-            wrap.appendChild(span);
-            setTimeout(() => span.remove(), 850);
-        }
-
-        function ktTapCore() {
-            if (currentGame !== 'tower') return;
-            const gain = ktClickGain();
-            ktState.gold += gain;
-            ktState.totalEarned += gain;
-            sfx.jump();
-            ktSpawnFloat('+' + ktFormatNum(gain) + ' 🪙');
-            updateKtUI();
-        }
-
-        function ktSelectFloor(idx) {
-            ktSelectedFloor = Math.max(0, Math.min(KT_FLOORS.length - 1, idx));
-            sfx.select();
-            updateKtUI();
-        }
-
-        function ktUpgradeFloor(count = 1) {
-            const idx = ktSelectedFloor;
-            const cost = count === 1 ? ktFloorCost(idx) : ktFloorMultiCost(idx, count);
-            if (ktState.gold < cost) {
-                sfx.hit();
-                ktSetFeedback(`Yetersiz altın! ${ktFormatNum(cost - ktState.gold)} altın daha gerekli.`);
-                return;
-            }
-            const wasLocked = ktState.levels[idx] === 0;
-            ktState.gold -= cost;
-            ktState.levels[idx] += count;
-            saveKtProgress();
-            sfx.win();
-            if (wasLocked) {
-                ktSetFeedback(`🏰 ${KT_FLOORS[idx].name} inşa edildi ve üretime başladı!`);
-            } else {
-                ktSetFeedback(`⬆️ ${KT_FLOORS[idx].name} Seviye ${ktState.levels[idx]} oldu!`);
-            }
-            updateKtUI();
-        }
-
-        function ktDoPrestige() {
-            const gain = ktPendingShards();
-            if (gain <= 0) {
-                sfx.hit();
-                ktSetFeedback('Yükseliş için toplam en az 25.000 altın biriktirmelisin!');
-                return;
-            }
-            ktState.shards += gain;
-            ktState.gold = 25;
-            ktState.totalEarned = 25;
-            ktState.levels = [1, 0, 0, 0, 0, 0];
-            ktSelectedFloor = 0;
-            saveKtProgress();
-            sfx.win();
-            ktSetFeedback(`🔮 Kule yükseldi! +${gain} Karanlık Kristal kazandın (Üretim çarpanı: x${ktShardMultiplier().toFixed(2)}).`);
-            updateKtUI();
-        }
-
-        function ktClaimBonus() {
-            const now = performance.now();
-            if (now < ktBonusReadyAt) {
-                const sec = Math.ceil((ktBonusReadyAt - now) / 1000);
-                ktSetFeedback(`Bonus sandık ${sec} saniye sonra hazır olacak.`);
-                return;
-            }
-            const reward = Math.max(30, Math.round(ktTotalGps() * 15 + ktClickGain() * 8));
-            ktState.gold += reward;
-            ktState.totalEarned += reward;
-            ktBonusReadyAt = now + 20000;
-            sfx.matched();
-            ktSpawnFloat('+' + ktFormatNum(reward) + ' ✨');
-            ktSetFeedback(`✨ Gizemli sandıktan ${ktFormatNum(reward)} altın çıktı!`);
-            updateKtUI();
-        }
-
-        function updateKtUI() {
-            if (!towerStage || towerStage.classList.contains('hidden')) return;
-            const gps = ktTotalGps();
-            const unlocked = ktState.levels.filter(l => l > 0).length;
-            const totalLevels = ktState.levels.reduce((a, b) => a + b, 0);
-            const titles = ['GÖLGE ÇIRAĞI', 'KULE MUHAFIZI', 'KARANLIK BÜYÜCÜ', 'HİÇLİK LORDU', 'KARA KULE İMPARATORU'];
-            const rankTitle = titles[Math.min(titles.length - 1, Math.floor(totalLevels / 12))];
-
-            document.getElementById('kt-gold').textContent = ktFormatNum(ktState.gold);
-            document.getElementById('kt-gps').textContent = ktFormatNum(gps);
-            document.getElementById('kt-shards').textContent = ktState.shards.toLocaleString('tr-TR');
-            document.getElementById('kt-rank-badge').textContent = `KULE SEVİYESİ ${totalLevels} · ${rankTitle}`;
-            document.getElementById('kt-tower-stats').textContent = `Açık Kat: ${unlocked} / ${KT_FLOORS.length} · Çarpan: x${ktShardMultiplier().toFixed(2)}`;
-            document.getElementById('kt-click-power').textContent = ktFormatNum(ktClickGain());
-
-            const pending = ktPendingShards();
-            const prestigeBtn = document.getElementById('kt-prestige-btn');
-            prestigeBtn.textContent = `🔮 YÜKSELİŞ (+${pending} Kristal)`;
-            prestigeBtn.disabled = pending <= 0;
-
-            const bonusBtn = document.getElementById('kt-collect-surge-btn');
-            const waitSec = Math.max(0, Math.ceil((ktBonusReadyAt - performance.now()) / 1000));
-            bonusBtn.textContent = waitSec > 0 ? `⏳ SANDIK (${waitSec}s)` : '✨ BONUS SANDIK';
-
-            const hintEl = document.getElementById('kt-controls-hint');
-            if (controlMode === 'tv') hintEl.textContent = 'TV KUMANDA: OK / 0 enerji topla · 1-6 kat seç · 9 geliştir · GERİ menü';
-            else if (controlMode === 'mobile') hintEl.textContent = 'MOBİL: Enerji butonuna dokun, kat seç ve geliştir!';
-            else hintEl.textContent = 'PC: Space enerji topla · 1-6 kat seç · E geliştir · ESC menü';
-
-            const listEl = document.getElementById('kt-floors-list');
-            listEl.innerHTML = KT_FLOORS.map((f, idx) => {
-                const lvl = ktState.levels[idx];
-                const isLocked = lvl === 0;
-                const isSel = idx === ktSelectedFloor;
-                const cost = ktFloorCost(idx);
-                const inc = ktFloorIncome(idx);
-                return `<button type="button" onclick="ktSelectFloor(${idx})" class="kt-floor-card w-full p-2.5 sm:p-3 text-left flex items-center justify-between gap-2 ${isSel ? 'selected' : ''} ${isLocked ? 'locked' : ''}">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0" style="background:${f.color}25; border:1px solid ${f.color}66">${f.icon}</div>
-                        <div class="min-w-0">
-                            <div class="text-xs sm:text-sm font-black text-white truncate">${idx + 1}. ${f.name} ${isLocked ? '<span class="text-[10px] text-amber-300">(KİLİTLİ)</span>' : `<span class="text-xs text-purple-300">Sv.${lvl}</span>`}</div>
-                            <div class="text-[11px] text-slate-400 font-semibold truncate">${isLocked ? f.desc : `Üretim: +${ktFormatNum(inc)} altın/sn`}</div>
-                        </div>
-                    </div>
-                    <div class="text-right shrink-0">
-                        <div class="text-xs font-black ${ktState.gold >= cost ? 'text-amber-300' : 'text-slate-400'}">🪙 ${ktFormatNum(cost)}</div>
-                        <div class="text-[10px] font-bold text-cyan-300">${isLocked ? 'İNŞA ET' : 'YÜKSELT'}</div>
-                    </div>
-                </button>`;
-            }).join('');
-
-            const selFloor = KT_FLOORS[ktSelectedFloor];
-            const selLvl = ktState.levels[ktSelectedFloor];
-            const cost1 = ktFloorCost(ktSelectedFloor);
-            const cost5 = ktFloorMultiCost(ktSelectedFloor, 5);
-            document.getElementById('kt-selected-title').textContent = `${ktSelectedFloor + 1}. ${selFloor.name} (${selLvl === 0 ? 'Kilitli' : 'Seviye ' + selLvl})`;
-            document.getElementById('kt-selected-desc').textContent = selFloor.desc;
-
-            const upgBtn = document.getElementById('kt-upgrade-btn');
-            upgBtn.textContent = `${selLvl === 0 ? '🏗️ İNŞA ET' : '⬆️ GELİŞTİR'} (${ktFormatNum(cost1)})`;
-            upgBtn.disabled = ktState.gold < cost1;
-
-            const upg5Btn = document.getElementById('kt-upgrade-max-btn');
-            upg5Btn.textContent = `x5 (${ktFormatNum(cost5)})`;
-            upg5Btn.disabled = ktState.gold < cost5;
-        }
-
-        function drawKaraKuleCanvas(now) {
-            const cvs = document.getElementById('kt-tower-canvas');
-            if (!cvs) return;
-            const rect = cvs.getBoundingClientRect();
-            const w = Math.max(220, Math.floor(rect.width || 360));
-            const h = Math.max(160, Math.floor(rect.height || 260));
-            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-            if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
-                cvs.width = Math.round(w * dpr);
-                cvs.height = Math.round(h * dpr);
-            }
-            const c = cvs.getContext('2d');
-            c.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-            const bg = c.createLinearGradient(0, 0, 0, h);
-            bg.addColorStop(0, '#09061a');
-            bg.addColorStop(0.65, '#171136');
-            bg.addColorStop(1, '#090d16');
-            c.fillStyle = bg;
-            c.fillRect(0, 0, w, h);
-
-            const t = now * 0.001;
-            // Ay ve yıldızlar
-            c.fillStyle = 'rgba(216, 180, 254, 0.22)';
-            c.beginPath();
-            c.arc(w * 0.8, h * 0.22, 26, 0, Math.PI * 2);
-            c.fill();
-
-            for (let i = 0; i < 22; i++) {
-                const sx = (i * 53) % w;
-                const sy = (i * 29) % (h * 0.72);
-                c.fillStyle = `rgba(255,255,255,${0.25 + ((i + Math.floor(t * 2)) % 4) * 0.15})`;
-                c.fillRect(sx, sy, 2, 2);
-            }
-
-            // Zemin
-            const groundY = h - 54;
-            c.fillStyle = '#0f172a';
-            c.fillRect(0, groundY, w, 54);
-
-            // Kara Kule katları
-            const baseW = Math.min(132, w * 0.36);
-            const floorH = Math.max(18, Math.min(26, (groundY - 38) / KT_FLOORS.length));
-            const cx = w * 0.5;
-
-            KT_FLOORS.forEach((f, idx) => {
-                const lvl = ktState.levels[idx];
-                const fw = baseW - idx * 8;
-                const fy = groundY - (idx + 1) * floorH;
-                c.fillStyle = lvl > 0 ? '#1e1b4b' : 'rgba(15, 23, 42, 0.55)';
-                c.strokeStyle = idx === ktSelectedFloor ? '#facc15' : (lvl > 0 ? f.color : '#334155');
-                c.lineWidth = idx === ktSelectedFloor ? 2.2 : 1.3;
-                c.fillRect(cx - fw / 2, fy, fw, floorH - 2);
-                c.strokeRect(cx - fw / 2, fy, fw, floorH - 2);
-
-                if (lvl > 0) {
-                    c.fillStyle = f.color;
-                    const winCount = Math.min(4, 1 + Math.floor(lvl / 2));
-                    for (let wi = 0; wi < winCount; wi++) {
-                        const wx = cx - fw * 0.28 + (wi * (fw * 0.56)) / Math.max(1, winCount - 1 || 1);
-                        c.fillRect(wx - 3, fy + floorH * 0.3, 6, floorH * 0.38);
-                    }
-                }
-            });
-
-            // Kule tepesi ve karanlık enerji kristali
-            const unlockedCount = ktState.levels.filter(l => l > 0).length;
-            const topY = groundY - unlockedCount * floorH;
-            const orbY = Math.max(24, topY - 16 + Math.sin(t * 3) * 4);
-            const glow = c.createRadialGradient(cx, orbY, 2, cx, orbY, 28);
-            glow.addColorStop(0, 'rgba(232, 121, 249, 0.95)');
-            glow.addColorStop(1, 'rgba(168, 85, 247, 0)');
-            c.fillStyle = glow;
-            c.beginPath();
-            c.arc(cx, orbY, 28, 0, Math.PI * 2);
-            c.fill();
-
-            c.fillStyle = '#f0abfc';
-            c.beginPath();
-            c.moveTo(cx, orbY - 10);
-            c.lineTo(cx + 8, orbY);
-            c.lineTo(cx, orbY + 10);
-            c.lineTo(cx - 8, orbY);
-            c.closePath();
-            c.fill();
-        }
-
-        function initKaraKuleTycoon() {
-            loadKtProgress();
-            if (towerStage && towerStage.parentElement !== document.body) {
-                document.body.appendChild(towerStage);
-            }
-            ktLastTick = performance.now();
-            ktLastUiTick = 0;
-            updateKtUI();
-            if (!ktRAF) ktRAF = requestAnimationFrame(ktLoop);
-        }
-
-        function stopKaraKuleTycoon() {
-            if (ktRAF) {
-                cancelAnimationFrame(ktRAF);
-                ktRAF = null;
-            }
-            saveKtProgress();
-        }
-
-        function ktLoop(now) {
-            if (currentGame !== 'tower' || !towerStage || towerStage.classList.contains('hidden')) {
-                ktRAF = null;
-                return;
-            }
-            const dt = Math.min(0.25, Math.max(0.001, (now - (ktLastTick || now)) / 1000));
-            ktLastTick = now;
-            const gps = ktTotalGps();
-            if (gps > 0) {
-                const earned = gps * dt;
-                ktState.gold += earned;
-                ktState.totalEarned += earned;
-            }
-            drawKaraKuleCanvas(now);
-            if (now - ktLastUiTick >= 220) {
-                updateKtUI();
-                ktLastUiTick = now;
-            }
-            ktRAF = requestAnimationFrame(ktLoop);
-        }
-
-        window.ktSelectFloor = ktSelectFloor;
-        document.getElementById('kt-tap-core-btn').addEventListener('click', ktTapCore);
-        document.getElementById('kt-upgrade-btn').addEventListener('click', () => ktUpgradeFloor(1));
-        document.getElementById('kt-upgrade-max-btn').addEventListener('click', () => ktUpgradeFloor(5));
-        document.getElementById('kt-prestige-btn').addEventListener('click', ktDoPrestige);
-        document.getElementById('kt-collect-surge-btn').addEventListener('click', ktClaimBonus);
-        document.getElementById('kt-menu-btn').addEventListener('click', () => menuOpenBtn.click());
-
         // ==========================================
         // BAŞLANGIÇ
         // ==========================================
