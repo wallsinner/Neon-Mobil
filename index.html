@@ -206,6 +206,44 @@
             </div>
         </div>
 
+        <!-- 4. OYUN: NEON XOX (ROBOTA KARSI, ILK 3 PUAN KAZANIR) -->
+        <div id="xox-stage" class="hidden absolute inset-0 bg-slate-950 flex flex-col justify-between p-2.5 sm:p-4 pb-16 overflow-hidden z-10">
+            <!-- Ust 3 Oyuncu Puan Tablosu (Ilk 3 Puan Kazanir) -->
+            <div class="w-full max-w-3xl mx-auto grid grid-cols-4 gap-2 shrink-0">
+                <div id="xox-score-box-0" class="bg-slate-900 border-2 border-cyan-400 rounded-2xl p-2 text-center transition">
+                    <div class="text-[10px] sm:text-xs font-extrabold text-cyan-300">1. OYUNCU</div>
+                    <div id="xox-score-0" class="text-lg sm:text-2xl font-black text-white">0 / 3</div>
+                </div>
+                <div id="xox-score-box-1" class="bg-slate-900 border-2 border-slate-800 rounded-2xl p-2 text-center transition">
+                    <div class="text-[10px] sm:text-xs font-extrabold text-rose-300">2. OYUNCU</div>
+                    <div id="xox-score-1" class="text-lg sm:text-2xl font-black text-white">0 / 3</div>
+                </div>
+                <div id="xox-score-box-2" class="bg-slate-900 border-2 border-slate-800 rounded-2xl p-2 text-center transition">
+                    <div class="text-[10px] sm:text-xs font-extrabold text-emerald-300">3. OYUNCU</div>
+                    <div id="xox-score-2" class="text-lg sm:text-2xl font-black text-white">0 / 3</div>
+                </div>
+                <div class="bg-slate-900 border-2 border-purple-500/40 rounded-2xl p-2 flex flex-col items-center justify-center text-center">
+                    <span id="xox-turn-label" class="text-[10px] sm:text-xs font-black text-purple-300 leading-tight">1. OYUNCU vs ROBOT</span>
+                    <span class="text-[10px] font-bold text-slate-400 mt-0.5">ILK 3 KAZANIR</span>
+                </div>
+            </div>
+
+            <!-- 3x3 XOX Izgarasi -->
+            <div id="xox-grid" class="flex-1 w-full max-w-md mx-auto grid grid-cols-3 gap-2.5 sm:gap-3 my-3 content-center">
+                <!-- JS ile 9 kare doldurulacak -->
+            </div>
+
+            <!-- Alt Durum ve Sifirla Butonu -->
+            <div class="w-full max-w-3xl mx-auto flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-2xl px-3 py-2 shrink-0">
+                <span id="xox-status-msg" class="text-xs sm:text-sm font-bold text-slate-200 truncate">
+                    1. Oyuncu (X) robota karsi basliyor!
+                </span>
+                <button id="xox-reset-btn" type="button" class="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 text-xs font-extrabold shrink-0">
+                    YENI MAC
+                </button>
+            </div>
+        </div>
+
         <!-- BASLANGIC / MOD SECIM EKRANI -->
         <div id="start-overlay" class="absolute inset-0 bg-slate-950 flex items-center justify-center p-3 pb-20 z-30">
             <div class="max-w-lg w-full bg-slate-900 border-2 border-slate-700 rounded-3xl p-5 sm:p-6 text-center shadow-2xl">
@@ -219,15 +257,18 @@
                 <!-- 1. Adim: Oyun Secimi -->
                 <div class="mb-3">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">1. OYUN SEC</p>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button id="game-pick-rush" type="button" data-focus-idx="0" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-xs sm:text-sm transition">
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button id="game-pick-rush" type="button" data-focus-idx="0" class="menu-focus-item py-2 px-1.5 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-[11px] sm:text-xs transition">
                             NEON RUSH
                         </button>
-                        <button id="game-pick-barbie" type="button" data-focus-idx="1" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">
+                        <button id="game-pick-barbie" type="button" data-focus-idx="1" class="menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition">
                             NEON BARBIE
                         </button>
-                        <button id="game-pick-cards" type="button" data-focus-idx="2" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">
+                        <button id="game-pick-cards" type="button" data-focus-idx="2" class="menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition">
                             NEON CARDS
+                        </button>
+                        <button id="game-pick-xox" type="button" data-focus-idx="3" class="menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition">
+                            NEON XOX
                         </button>
                     </div>
                 </div>
@@ -236,13 +277,13 @@
                 <div class="mb-3">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">2. CIHAZ MODU SEC</p>
                     <div class="grid grid-cols-3 gap-2">
-                        <button id="mode-btn-pc" type="button" data-focus-idx="3" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition">
+                        <button id="mode-btn-pc" type="button" data-focus-idx="4" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition">
                             PC MODU
                         </button>
-                        <button id="mode-btn-tv" type="button" data-focus-idx="4" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">
+                        <button id="mode-btn-tv" type="button" data-focus-idx="5" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">
                             TV MODU
                         </button>
-                        <button id="mode-btn-mobile" type="button" data-focus-idx="5" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">
+                        <button id="mode-btn-mobile" type="button" data-focus-idx="6" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">
                             MOBIL MODU
                         </button>
                     </div>
@@ -253,7 +294,7 @@
                     <!-- JS ile doldurulacak -->
                 </div>
 
-                <button id="start-btn" type="button" data-focus-idx="6" class="menu-focus-item w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-emerald-500 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">
+                <button id="start-btn" type="button" data-focus-idx="7" class="menu-focus-item w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-emerald-500 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">
                     OYNA (TV: OK / 0)
                 </button>
             </div>
@@ -285,7 +326,7 @@
             </div>
         </div>
 
-        <!-- SAG ALT OYUN SECME CUBUGU (NEON RUSH / NEON BARBIE / NEON CARDS) -->
+        <!-- SAG ALT OYUN SECME CUBUGU -->
         <div id="bottom-right-game-switcher" class="fixed bottom-2.5 right-2.5 z-40 flex items-center gap-1 bg-slate-900/95 border-2 border-slate-700 p-1.5 rounded-2xl shadow-2xl">
             <span class="text-[10px] font-extrabold text-slate-400 px-1 hidden sm:inline">OYUN:</span>
             <button id="switch-rush-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs transition">
@@ -296,6 +337,9 @@
             </button>
             <button id="switch-cards-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-xs transition">
                 20 KART
+            </button>
+            <button id="switch-xox-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 font-black text-xs transition">
+                XOX
             </button>
         </div>
 
@@ -318,13 +362,17 @@
         const barbieStage = document.getElementById('barbie-stage');
         const barbieJuryOverlay = document.getElementById('barbie-jury-overlay');
         const cardsStage = document.getElementById('cards-stage');
+        const xoxStage = document.getElementById('xox-stage');
 
         const switchRushBtn = document.getElementById('switch-rush-btn');
         const switchBarbieBtn = document.getElementById('switch-barbie-btn');
         const switchCardsBtn = document.getElementById('switch-cards-btn');
+        const switchXoxBtn = document.getElementById('switch-xox-btn');
+
         const gamePickRush = document.getElementById('game-pick-rush');
         const gamePickBarbie = document.getElementById('game-pick-barbie');
         const gamePickCards = document.getElementById('game-pick-cards');
+        const gamePickXox = document.getElementById('game-pick-xox');
 
         const startBtn = document.getElementById('start-btn');
         const restartBtn = document.getElementById('restart-btn');
@@ -338,9 +386,9 @@
         const modeInfoBox = document.getElementById('mode-info-box');
         const mobileControls = document.getElementById('mobile-controls');
 
-        let currentGame = 'rush'; // 'rush' | 'barbie' | 'cards'
+        let currentGame = 'rush'; // 'rush' | 'barbie' | 'cards' | 'xox'
         let controlMode = 'pc';   // 'pc' | 'tv' | 'mobile'
-        let menuFocusIndex = 6;   // 0..6 arasi odak ogresi
+        let menuFocusIndex = 7;   // 0..7 arasi odak ogresi
 
         let gameState = 'menu'; // 'menu' | 'countdown' | 'playing' | 'gameover'
         let soundEnabled = true;
@@ -359,9 +407,7 @@
                     utter.pitch = 1.0;
                     window.speechSynthesis.speak(utter);
                 }
-            } catch (err) {
-                // Tarayici sesli okuma desteklemezse sessizce gec
-            }
+            } catch (err) {}
         }
 
         function stopSpeaking() {
@@ -435,22 +481,28 @@
             switchRushBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-black text-xs transition';
             switchBarbieBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 font-black text-xs transition';
             switchCardsBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-xs transition';
+            switchXoxBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 font-black text-xs transition';
 
-            gamePickRush.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition';
-            gamePickBarbie.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition';
-            gamePickCards.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition';
+            gamePickRush.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition';
+            gamePickBarbie.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition';
+            gamePickCards.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition';
+            gamePickXox.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition';
 
             if (currentGame === 'rush') {
                 switchRushBtn.className = 'px-2.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs transition';
-                gamePickRush.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-xs sm:text-sm transition';
+                gamePickRush.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-[11px] sm:text-xs transition';
             } else if (currentGame === 'barbie') {
                 switchBarbieBtn.className = 'px-2.5 py-1.5 rounded-xl bg-pink-500 text-slate-950 font-black text-xs transition';
-                gamePickBarbie.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-pink-500/20 border-2 border-pink-400 text-pink-200 font-extrabold text-xs sm:text-sm transition';
-            } else {
+                gamePickBarbie.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-pink-500/20 border-2 border-pink-400 text-pink-200 font-extrabold text-[11px] sm:text-xs transition';
+            } else if (currentGame === 'cards') {
                 switchCardsBtn.className = 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs transition';
-                gamePickCards.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-amber-400/20 border-2 border-amber-400 text-amber-200 font-extrabold text-xs sm:text-sm transition';
+                gamePickCards.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-amber-400/20 border-2 border-amber-400 text-amber-200 font-extrabold text-[11px] sm:text-xs transition';
+            } else {
+                switchXoxBtn.className = 'px-2.5 py-1.5 rounded-xl bg-purple-500 text-slate-950 font-black text-xs transition';
+                gamePickXox.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-purple-500/20 border-2 border-purple-400 text-purple-200 font-extrabold text-[11px] sm:text-xs transition';
             }
             updateMenuInfoBox();
+            updateMenuFocus();
         }
 
         function switchGame(game, autoStart = true) {
@@ -466,6 +518,10 @@
                 rushStage.classList.add('hidden');
                 barbieStage.classList.add('hidden');
                 cardsStage.classList.add('hidden');
+                xoxStage.classList.add('hidden');
+
+                mobileControls.classList.add('hidden');
+                mobileControls.classList.remove('grid');
 
                 if (currentGame === 'rush') {
                     rushStage.classList.remove('hidden');
@@ -477,16 +533,16 @@
                     startCountdown();
                 } else if (currentGame === 'barbie') {
                     gameState = 'menu';
-                    mobileControls.classList.add('hidden');
-                    mobileControls.classList.remove('grid');
                     barbieStage.classList.remove('hidden');
                     initBarbieGame();
-                } else {
+                } else if (currentGame === 'cards') {
                     gameState = 'playing';
-                    mobileControls.classList.add('hidden');
-                    mobileControls.classList.remove('grid');
                     cardsStage.classList.remove('hidden');
                     initCardsGame();
+                } else {
+                    gameState = 'playing';
+                    xoxStage.classList.remove('hidden');
+                    initXoxGame();
                 }
             }
         }
@@ -494,9 +550,12 @@
         switchRushBtn.addEventListener('click', () => switchGame('rush', true));
         switchBarbieBtn.addEventListener('click', () => switchGame('barbie', true));
         switchCardsBtn.addEventListener('click', () => switchGame('cards', true));
+        switchXoxBtn.addEventListener('click', () => switchGame('xox', true));
+
         gamePickRush.addEventListener('click', () => switchGame('rush', false));
         gamePickBarbie.addEventListener('click', () => switchGame('barbie', false));
         gamePickCards.addEventListener('click', () => switchGame('cards', false));
+        gamePickXox.addEventListener('click', () => switchGame('xox', false));
 
         function updateMenuFocus() {
             const items = document.querySelectorAll('.menu-focus-item');
@@ -550,29 +609,21 @@
                     `;
                 }
             } else if (currentGame === 'barbie') {
-                if (controlMode === 'tv') {
-                    modeInfoBox.innerHTML = `
-                        <p class="text-xs sm:text-sm text-pink-300 font-bold text-center">
-                            TV Kumanda ile Barbie Giydirme: Yon tuslari ile kiyafet sec, OK ile giydir, 7/1 ile kategori degistir, 9/0 ile siradaki oyuncuya gec. Sonda 3 Juri puanlar!
-                        </p>
-                    `;
-                } else if (controlMode === 'pc') {
-                    modeInfoBox.innerHTML = `
-                        <p class="text-xs sm:text-sm text-pink-300 font-bold text-center">
-                            PC Modu: Fare ile tiklayarak 3 oyuncunun Barbie karakterini sirayla giydirin (Sac, Goz, Ust, Alt, Elbise, Ayakkabi, Taki, Canta). Sonda 3 Juri puanlar!
-                        </p>
-                    `;
-                } else {
-                    modeInfoBox.innerHTML = `
-                        <p class="text-xs sm:text-sm text-pink-300 font-bold text-center">
-                            Mobil Dokunmatik: Ekrana dokunarak 3 oyuncunun Barbie kombinini hazirlayin ve 3 Juriden puan alin!
-                        </p>
-                    `;
-                }
-            } else {
+                modeInfoBox.innerHTML = `
+                    <p class="text-xs sm:text-sm text-pink-300 font-bold text-center">
+                        3 oyuncu sirayla Barbie giydirir (Sac, Goz, Ust, Alt, Elbise, Ayakkabi, Taki, Canta). Sonda 3 Juri puanlar!
+                    </p>
+                `;
+            } else if (currentGame === 'cards') {
                 modeInfoBox.innerHTML = `
                     <p class="text-xs sm:text-sm text-amber-300 font-bold text-center">
-                        20 Kart (10 sembol x 2): Kapali karti secip acin, 2. kart ayniysa +1 puan ve devam! Farkliysa sira sonraki oyuncuya gecer. TV'de yon tuslari + OK kullanin.
+                        20 Kart (10 sembol x 2): 2. kart ayniysa +1 puan ve devam! Farkliysa sira diger oyuncuya gecer.
+                    </p>
+                `;
+            } else {
+                modeInfoBox.innerHTML = `
+                    <p class="text-xs sm:text-sm text-purple-300 font-bold text-center">
+                        1. oyuncu robota karsi oynar, kazanirsa +1 puan alip sira 2. oyuncuya gecer, sonra 3. oyuncuya gecer. Ilk 3 puan kazanan sampiyon!
                     </p>
                 `;
             }
@@ -622,6 +673,8 @@
                 renderBarbieUI();
             } else if (currentGame === 'cards') {
                 renderCardsBoard();
+            } else if (currentGame === 'xox') {
+                renderXoxBoard();
             }
         }
 
@@ -652,36 +705,9 @@
         const BASE_SPEED = 430;
 
         const LANE_CONFIGS = [
-            {
-                id: 0,
-                name: '1. OYUNCU',
-                pcHint: '[Q]',
-                tvHint: '[7]',
-                mobileHint: '[DOKUN]',
-                bg: '#06121d',
-                accent: '#22d3ee',
-                playerColor: '#38bdf8'
-            },
-            {
-                id: 1,
-                name: '2. OYUNCU',
-                pcHint: '[SPACE]',
-                tvHint: '[9]',
-                mobileHint: '[DOKUN]',
-                bg: '#170814',
-                accent: '#fb7185',
-                playerColor: '#f43f5e'
-            },
-            {
-                id: 2,
-                name: '3. OYUNCU',
-                pcHint: '[P / ENTER]',
-                tvHint: '[1]',
-                mobileHint: '[DOKUN]',
-                bg: '#061812',
-                accent: '#34d399',
-                playerColor: '#10b981'
-            }
+            { id: 0, name: '1. OYUNCU', pcHint: '[Q]', tvHint: '[7]', mobileHint: '[DOKUN]', bg: '#06121d', accent: '#22d3ee', playerColor: '#38bdf8' },
+            { id: 1, name: '2. OYUNCU', pcHint: '[SPACE]', tvHint: '[9]', mobileHint: '[DOKUN]', bg: '#170814', accent: '#fb7185', playerColor: '#f43f5e' },
+            { id: 2, name: '3. OYUNCU', pcHint: '[P / ENTER]', tvHint: '[1]', mobileHint: '[DOKUN]', bg: '#061812', accent: '#34d399', playerColor: '#10b981' }
         ];
 
         let players = [];
@@ -1281,7 +1307,6 @@
             badge.style.color = playerColors[activeBarbiePlayer];
             badge.style.borderColor = playerColors[activeBarbiePlayer];
 
-            // 1., 2. ve 3. Oyuncunun Barbie'lerini yan yana kucuk vitrinde goster
             const showcase = document.getElementById('barbie-3-showcase');
             if (showcase) {
                 showcase.innerHTML = [0, 1, 2].map((pIdx) => {
@@ -1494,7 +1519,6 @@
                 const j = Math.floor(Math.random() * (i + 1));
                 [copy[i], copy[j]] = [copy[j], copy[i]];
             }
-            // Ust uste ayni dizilim cikarsa bir kez daha karistir
             const sameOrder = copy.every((item, idx) => cardsDeck[idx] && cardsDeck[idx].uid === item.uid);
             if (sameOrder && copy.length > 1) {
                 const swapIdx = (copy.length - 1);
@@ -1655,6 +1679,215 @@
         });
 
         // ==========================================
+        // 5C. OYUN 4: NEON XOX (ROBOTA KARSI, ILK 3 PUAN)
+        // ==========================================
+        const XOX_TARGET_SCORE = 3;
+        const XOX_WIN_LINES = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        let xoxBoard = Array(9).fill(null);
+        let xoxScores = [0, 0, 0];
+        let xoxActivePlayer = 0; // 0 -> 1. Oyuncu, 1 -> 2. Oyuncu, 2 -> 3. Oyuncu
+        let xoxLock = false;
+        let xoxCursorIdx = 4;
+        let xoxMatchOver = false;
+
+        function initXoxGame() {
+            xoxBoard = Array(9).fill(null);
+            xoxScores = [0, 0, 0];
+            xoxActivePlayer = 0;
+            xoxLock = false;
+            xoxCursorIdx = 4;
+            xoxMatchOver = false;
+            document.getElementById('xox-status-msg').textContent = '1. Oyuncu (X) robota (O) karsi oynuyor!';
+            renderXoxBoard();
+        }
+
+        function resetXoxMiniRound(nextPlayerIdx) {
+            xoxBoard = Array(9).fill(null);
+            xoxActivePlayer = nextPlayerIdx;
+            xoxLock = false;
+            xoxCursorIdx = 4;
+            renderXoxBoard();
+        }
+
+        function checkXoxWinner(board) {
+            for (const [a, b, c] of XOX_WIN_LINES) {
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    return { winner: board[a], line: [a, b, c] };
+                }
+            }
+            if (board.every(cell => cell !== null)) {
+                return { winner: 'draw', line: [] };
+            }
+            return null;
+        }
+
+        function chooseRobotMove(board) {
+            const empty = board.map((val, i) => val === null ? i : -1).filter(i => i !== -1);
+            if (empty.length === 0) return -1;
+
+            // 1. Robot kazanabiliyorsa kazansin
+            for (const idx of empty) {
+                const copy = [...board];
+                copy[idx] = 'O';
+                if (checkXoxWinner(copy)?.winner === 'O') return idx;
+            }
+            // 2. Oyuncu kazanmak uzereyse engellesin
+            for (const idx of empty) {
+                const copy = [...board];
+                copy[idx] = 'X';
+                if (checkXoxWinner(copy)?.winner === 'X') return idx;
+            }
+            // 3. Merkez veya rastgele bos kare
+            if (board[4] === null) return 4;
+            return empty[Math.floor(Math.random() * empty.length)];
+        }
+
+        function updateXoxScoreUI() {
+            const colors = ['#22d3ee', '#fb7185', '#34d399'];
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`xox-score-${i}`).textContent = `${xoxScores[i]} / ${XOX_TARGET_SCORE}`;
+                const box = document.getElementById(`xox-score-box-${i}`);
+                if (i === xoxActivePlayer && !xoxMatchOver) {
+                    box.style.borderColor = colors[i];
+                    box.classList.add('scale-[1.03]');
+                } else {
+                    box.style.borderColor = '#1e293b';
+                    box.classList.remove('scale-[1.03]');
+                }
+            }
+
+            const turnEl = document.getElementById('xox-turn-label');
+            turnEl.textContent = xoxMatchOver ? 'MAC BITTI' : `${xoxActivePlayer + 1}. OYUNCU vs ROBOT`;
+            turnEl.style.color = colors[xoxActivePlayer];
+        }
+
+        function renderXoxBoard() {
+            updateXoxScoreUI();
+            const grid = document.getElementById('xox-grid');
+            if (!grid) return;
+
+            const winInfo = checkXoxWinner(xoxBoard);
+            const winCells = winInfo ? winInfo.line : [];
+
+            grid.innerHTML = xoxBoard.map((cell, idx) => {
+                const isTvFocus = (controlMode === 'tv' && idx === xoxCursorIdx);
+                const isWinCell = winCells.includes(idx);
+
+                return `
+                    <button type="button" onclick="handleXoxPick(${idx})"
+                        class="aspect-square rounded-2xl border-2 flex items-center justify-center text-4xl sm:text-5xl font-black transition active:scale-95 ${
+                            isWinCell
+                                ? 'bg-emerald-950/70 border-emerald-400'
+                                : 'bg-slate-900 hover:bg-slate-800 border-slate-700'
+                        } ${isTvFocus ? 'tv-focus' : ''}">
+                        ${
+                            cell === 'X'
+                                ? '<span class="text-cyan-400">X</span>'
+                                : cell === 'O'
+                                    ? '<span class="text-rose-400">O</span>'
+                                    : `<span class="text-xs font-bold text-slate-700">${idx + 1}</span>`
+                        }
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.handleXoxPick = function(idx) {
+            if (currentGame !== 'xox' || xoxLock || xoxMatchOver) return;
+            if (xoxBoard[idx] !== null) return;
+
+            xoxCursorIdx = idx;
+            xoxBoard[idx] = 'X';
+            sfx.jump();
+            renderXoxBoard();
+
+            const statusEl = document.getElementById('xox-status-msg');
+            const afterPlayer = checkXoxWinner(xoxBoard);
+
+            if (afterPlayer?.winner === 'X') {
+                xoxScores[xoxActivePlayer] += 1;
+                sfx.win();
+                const currentP = xoxActivePlayer;
+                const nextP = (currentP + 1) % 3;
+
+                if (xoxScores[currentP] >= XOX_TARGET_SCORE) {
+                    xoxMatchOver = true;
+                    updateXoxScoreUI();
+                    statusEl.textContent = `${currentP + 1}. OYUNCU 3 PUANA ULASTI VE MACI KAZANDI!`;
+                    speakWarning();
+                    return;
+                }
+
+                xoxLock = true;
+                statusEl.textContent = `${currentP + 1}. Oyuncu kazandi (+1 puan)! Sira ${nextP + 1}. oyuncuda...`;
+                setTimeout(() => {
+                    if (currentGame === 'xox' && !xoxMatchOver) {
+                        resetXoxMiniRound(nextP);
+                        statusEl.textContent = `${nextP + 1}. Oyuncu (X) robota karsi oynuyor!`;
+                    }
+                }, 900);
+                return;
+            }
+
+            if (afterPlayer?.winner === 'draw') {
+                xoxLock = true;
+                sfx.hit();
+                statusEl.textContent = `Berabere! Ayni tahta ${xoxActivePlayer + 1}. oyuncu icin yenileniyor...`;
+                setTimeout(() => {
+                    if (currentGame === 'xox' && !xoxMatchOver) {
+                        resetXoxMiniRound(xoxActivePlayer);
+                    }
+                }, 800);
+                return;
+            }
+
+            // Robot sirasi
+            xoxLock = true;
+            statusEl.textContent = 'Robot dusunuyor...';
+            setTimeout(() => {
+                if (currentGame !== 'xox' || xoxMatchOver) return;
+                const botMove = chooseRobotMove(xoxBoard);
+                if (botMove !== -1) {
+                    xoxBoard[botMove] = 'O';
+                    sfx.select();
+                }
+                renderXoxBoard();
+
+                const afterBot = checkXoxWinner(xoxBoard);
+                if (afterBot?.winner === 'O') {
+                    sfx.hit();
+                    statusEl.textContent = `Robot kazandi! ${xoxActivePlayer + 1}. oyuncu tekrar deniyor...`;
+                    setTimeout(() => {
+                        if (currentGame === 'xox' && !xoxMatchOver) {
+                            resetXoxMiniRound(xoxActivePlayer);
+                        }
+                    }, 900);
+                } else if (afterBot?.winner === 'draw') {
+                    sfx.hit();
+                    statusEl.textContent = 'Berabere! Tahta yenileniyor...';
+                    setTimeout(() => {
+                        if (currentGame === 'xox' && !xoxMatchOver) {
+                            resetXoxMiniRound(xoxActivePlayer);
+                        }
+                    }, 800);
+                } else {
+                    xoxLock = false;
+                    statusEl.textContent = `${xoxActivePlayer + 1}. Oyuncu (X) siraniz!`;
+                }
+            }, 350);
+        };
+
+        document.getElementById('xox-reset-btn').addEventListener('click', () => {
+            stopSpeaking();
+            initXoxGame();
+        });
+
+        // ==========================================
         // 6. KLAVYE, TV KUMANDA VE MOBIL DOKUNMATIK KONTROLLER
         // ==========================================
         startBtn.addEventListener('click', () => {
@@ -1673,12 +1906,12 @@
             if (!startOverlay.classList.contains('hidden')) {
                 if (code === 'ArrowLeft' || code === 'ArrowUp') {
                     e.preventDefault();
-                    menuFocusIndex = (menuFocusIndex + 6) % 7;
+                    menuFocusIndex = (menuFocusIndex + 7) % 8;
                     updateMenuFocus();
                     sfx.select();
                 } else if (code === 'ArrowRight' || code === 'ArrowDown') {
                     e.preventDefault();
-                    menuFocusIndex = (menuFocusIndex + 1) % 7;
+                    menuFocusIndex = (menuFocusIndex + 1) % 8;
                     updateMenuFocus();
                     sfx.select();
                 } else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') {
@@ -1707,6 +1940,44 @@
                 if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space' || code === 'Digit0' || code === 'Numpad0' || key === '0') {
                     e.preventDefault();
                     initBarbieGame();
+                }
+                return;
+            }
+
+            // NEON XOX Kumanda / Klavye Kontrolleri
+            if (currentGame === 'xox') {
+                if (code === 'ArrowRight') {
+                    e.preventDefault();
+                    xoxCursorIdx = (xoxCursorIdx + 1) % 9;
+                    sfx.select();
+                    renderXoxBoard();
+                } else if (code === 'ArrowLeft') {
+                    e.preventDefault();
+                    xoxCursorIdx = (xoxCursorIdx + 8) % 9;
+                    sfx.select();
+                    renderXoxBoard();
+                } else if (code === 'ArrowDown') {
+                    e.preventDefault();
+                    xoxCursorIdx = (xoxCursorIdx + 3) % 9;
+                    sfx.select();
+                    renderXoxBoard();
+                } else if (code === 'ArrowUp') {
+                    e.preventDefault();
+                    xoxCursorIdx = (xoxCursorIdx + 6) % 9;
+                    sfx.select();
+                    renderXoxBoard();
+                } else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') {
+                    e.preventDefault();
+                    if (xoxMatchOver) {
+                        stopSpeaking();
+                        initXoxGame();
+                    } else {
+                        window.handleXoxPick(xoxCursorIdx);
+                    }
+                } else if (code === 'Digit0' || code === 'Numpad0' || key === '0') {
+                    e.preventDefault();
+                    stopSpeaking();
+                    initXoxGame();
                 }
                 return;
             }
