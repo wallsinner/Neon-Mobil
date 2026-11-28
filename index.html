@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>NEON MOBILE - GELİŞMİŞ</title>
+    <title>NEON MOBILE</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
@@ -22,7 +22,6 @@
             color: #f8fafc;
         }
 
-        /* TV kumanda odak çerçevesi */
         .tv-focus {
             outline: 4px solid #facc15 !important;
             outline-offset: 2px;
@@ -32,30 +31,17 @@
             position: relative;
         }
 
-        /* TV modunda büyük okunabilirlik */
         body.mode-tv .tv-badge { display: inline-flex !important; }
+        body.mode-tv #barbie-items-grid > button { min-height: 108px; max-height: 124px; font-size: 0.9rem; }
+        body.mode-tv #cards-grid > button { height: 6.25rem; font-size: 1.25rem; }
+        body.mode-tv #xox-grid > button { min-height: 96px; max-height: 118px; font-size: 2.5rem; }
 
-        body.mode-tv #barbie-items-grid > button {
-            min-height: 108px; max-height: 124px; font-size: 0.9rem;
-        }
-        body.mode-tv #cards-grid > button {
-            height: 6.25rem; font-size: 1.25rem;
-        }
-        body.mode-tv #xox-grid > button {
-            min-height: 96px; max-height: 118px; font-size: 2.5rem;
-        }
-
-        /* Ekran geçiş animasyonları */
         .screen-fade { animation: fadeIn 0.4s ease-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Neon parıltı */
         .neon-glow { filter: drop-shadow(0 0 6px currentColor); }
-
-        /* Dokunmatik buton bas */
         .touch-btn:active { transform: scale(0.94); filter: brightness(1.3); }
 
-        /* Kart eşleşince parla */
         .card-matched { animation: matchPulse 0.5s ease-out; }
         @keyframes matchPulse {
             0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
@@ -63,61 +49,273 @@
             100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
         }
 
-        /* Kaydırma çubuğu ince */
         ::-webkit-scrollbar { width: 4px; height: 4px; }
         ::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
 
-        /* Mobil kontrol butonları */
         #mobile-controls { display: none; }
         body.mode-mobile #mobile-controls { display: grid; }
 
-        /* TV modunda ekstra parlaklık */
-        body.mode-tv .tv-glow { filter: brightness(1.1); }
+        /* ===== TİKTOK TARZI VİDEO AKIŞI ===== */
+        #feed-stage {
+            background: #000;
+            overflow: hidden;
+        }
+
+        #feed-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            height: 100%;
+            width: 100%;
+        }
+        #feed-container::-webkit-scrollbar { display: none; }
+
+        .feed-item {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            height: 100%;
+            width: 100%;
+            position: relative;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .feed-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Video overlay: gradient alttan */
+        .feed-overlay-bottom {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 16px 72px 24px 16px;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
+            pointer-events: none;
+        }
+
+        /* Altyazı (caption) */
+        .feed-caption {
+            font-size: 15px;
+            font-weight: 800;
+            line-height: 1.35;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.9), 0 0 2px #000;
+            color: #fff;
+            margin-bottom: 6px;
+            animation: captionPop 0.4s ease-out;
+        }
+        @keyframes captionPop {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feed-caption .highlight {
+            background: linear-gradient(90deg, #facc15, #f472b6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+        }
+
+        .feed-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #cbd5e1;
+            font-weight: 700;
+        }
+        .feed-meta .badge {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(34,211,238,0.2);
+            border: 1px solid rgba(34,211,238,0.5);
+            color: #22d3ee;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+        }
+
+        /* Sağdaki aksiyon butonları */
+        .feed-actions {
+            position: absolute;
+            right: 10px;
+            bottom: 100px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 20;
+            align-items: center;
+        }
+
+        .feed-action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            background: rgba(15,23,42,0.7);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(148,163,184,0.3);
+            border-radius: 16px;
+            padding: 8px 10px;
+            color: #fff;
+            font-weight: 800;
+            font-size: 10px;
+            transition: all 0.15s;
+            min-width: 54px;
+        }
+        .feed-action-btn:active { transform: scale(0.92); background: rgba(30,41,59,0.9); }
+        .feed-action-btn.liked { border-color: #fb7185; color: #fb7185; }
+        .feed-action-btn .icon { font-size: 22px; line-height: 1; }
+
+        /* Navigasyon butonları (aşağı / yukarı) */
+        .feed-nav-btn {
+            position: absolute;
+            right: 12px;
+            z-index: 25;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: rgba(15,23,42,0.85);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(250,204,21,0.6);
+            color: #facc15;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6), 0 0 20px rgba(250,204,21,0.3);
+            transition: all 0.15s;
+        }
+        .feed-nav-btn:active { transform: scale(0.9); background: rgba(250,204,21,0.25); }
+        .feed-nav-btn:disabled { opacity: 0.35; border-color: rgba(148,163,184,0.4); color: #64748b; }
+        #feed-down-btn { bottom: 40px; }
+        #feed-up-btn { bottom: 104px; }
+        #feed-progress { bottom: 8px; }
+
+        /* İlerleme çubuğu (video süresi) */
+        .feed-progress-bar {
+            position: absolute;
+            left: 12px; right: 12px; bottom: 12px;
+            height: 3px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            z-index: 15;
+        }
+        .feed-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22d3ee, #f472b6);
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* Video index counter */
+        .feed-index-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 20;
+            background: rgba(15,23,42,0.8);
+            backdrop-filter: blur(10px);
+            border: 1.5px solid rgba(148,163,184,0.3);
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 900;
+            color: #facc15;
+            letter-spacing: 0.05em;
+        }
+
+        /* Çift dokunma kalp animasyonu */
+        .double-tap-heart {
+            position: absolute;
+            font-size: 80px;
+            color: #fb7185;
+            pointer-events: none;
+            animation: heartBurst 0.8s ease-out forwards;
+            z-index: 30;
+            filter: drop-shadow(0 0 20px rgba(251,113,133,0.8));
+        }
+        @keyframes heartBurst {
+            0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+            30% { transform: scale(1.3) rotate(-8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 0; }
+        }
+
+        /* Swipe ipucu */
+        .swipe-hint {
+            position: absolute;
+            left: 50%;
+            bottom: 140px;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.7);
+            font-size: 11px;
+            font-weight: 700;
+            animation: swipeHintFloat 2s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+        @keyframes swipeHintFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+            50% { transform: translateX(-50%) translateY(-8px); opacity: 1; }
+        }
+
+        /* Yorum paneli */
+        #feed-comments-panel {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            max-height: 65%;
+            background: #0f172a;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-out;
+            z-index: 40;
+            overflow-y: auto;
+            border-top: 2px solid rgba(250,204,21,0.4);
+        }
+        #feed-comments-panel.open { transform: translateY(0); }
     </style>
 </head>
 <body class="flex flex-col">
 
-    <!-- ÜST BİLGİ ÇUBUĞU -->
     <header class="w-full px-3 sm:px-6 py-2 bg-slate-900 border-b border-slate-800 flex items-center justify-between z-20 shrink-0">
         <div class="flex items-center gap-2 sm:gap-3">
             <h1 class="text-base sm:text-xl font-black tracking-wider bg-gradient-to-r from-cyan-400 via-pink-400 to-emerald-400 bg-clip-text text-transparent">
                 NEON MOBILE
             </h1>
-            <span class="hidden md:inline-block text-xs text-slate-400 font-medium">
-                3 Kişilik Çoklu Oyun Platformu
-            </span>
+            <span class="hidden md:inline-block text-xs text-slate-400 font-medium">3 Kişilik Çoklu Oyun Platformu</span>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2">
-            <button id="header-mode-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-extrabold tracking-wide transition">
-                MOD: PC
-            </button>
-            <button id="menu-open-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">
-                MENU
-            </button>
-            <button id="sound-toggle" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700 transition">
-                SES: AÇIK
-            </button>
+            <button id="header-mode-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-extrabold tracking-wide transition">MOD: PC</button>
+            <button id="menu-open-btn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition">MENU</button>
+            <button id="sound-toggle" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700 transition">SES: AÇIK</button>
         </div>
     </header>
 
-    <!-- ANA OYUN ALANI -->
     <main id="game-container" class="relative flex-1 w-full flex flex-col justify-between overflow-hidden">
 
-        <!-- 1. OYUN: NEON RUSH YARIŞ SAHNESİ -->
+        <!-- 1. OYUN: NEON RUSH -->
         <div id="rush-stage" class="relative flex-1 w-full flex flex-col justify-between overflow-hidden pb-16">
             <div id="canvas-wrapper" class="relative flex-1 w-full overflow-hidden bg-slate-950">
                 <canvas id="game-canvas" class="block w-full h-full"></canvas>
-                <!-- Geri Sayım Katmanı -->
                 <div id="countdown-overlay" class="hidden absolute inset-0 flex items-center justify-center bg-slate-950/80 z-10 pointer-events-none">
                     <span id="countdown-text" class="text-7xl sm:text-9xl font-black text-cyan-400 neon-glow">3</span>
                 </div>
-                <!-- Yarış HUD (hız göstergesi) -->
                 <div id="rush-hud" class="absolute top-2 left-2 right-2 flex justify-between pointer-events-none z-5">
                     <div class="bg-slate-900/80 backdrop-blur px-3 py-1 rounded-xl border border-slate-700 text-xs font-bold text-cyan-300" id="speed-display">HIZ: 0 km/h</div>
                     <div class="bg-slate-900/80 backdrop-blur px-3 py-1 rounded-xl border border-slate-700 text-xs font-bold text-amber-300" id="distance-display">0 / 4200 m</div>
                 </div>
             </div>
-            <!-- MOBİL DOKUNMATİK KONTROLLER -->
             <div id="mobile-controls" class="w-full grid-cols-3 gap-2 sm:gap-3 p-2 sm:p-3 bg-slate-900 border-t border-slate-800 z-20 shrink-0">
                 <button id="touch-p1" type="button" class="touch-btn py-3.5 sm:py-4 rounded-2xl bg-cyan-500/20 active:bg-cyan-500/40 border-2 border-cyan-400/60 flex flex-col items-center justify-center transition">
                     <span class="text-sm sm:text-base font-black text-cyan-300">1. OYUNCU</span>
@@ -134,64 +332,41 @@
             </div>
         </div>
 
-        <!-- 2. OYUN: NEON BARBIE GİYDİRME ALANI -->
+        <!-- 2. OYUN: NEON BARBIE -->
         <div id="barbie-stage" class="hidden absolute inset-0 bg-slate-950 flex flex-col md:flex-row overflow-hidden z-10 pb-16">
             <div class="w-full md:w-2/5 h-1/2 md:h-full bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 p-2.5 sm:p-4 flex flex-col justify-between overflow-hidden">
                 <div class="flex items-center justify-between gap-2 shrink-0">
                     <div>
-                        <span id="barbie-player-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-pink-500/20 text-pink-300 border border-pink-400/40">
-                            1. OYUNCU HAZIRLANIYOR
-                        </span>
+                        <span id="barbie-player-badge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-pink-500/20 text-pink-300 border border-pink-400/40">1. OYUNCU HAZIRLANIYOR</span>
                         <h3 class="text-sm sm:text-base font-black text-white mt-0.5">3 OYUNCU VİTRİNİ</h3>
                     </div>
-                    <button id="barbie-next-player-btn" type="button" class="px-3 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-slate-950 font-black text-xs shadow transition active:scale-95">
-                        SONRAKİ OYUNCU
-                    </button>
+                    <button id="barbie-next-player-btn" type="button" class="px-3 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-slate-950 font-black text-xs shadow transition active:scale-95">SONRAKİ OYUNCU</button>
                 </div>
-                <div id="barbie-3-showcase" class="flex-1 w-full grid grid-cols-3 gap-2 my-2 min-h-0">
-                    <!-- JS ile doldurulacak -->
-                </div>
+                <div id="barbie-3-showcase" class="flex-1 w-full grid grid-cols-3 gap-2 my-2 min-h-0"></div>
                 <div id="barbie-tv-hint" class="hidden text-[11px] text-amber-300 font-bold bg-amber-500/10 border border-amber-500/30 rounded-xl px-2.5 py-1.5 text-center shrink-0">
                     TV Kumanda: Yön Tuşları = Seç | OK = Giydir | 7 / 1 = Kategori | 9 / 0 = Sıradaki / Jüri
                 </div>
             </div>
             <div class="w-full md:w-3/5 h-1/2 md:h-full flex flex-col justify-between p-2.5 sm:p-4 overflow-hidden">
-                <div id="barbie-categories" class="flex gap-1.5 overflow-x-auto pb-2 shrink-0">
-                    <!-- JS ile doldurulacak -->
-                </div>
-                <div id="barbie-items-grid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto pr-1 content-start">
-                    <!-- JS ile doldurulacak -->
-                </div>
+                <div id="barbie-categories" class="flex gap-1.5 overflow-x-auto pb-2 shrink-0"></div>
+                <div id="barbie-items-grid" class="flex-1 grid grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto pr-1 content-start"></div>
                 <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2 shrink-0">
-                    <span id="barbie-status-text" class="text-xs text-slate-300 font-semibold truncate">
-                        Saç, göz, üst, alt, elbise, ayakkabı, takı ve çanta seçin!
-                    </span>
-                    <button id="barbie-jury-btn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-black text-xs shrink-0 active:scale-95 transition">
-                        JÜRİYE GEÇ
-                    </button>
+                    <span id="barbie-status-text" class="text-xs text-slate-300 font-semibold truncate">Saç, göz, üst, alt, elbise, ayakkabı, takı ve çanta seçin!</span>
+                    <button id="barbie-jury-btn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-pink-500 text-slate-950 font-black text-xs shrink-0 active:scale-95 transition">JÜRİYE GEÇ</button>
                 </div>
             </div>
         </div>
 
-        <!-- BARBIE 3 JÜRİ PUANLAMA EKRANI -->
         <div id="barbie-jury-overlay" class="hidden absolute inset-0 bg-slate-950 flex items-center justify-center p-3 pb-20 z-20 overflow-y-auto">
             <div class="max-w-3xl w-full bg-slate-900 border-2 border-pink-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl my-auto">
-                <h2 class="text-xl sm:text-3xl font-black text-center bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 bg-clip-text text-transparent mb-1">
-                    3 JÜRİ MODA PUANLAMASI
-                </h2>
-                <p id="barbie-winner-banner" class="text-center text-sm sm:text-base font-extrabold text-amber-300 mb-4">
-                    Jüri puanları hesaplanıyor...
-                </p>
-                <div id="barbie-jury-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-                    <!-- JS ile doldurulacak -->
-                </div>
-                <button id="barbie-restart-btn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 text-white font-black text-base sm:text-lg shadow-lg active:scale-95 transition">
-                    YENİDEN GİYDİR (TV: OK / 0)
-                </button>
+                <h2 class="text-xl sm:text-3xl font-black text-center bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-400 bg-clip-text text-transparent mb-1">3 JÜRİ MODA PUANLAMASI</h2>
+                <p id="barbie-winner-banner" class="text-center text-sm sm:text-base font-extrabold text-amber-300 mb-4">Jüri puanları hesaplanıyor...</p>
+                <div id="barbie-jury-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4"></div>
+                <button id="barbie-restart-btn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-500 text-white font-black text-base sm:text-lg shadow-lg active:scale-95 transition">YENİDEN GİYDİR (TV: OK / 0)</button>
             </div>
         </div>
 
-        <!-- 3. OYUN: NEON CARDS (20 KARTLIK EŞLEŞTİRME OYUNU) -->
+        <!-- 3. OYUN: NEON CARDS -->
         <div id="cards-stage" class="hidden absolute inset-0 bg-slate-950 flex flex-col justify-between p-2.5 sm:p-4 pb-16 overflow-hidden z-10">
             <div class="w-full max-w-4xl mx-auto grid grid-cols-4 gap-2 shrink-0">
                 <div id="card-score-box-0" class="bg-slate-900 border-2 border-cyan-400 rounded-2xl p-2 text-center transition">
@@ -211,20 +386,14 @@
                     <span id="cards-pairs-left" class="text-[10px] font-bold text-slate-400 mt-0.5">10 ÇİFT KALDI</span>
                 </div>
             </div>
-            <div id="cards-grid" class="flex-1 w-full max-w-4xl mx-auto grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-2.5 my-2.5 overflow-y-auto content-center">
-                <!-- JS ile 20 kart doldurulacak -->
-            </div>
+            <div id="cards-grid" class="flex-1 w-full max-w-4xl mx-auto grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-2.5 my-2.5 overflow-y-auto content-center"></div>
             <div class="w-full max-w-4xl mx-auto flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-2xl px-3 py-2 shrink-0">
-                <span id="cards-status-msg" class="text-xs sm:text-sm font-bold text-slate-200 truncate">
-                    1. kartı seçin...
-                </span>
-                <button id="cards-reset-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-extrabold shrink-0">
-                    KARTLARI KARIŞTIR
-                </button>
+                <span id="cards-status-msg" class="text-xs sm:text-sm font-bold text-slate-200 truncate">1. kartı seçin...</span>
+                <button id="cards-reset-btn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-extrabold shrink-0">KARTLARI KARIŞTIR</button>
             </div>
         </div>
 
-        <!-- 4. OYUN: NEON XOX (ROBOTA KARŞI, İLK 3 PUAN KAZANIR) -->
+        <!-- 4. OYUN: NEON XOX -->
         <div id="xox-stage" class="hidden absolute inset-0 bg-slate-950 flex flex-col justify-between p-2.5 sm:p-4 pb-16 overflow-hidden z-10">
             <div class="w-full max-w-3xl mx-auto grid grid-cols-4 gap-2 shrink-0">
                 <div id="xox-score-box-0" class="bg-slate-900 border-2 border-cyan-400 rounded-2xl p-2 text-center transition">
@@ -244,106 +413,91 @@
                     <span class="text-[10px] font-bold text-slate-400 mt-0.5">İLK 3 KAZANIR</span>
                 </div>
             </div>
-            <div id="xox-grid" class="flex-1 w-full max-w-md mx-auto grid grid-cols-3 gap-2.5 sm:gap-3 my-3 content-center">
-                <!-- JS ile 9 kare doldurulacak -->
-            </div>
+            <div id="xox-grid" class="flex-1 w-full max-w-md mx-auto grid grid-cols-3 gap-2.5 sm:gap-3 my-3 content-center"></div>
             <div class="w-full max-w-3xl mx-auto flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-2xl px-3 py-2 shrink-0">
-                <span id="xox-status-msg" class="text-xs sm:text-sm font-bold text-slate-200 truncate">
-                    1. Oyuncu (X) robota karşı başlıyor!
-                </span>
-                <button id="xox-reset-btn" type="button" class="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 text-xs font-extrabold shrink-0">
-                    YENİ MAÇ
-                </button>
+                <span id="xox-status-msg" class="text-xs sm:text-sm font-bold text-slate-200 truncate">1. Oyuncu (X) robota karşı başlıyor!</span>
+                <button id="xox-reset-btn" type="button" class="px-3 py-1.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 text-xs font-extrabold shrink-0">YENİ MAÇ</button>
             </div>
         </div>
 
-        <!-- BAŞLANGIÇ / MOD SEÇİM EKRANI -->
+        <!-- 5. YENİ: TİKTOK TARZI VİDEO AKIŞI -->
+        <div id="feed-stage" class="hidden absolute inset-0 bg-black z-10 overflow-hidden">
+            <div id="feed-container"></div>
+
+            <!-- Sağ üstte video index -->
+            <div id="feed-index-badge" class="feed-index-badge">VİDEO 1 / 10</div>
+
+            <!-- Navigasyon butonları -->
+            <button id="feed-up-btn" type="button" class="feed-nav-btn" title="Önceki video">▲</button>
+            <button id="feed-down-btn" type="button" class="feed-nav-btn" title="Sonraki video">▼</button>
+
+            <!-- Alt sağ oyun değiştirici -->
+            <div id="feed-top-bar" class="absolute top-3 right-3 z-30 flex items-center gap-1.5">
+                <button id="feed-sound-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-900/80 backdrop-blur border border-slate-700 text-xs font-black text-slate-200">🔊</button>
+                <button id="feed-close-btn" type="button" class="px-3 py-2 rounded-xl bg-rose-500/20 backdrop-blur border border-rose-500/50 text-xs font-black text-rose-300">KAPAT</button>
+            </div>
+
+            <!-- Yorum paneli -->
+            <div id="feed-comments-panel">
+                <div class="p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-base font-black text-white">Yorumlar</h3>
+                        <button id="feed-comments-close" type="button" class="px-3 py-1 rounded-xl bg-slate-800 text-xs font-bold text-slate-300">Kapat ✕</button>
+                    </div>
+                    <div id="feed-comments-list" class="space-y-2.5"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BAŞLANGIÇ EKRANI -->
         <div id="start-overlay" class="absolute inset-0 bg-slate-950 flex items-center justify-center p-3 pb-20 z-30 screen-fade">
             <div class="max-w-lg w-full bg-slate-900 border-2 border-slate-700 rounded-3xl p-5 sm:p-6 text-center shadow-2xl">
-                <h2 class="text-2xl sm:text-4xl font-black mb-1 bg-gradient-to-r from-cyan-400 via-pink-400 to-emerald-400 bg-clip-text text-transparent">
-                    NEON MOBILE
-                </h2>
-                <p class="text-slate-300 text-xs sm:text-sm mb-3">
-                    Oyunu ve cihaz kontrol modunu seçin!
-                </p>
+                <h2 class="text-2xl sm:text-4xl font-black mb-1 bg-gradient-to-r from-cyan-400 via-pink-400 to-emerald-400 bg-clip-text text-transparent">NEON MOBILE</h2>
+                <p class="text-slate-300 text-xs sm:text-sm mb-3">Oyunu ve cihaz kontrol modunu seçin!</p>
                 <div class="mb-3">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">1. OYUN SEÇ</p>
-                    <div class="grid grid-cols-4 gap-1.5">
-                        <button id="game-pick-rush" type="button" data-focus-idx="0" class="menu-focus-item py-2 px-1.5 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-[11px] sm:text-xs transition">
-                            NEON RUSH
-                        </button>
-                        <button id="game-pick-barbie" type="button" data-focus-idx="1" class="menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition">
-                            NEON BARBIE
-                        </button>
-                        <button id="game-pick-cards" type="button" data-focus-idx="2" class="menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition">
-                            NEON CARDS
-                        </button>
-                        <button id="game-pick-xox" type="button" data-focus-idx="3" class="menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition">
-                            NEON XOX
-                        </button>
+                    <div class="grid grid-cols-5 gap-1">
+                        <button id="game-pick-rush" type="button" data-focus-idx="0" class="menu-focus-item py-2 px-1 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-[10px] sm:text-[11px] transition">RUSH</button>
+                        <button id="game-pick-barbie" type="button" data-focus-idx="1" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition">BARBIE</button>
+                        <button id="game-pick-cards" type="button" data-focus-idx="2" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition">KART</button>
+                        <button id="game-pick-xox" type="button" data-focus-idx="3" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition">XOX</button>
+                        <button id="game-pick-feed" type="button" data-focus-idx="4" class="menu-focus-item py-2 px-1 rounded-2xl bg-gradient-to-r from-pink-500/30 to-cyan-500/30 border-2 border-pink-400 text-pink-200 font-extrabold text-[10px] sm:text-[11px] transition">FEED</button>
                     </div>
                 </div>
                 <div class="mb-3">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">2. CİHAZ MODU SEÇ</p>
                     <div class="grid grid-cols-3 gap-2">
-                        <button id="mode-btn-pc" type="button" data-focus-idx="4" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition">
-                            PC MODU
-                        </button>
-                        <button id="mode-btn-tv" type="button" data-focus-idx="5" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">
-                            TV MODU
-                        </button>
-                        <button id="mode-btn-mobile" type="button" data-focus-idx="6" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">
-                            MOBİL MODU
-                        </button>
+                        <button id="mode-btn-pc" type="button" data-focus-idx="5" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition">PC MODU</button>
+                        <button id="mode-btn-tv" type="button" data-focus-idx="6" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">TV MODU</button>
+                        <button id="mode-btn-mobile" type="button" data-focus-idx="7" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">MOBİL MODU</button>
                     </div>
                 </div>
-                <div id="mode-info-box" class="bg-slate-950 rounded-2xl p-3 mb-4 border border-slate-800 text-left space-y-1.5 min-h-[80px]">
-                    <!-- JS ile doldurulacak -->
-                </div>
-                <button id="start-btn" type="button" data-focus-idx="7" class="menu-focus-item w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-emerald-500 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">
-                    OYNA (TV: OK / 0)
-                </button>
+                <div id="mode-info-box" class="bg-slate-950 rounded-2xl p-3 mb-4 border border-slate-800 text-left space-y-1.5 min-h-[80px]"></div>
+                <button id="start-btn" type="button" data-focus-idx="8" class="menu-focus-item w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-emerald-500 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">OYNA (TV: OK / 0)</button>
             </div>
         </div>
 
-        <!-- YARIŞ BİTİŞ / KAZANAN EKRANI (NEON RUSH) -->
+        <!-- KAZANAN EKRANI -->
         <div id="winner-overlay" class="hidden absolute inset-0 bg-slate-950 flex items-center justify-center p-4 pb-20 z-30">
             <div class="max-w-md w-full bg-slate-900 border-2 border-slate-700 rounded-3xl p-6 sm:p-8 text-center shadow-2xl screen-fade">
-                <div id="winner-badge" class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest mb-3 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                    TUR TAMAMLANDI
-                </div>
-                <h2 id="winner-title" class="text-3xl sm:text-4xl font-black mb-2 text-white">
-                    1. OYUNCU KAZANDI!
-                </h2>
-                <p id="winner-subtitle" class="text-slate-400 text-sm mb-3">
-                    Harika bir yarıştı!
-                </p>
+                <div id="winner-badge" class="inline-block px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest mb-3 bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">TUR TAMAMLANDI</div>
+                <h2 id="winner-title" class="text-3xl sm:text-4xl font-black mb-2 text-white">1. OYUNCU KAZANDI!</h2>
+                <p id="winner-subtitle" class="text-slate-400 text-sm mb-3">Harika bir yarıştı!</p>
                 <div id="fight-warning-box" class="bg-rose-950/60 border-2 border-rose-500/70 rounded-2xl p-3 mb-5">
-                    <p id="fight-warning-text" class="text-rose-200 font-extrabold text-xs sm:text-sm leading-snug">
-                        Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir
-                    </p>
+                    <p id="fight-warning-text" class="text-rose-200 font-extrabold text-xs sm:text-sm leading-snug">Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir</p>
                 </div>
-                <button id="restart-btn" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">
-                    TEKRAR OYNA (TV: OK / 0)
-                </button>
+                <button id="restart-btn" type="button" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">TEKRAR OYNA (TV: OK / 0)</button>
             </div>
         </div>
 
-        <!-- SAĞ ALT OYUN SEÇME ÇUBUĞU -->
+        <!-- SAĞ ALT OYUN DEĞİŞTİRİCİ -->
         <div id="bottom-right-game-switcher" class="fixed bottom-2.5 right-2.5 z-40 flex items-center gap-1 bg-slate-900/95 border-2 border-slate-700 p-1.5 rounded-2xl shadow-2xl backdrop-blur">
             <span class="text-[10px] font-extrabold text-slate-400 px-1 hidden sm:inline">OYUN:</span>
-            <button id="switch-rush-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs transition">
-                RUSH
-            </button>
-            <button id="switch-barbie-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 font-black text-xs transition">
-                BARBIE
-            </button>
-            <button id="switch-cards-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-xs transition">
-                20 KART
-            </button>
-            <button id="switch-xox-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 font-black text-xs transition">
-                XOX
-            </button>
+            <button id="switch-rush-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs transition">RUSH</button>
+            <button id="switch-barbie-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 font-black text-xs transition">BARBIE</button>
+            <button id="switch-cards-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-xs transition">KART</button>
+            <button id="switch-xox-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 font-black text-xs transition">XOX</button>
+            <button id="switch-feed-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 font-black text-xs transition">FEED</button>
         </div>
 
     </main>
@@ -366,16 +520,19 @@
         const barbieJuryOverlay = document.getElementById('barbie-jury-overlay');
         const cardsStage = document.getElementById('cards-stage');
         const xoxStage = document.getElementById('xox-stage');
+        const feedStage = document.getElementById('feed-stage');
 
         const switchRushBtn = document.getElementById('switch-rush-btn');
         const switchBarbieBtn = document.getElementById('switch-barbie-btn');
         const switchCardsBtn = document.getElementById('switch-cards-btn');
         const switchXoxBtn = document.getElementById('switch-xox-btn');
+        const switchFeedBtn = document.getElementById('switch-feed-btn');
 
         const gamePickRush = document.getElementById('game-pick-rush');
         const gamePickBarbie = document.getElementById('game-pick-barbie');
         const gamePickCards = document.getElementById('game-pick-cards');
         const gamePickXox = document.getElementById('game-pick-xox');
+        const gamePickFeed = document.getElementById('game-pick-feed');
 
         const startBtn = document.getElementById('start-btn');
         const restartBtn = document.getElementById('restart-btn');
@@ -394,7 +551,7 @@
 
         let currentGame = 'rush';
         let controlMode = 'pc';
-        let menuFocusIndex = 7;
+        let menuFocusIndex = 8;
         let gameState = 'menu';
         let soundEnabled = true;
         let audioCtx = null;
@@ -402,16 +559,15 @@
         const FIGHT_WARNING_MESSAGE = 'Asla Kavga etmeyin ederseniz oyun sonsuza dek silinecektir';
 
         // ==========================================
-        // SES EFEKT MOTORU (GELİŞMİŞ)
+        // SES
         // ==========================================
         function initAudio() {
             if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (AudioContextClass) audioCtx = new AudioContextClass();
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
             }
             if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         }
-
         function playTone(freq, duration, type = 'sine', volume = 0.12, slideTo = null) {
             if (!soundEnabled) return;
             try {
@@ -424,26 +580,20 @@
                 if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + duration);
                 gain.gain.setValueAtTime(volume, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + duration);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + duration);
             } catch (err) {}
         }
-
         const sfx = {
             jump: () => playTone(440, 0.11, 'triangle', 0.12, 660),
             slam: () => playTone(190, 0.13, 'sawtooth', 0.11),
             hit: () => playTone(130, 0.22, 'square', 0.12),
-            win: () => {
-                playTone(523.25, 0.14, 'triangle', 0.14);
-                setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.14), 130);
-                setTimeout(() => playTone(783.99, 0.28, 'triangle', 0.15), 260);
-            },
+            win: () => { playTone(523.25, 0.14, 'triangle', 0.14); setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.14), 130); setTimeout(() => playTone(783.99, 0.28, 'triangle', 0.15), 260); },
             countdown: () => playTone(580, 0.09, 'sine', 0.1),
             select: () => playTone(620, 0.07, 'sine', 0.09),
             matched: () => { playTone(880, 0.1, 'sine', 0.12); setTimeout(() => playTone(1100, 0.15, 'sine', 0.12), 80); },
-            botMove: () => playTone(300, 0.08, 'square', 0.08)
+            botMove: () => playTone(300, 0.08, 'square', 0.08),
+            swipe: () => playTone(400, 0.08, 'sine', 0.08, 600)
         };
 
         function speakWarning() {
@@ -457,9 +607,7 @@
                 }
             } catch (err) {}
         }
-        function stopSpeaking() {
-            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (err) {}
-        }
+        function stopSpeaking() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (err) {} }
 
         soundToggleBtn.addEventListener('click', () => {
             soundEnabled = !soundEnabled;
@@ -468,31 +616,37 @@
         });
 
         // ==========================================
-        // OYUN SEÇİCİ & CİHAZ MODU YÖNETİMİ
+        // OYUN SEÇİCİ
         // ==========================================
         function updateGameSwitcherUI() {
-            switchRushBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 font-black text-xs transition';
-            switchBarbieBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 font-black text-xs transition';
-            switchCardsBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 font-black text-xs transition';
-            switchXoxBtn.className = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 font-black text-xs transition';
-
-            gamePickRush.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition';
-            gamePickBarbie.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition';
-            gamePickCards.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition';
-            gamePickXox.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[11px] sm:text-xs transition';
+            const base = 'px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 font-black text-xs transition';
+            const menuBase = 'menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition';
+            switchRushBtn.className = base + ' text-cyan-300';
+            switchBarbieBtn.className = base + ' text-pink-300';
+            switchCardsBtn.className = base + ' text-amber-300';
+            switchXoxBtn.className = base + ' text-purple-300';
+            switchFeedBtn.className = base + ' text-pink-300';
+            gamePickRush.className = menuBase;
+            gamePickBarbie.className = menuBase;
+            gamePickCards.className = menuBase;
+            gamePickXox.className = menuBase;
+            gamePickFeed.className = menuBase;
 
             if (currentGame === 'rush') {
                 switchRushBtn.className = 'px-2.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs transition';
-                gamePickRush.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-[11px] sm:text-xs transition';
+                gamePickRush.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-[10px] sm:text-[11px] transition';
             } else if (currentGame === 'barbie') {
                 switchBarbieBtn.className = 'px-2.5 py-1.5 rounded-xl bg-pink-500 text-slate-950 font-black text-xs transition';
-                gamePickBarbie.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-pink-500/20 border-2 border-pink-400 text-pink-200 font-extrabold text-[11px] sm:text-xs transition';
+                gamePickBarbie.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-pink-500/20 border-2 border-pink-400 text-pink-200 font-extrabold text-[10px] sm:text-[11px] transition';
             } else if (currentGame === 'cards') {
                 switchCardsBtn.className = 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs transition';
-                gamePickCards.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-amber-400/20 border-2 border-amber-400 text-amber-200 font-extrabold text-[11px] sm:text-xs transition';
-            } else {
+                gamePickCards.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-amber-400/20 border-2 border-amber-400 text-amber-200 font-extrabold text-[10px] sm:text-[11px] transition';
+            } else if (currentGame === 'xox') {
                 switchXoxBtn.className = 'px-2.5 py-1.5 rounded-xl bg-purple-500 text-slate-950 font-black text-xs transition';
-                gamePickXox.className = 'menu-focus-item py-2 px-1.5 rounded-2xl bg-purple-500/20 border-2 border-purple-400 text-purple-200 font-extrabold text-[11px] sm:text-xs transition';
+                gamePickXox.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-purple-500/20 border-2 border-purple-400 text-purple-200 font-extrabold text-[10px] sm:text-[11px] transition';
+            } else {
+                switchFeedBtn.className = 'px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-cyan-500 text-slate-950 font-black text-xs transition';
+                gamePickFeed.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-gradient-to-r from-pink-500/30 to-cyan-500/30 border-2 border-pink-400 text-pink-200 font-extrabold text-[10px] sm:text-[11px] transition';
             }
             updateMenuInfoBox();
             updateMenuFocus();
@@ -512,6 +666,7 @@
                 barbieStage.classList.add('hidden');
                 cardsStage.classList.add('hidden');
                 xoxStage.classList.add('hidden');
+                feedStage.classList.add('hidden');
                 mobileControls.style.display = 'none';
 
                 if (currentGame === 'rush') {
@@ -530,11 +685,16 @@
                     cardsStage.classList.remove('hidden');
                     cardsStage.classList.add('screen-fade');
                     initCardsGame();
-                } else {
+                } else if (currentGame === 'xox') {
                     gameState = 'playing';
                     xoxStage.classList.remove('hidden');
                     xoxStage.classList.add('screen-fade');
                     initXoxGame();
+                } else {
+                    gameState = 'feed';
+                    feedStage.classList.remove('hidden');
+                    feedStage.classList.add('screen-fade');
+                    initFeed();
                 }
             }
         }
@@ -543,11 +703,12 @@
         switchBarbieBtn.addEventListener('click', () => switchGame('barbie', true));
         switchCardsBtn.addEventListener('click', () => switchGame('cards', true));
         switchXoxBtn.addEventListener('click', () => switchGame('xox', true));
-
+        switchFeedBtn.addEventListener('click', () => switchGame('feed', true));
         gamePickRush.addEventListener('click', () => switchGame('rush', false));
         gamePickBarbie.addEventListener('click', () => switchGame('barbie', false));
         gamePickCards.addEventListener('click', () => switchGame('cards', false));
         gamePickXox.addEventListener('click', () => switchGame('xox', false));
+        gamePickFeed.addEventListener('click', () => switchGame('feed', false));
 
         function updateMenuFocus() {
             document.querySelectorAll('.menu-focus-item').forEach((el) => {
@@ -560,23 +721,25 @@
             if (currentGame === 'rush') {
                 if (controlMode === 'pc') {
                     modeInfoBox.innerHTML = `
-                        <div class="flex items-center justify-between text-xs sm:text-sm"><span class="font-bold text-cyan-400">1. Oyuncu</span><kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-600 text-cyan-200 font-mono font-bold">Q</kbd></div>
-                        <div class="flex items-center justify-between text-xs sm:text-sm"><span class="font-bold text-rose-400">2. Oyuncu</span><kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-600 text-rose-200 font-mono font-bold">SPACE</kbd></div>
-                        <div class="flex items-center justify-between text-xs sm:text-sm"><span class="font-bold text-emerald-400">3. Oyuncu</span><kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-600 text-emerald-200 font-mono font-bold">P / ENTER</kbd></div>`;
+                        <div class="flex items-center justify-between text-xs"><span class="font-bold text-cyan-400">1. Oyuncu</span><kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-600 text-cyan-200 font-mono font-bold">Q</kbd></div>
+                        <div class="flex items-center justify-between text-xs"><span class="font-bold text-rose-400">2. Oyuncu</span><kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-600 text-rose-200 font-mono font-bold">SPACE</kbd></div>
+                        <div class="flex items-center justify-between text-xs"><span class="font-bold text-emerald-400">3. Oyuncu</span><kbd class="px-2 py-0.5 bg-slate-800 rounded border border-slate-600 text-emerald-200 font-mono font-bold">P / ENTER</kbd></div>`;
                 } else if (controlMode === 'tv') {
                     modeInfoBox.innerHTML = `
-                        <div class="flex items-center justify-between text-xs sm:text-sm"><span class="font-bold text-cyan-400">1. Oyuncu</span><kbd class="px-2.5 py-0.5 bg-slate-800 rounded border border-amber-500/50 text-amber-300 font-mono font-black">7</kbd></div>
-                        <div class="flex items-center justify-between text-xs sm:text-sm"><span class="font-bold text-rose-400">2. Oyuncu</span><kbd class="px-2.5 py-0.5 bg-slate-800 rounded border border-amber-500/50 text-amber-300 font-mono font-black">9</kbd></div>
-                        <div class="flex items-center justify-between text-xs sm:text-sm"><span class="font-bold text-emerald-400">3. Oyuncu</span><kbd class="px-2.5 py-0.5 bg-slate-800 rounded border border-amber-500/50 text-amber-300 font-mono font-black">1</kbd></div>`;
+                        <div class="flex items-center justify-between text-xs"><span class="font-bold text-cyan-400">1. Oyuncu</span><kbd class="px-2.5 py-0.5 bg-slate-800 rounded border border-amber-500/50 text-amber-300 font-mono font-black">7</kbd></div>
+                        <div class="flex items-center justify-between text-xs"><span class="font-bold text-rose-400">2. Oyuncu</span><kbd class="px-2.5 py-0.5 bg-slate-800 rounded border border-amber-500/50 text-amber-300 font-mono font-black">9</kbd></div>
+                        <div class="flex items-center justify-between text-xs"><span class="font-bold text-emerald-400">3. Oyuncu</span><kbd class="px-2.5 py-0.5 bg-slate-800 rounded border border-amber-500/50 text-amber-300 font-mono font-black">1</kbd></div>`;
                 } else {
-                    modeInfoBox.innerHTML = `<p class="text-xs sm:text-sm text-emerald-300 font-semibold text-center py-1">Ekranın altında 3 oyuncu için dokunmatik butonlar açılır.</p>`;
+                    modeInfoBox.innerHTML = `<p class="text-xs text-emerald-300 font-semibold text-center py-1">Ekranın altında 3 oyuncu için dokunmatik butonlar açılır.</p>`;
                 }
             } else if (currentGame === 'barbie') {
-                modeInfoBox.innerHTML = `<p class="text-xs sm:text-sm text-pink-300 font-bold text-center">3 oyuncu sırayla Barbie giydirir (Saç, Göz, Üst, Alt, Elbise, Ayakkabı, Takı, Çanta). Sonda 3 Jüri puanlar!</p>`;
+                modeInfoBox.innerHTML = `<p class="text-xs text-pink-300 font-bold text-center">3 oyuncu sırayla Barbie giydirir. Sonda 3 Jüri puanlar!</p>`;
             } else if (currentGame === 'cards') {
-                modeInfoBox.innerHTML = `<p class="text-xs sm:text-sm text-amber-300 font-bold text-center">20 Kart (10 sembol x 2): 2. kart aynıysa +1 puan ve devam! Farklıysa sıra diğer oyuncuya geçer.</p>`;
+                modeInfoBox.innerHTML = `<p class="text-xs text-amber-300 font-bold text-center">20 Kart: 2. kart aynıysa +1 puan ve devam! Farklıysa sıra diğer oyuncuya geçer.</p>`;
+            } else if (currentGame === 'xox') {
+                modeInfoBox.innerHTML = `<p class="text-xs text-purple-300 font-bold text-center">1. oyuncu robota karşı oynar, kazanırsa +1 puan alıp sıra 2. oyuncuya geçer. İlk 3 puan kazanan şampiyon!</p>`;
             } else {
-                modeInfoBox.innerHTML = `<p class="text-xs sm:text-sm text-purple-300 font-bold text-center">1. oyuncu robota karşı oynar, kazanırsa +1 puan alıp sıra 2. oyuncuya geçer, sonra 3. oyuncuya geçer. İlk 3 puan kazanan şampiyon!</p>`;
+                modeInfoBox.innerHTML = `<p class="text-xs text-pink-300 font-bold text-center">📱 TikTok tarzı video akışı: 5-10 dakikalık macera videoları!<br><span class="text-slate-400 text-[11px]">Aşağı/yukarı butonları veya kaydırma ile video değiştir.</span></p>`;
             }
         }
 
@@ -585,9 +748,10 @@
             document.body.classList.toggle('mode-tv', mode === 'tv');
             document.body.classList.toggle('mode-mobile', mode === 'mobile');
 
-            modeBtnPc.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition';
-            modeBtnTv.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition';
-            modeBtnMobile.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition';
+            const baseCls = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition';
+            modeBtnPc.className = baseCls;
+            modeBtnTv.className = baseCls;
+            modeBtnMobile.className = baseCls;
 
             if (mode === 'pc') {
                 modeBtnPc.className = 'menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition';
@@ -605,7 +769,6 @@
 
             const barbieTvHint = document.getElementById('barbie-tv-hint');
             if (barbieTvHint) barbieTvHint.classList.toggle('hidden', mode !== 'tv');
-
             updateMenuInfoBox();
             updateMenuFocus();
             if (currentGame === 'rush') resizeCanvas();
@@ -617,7 +780,6 @@
         modeBtnPc.addEventListener('click', () => { setControlMode('pc'); sfx.select(); });
         modeBtnTv.addEventListener('click', () => { setControlMode('tv'); sfx.select(); });
         modeBtnMobile.addEventListener('click', () => { setControlMode('mobile'); sfx.select(); });
-
         headerModeBtn.addEventListener('click', () => {
             const nextMap = { pc: 'tv', tv: 'mobile', mobile: 'pc' };
             setControlMode(nextMap[controlMode]);
@@ -632,14 +794,14 @@
             barbieJuryOverlay.classList.add('hidden');
             startOverlay.classList.remove('hidden');
             updateMenuFocus();
+            if (feedStage) feedStage.classList.add('hidden');
         });
 
         // ==========================================
-        // OYUN 1: NEON RUSH (GELİŞMİŞ GRAFİKLER)
+        // OYUN 1: NEON RUSH (öncekiyle aynı)
         // ==========================================
         const FINISH_DISTANCE = 4200;
         const BASE_SPEED = 430;
-
         const LANE_CONFIGS = [
             { id: 0, name: '1. OYUNCU', pcHint: '[Q]', tvHint: '[7]', mobileHint: '[DOKUN]', bg: '#06121d', accent: '#22d3ee', playerColor: '#38bdf8' },
             { id: 1, name: '2. OYUNCU', pcHint: '[SPACE]', tvHint: '[9]', mobileHint: '[DOKUN]', bg: '#170814', accent: '#fb7185', playerColor: '#f43f5e' },
@@ -651,8 +813,8 @@
         let lastTime = 0;
         let countdownTimer = null;
         let devicePixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-        let particles = []; // parçacık efekti
-        let stars = []; // arka plan yıldızları
+        let particles = [];
+        let stars = [];
         let rafId = null;
 
         function createPlayers() {
@@ -678,15 +840,9 @@
             ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
             laneWidth = w;
             laneHeight = h / 3;
-            // Arka plan yıldızları oluştur
             stars = [];
             for (let i = 0; i < 60; i++) {
-                stars.push({
-                    x: Math.random() * w, y: Math.random() * h,
-                    size: Math.random() * 2 + 0.5,
-                    speed: Math.random() * 20 + 10,
-                    alpha: Math.random() * 0.5 + 0.2
-                });
+                stars.push({ x: Math.random() * w, y: Math.random() * h, size: Math.random() * 2 + 0.5, alpha: Math.random() * 0.5 + 0.2 });
             }
         }
 
@@ -694,7 +850,6 @@
             resizeCanvas();
             if (currentGame === 'cards') renderCardsBoard();
         });
-
         if (window.ResizeObserver) {
             new ResizeObserver(() => { if (currentGame === 'rush') resizeCanvas(); }).observe(canvasWrapper);
         }
@@ -708,29 +863,16 @@
             startOverlay.classList.add('hidden');
             countdownOverlay.classList.remove('hidden');
             gameState = 'countdown';
-
             let count = 3;
             let countStart = performance.now();
             countdownText.textContent = count;
             sfx.countdown();
-
             function tick(now) {
                 const elapsed = (now - countStart) / 650;
                 const remaining = 3 - Math.floor(elapsed);
-                if (remaining > 0 && remaining !== count) {
-                    count = remaining;
-                    countdownText.textContent = count;
-                    sfx.countdown();
-                } else if (remaining <= 0 && count !== 0) {
-                    count = 0;
-                    countdownText.textContent = 'BAŞLA!';
-                    sfx.jump();
-                } else if (elapsed >= 4) {
-                    countdownOverlay.classList.add('hidden');
-                    gameState = 'playing';
-                    lastTime = performance.now();
-                    return;
-                }
+                if (remaining > 0 && remaining !== count) { count = remaining; countdownText.textContent = count; sfx.countdown(); }
+                else if (remaining <= 0 && count !== 0) { count = 0; countdownText.textContent = 'BAŞLA!'; sfx.jump(); }
+                else if (elapsed >= 4) { countdownOverlay.classList.add('hidden'); gameState = 'playing'; lastTime = performance.now(); return; }
                 requestAnimationFrame(tick);
             }
             requestAnimationFrame(tick);
@@ -743,30 +885,17 @@
             const groundRef = Math.max(120, laneHeight);
             const jumpImpulse = -(groundRef * 4.4);
             if (p.isGrounded) {
-                p.vy = jumpImpulse;
-                p.isGrounded = false;
-                p.jumpsUsed = 1;
-                sfx.jump();
+                p.vy = jumpImpulse; p.isGrounded = false; p.jumpsUsed = 1; sfx.jump();
                 spawnParticles(playerIndex, p.xRatio * laneWidth, laneHeight * playerIndex + laneHeight * 0.78, p.color, 6);
             } else if (p.jumpsUsed === 1) {
-                p.vy = Math.abs(jumpImpulse) * 1.15;
-                p.jumpsUsed = 2;
-                p.boostTimer = 0.65;
-                sfx.slam();
+                p.vy = Math.abs(jumpImpulse) * 1.15; p.jumpsUsed = 2; p.boostTimer = 0.65; sfx.slam();
                 spawnParticles(playerIndex, p.xRatio * laneWidth, laneHeight * playerIndex + laneHeight * 0.78, '#fde047', 10);
             }
         }
 
         function spawnParticles(laneIdx, x, y, color, count) {
             for (let i = 0; i < count; i++) {
-                particles.push({
-                    x, y, laneIdx,
-                    vx: (Math.random() - 0.5) * 200,
-                    vy: -Math.random() * 200,
-                    life: 0.5 + Math.random() * 0.3,
-                    maxLife: 0.8,
-                    color, size: 2 + Math.random() * 3
-                });
+                particles.push({ x, y, laneIdx, vx: (Math.random() - 0.5) * 200, vy: -Math.random() * 200, life: 0.5 + Math.random() * 0.3, maxLife: 0.8, color, size: 2 + Math.random() * 3 });
             }
         }
 
@@ -785,25 +914,20 @@
             const groundLineY = hRef * 0.78;
             const playerSize = Math.max(24, Math.min(38, hRef * 0.25));
             let winnerPlayer = null;
-
             for (let i = 0; i < players.length; i++) {
                 const p = players[i];
                 if (p.finished) continue;
                 if (p.boostTimer > 0) p.boostTimer = Math.max(0, p.boostTimer - dt);
                 if (p.stunTimer > 0) p.stunTimer = Math.max(0, p.stunTimer - dt);
-
                 let currentSpeed = BASE_SPEED;
                 if (p.stunTimer > 0) currentSpeed = BASE_SPEED * 0.25;
                 else if (p.boostTimer > 0) currentSpeed = BASE_SPEED * 1.55;
-
                 p.distance += currentSpeed * dt;
-
                 if (!p.isGrounded || p.yOffset < 0) {
                     p.yOffset += p.vy * dt;
                     p.vy += gravity * dt;
                     if (p.yOffset >= 0) { p.yOffset = 0; p.vy = 0; p.isGrounded = true; p.jumpsUsed = 0; }
                 }
-
                 p.spawnTimer -= dt;
                 if (p.spawnTimer <= 0) {
                     spawnObstacleForPlayer(p);
@@ -811,12 +935,10 @@
                     const maxGap = (BASE_SPEED * 1.35) / currentSpeed;
                     p.spawnTimer = minGap + Math.random() * (maxGap - minGap);
                 }
-
                 const px = laneWidth * p.xRatio;
                 const pyBottom = groundLineY + p.yOffset;
                 const pyTop = pyBottom - playerSize;
                 const pxRight = px + playerSize;
-
                 for (let j = p.obstacles.length - 1; j >= 0; j--) {
                     const obs = p.obstacles[j];
                     obs.x -= currentSpeed * dt;
@@ -827,44 +949,25 @@
                     const hitX = (pxRight - padX) > obs.x && (px + padX) < obsRight;
                     const hitY = (pyBottom - padY) > obsTop && pyTop < groundLineY;
                     if (hitX && hitY && p.stunTimer <= 0) {
-                        p.stunTimer = 0.55;
-                        p.boostTimer = 0;
-                        obs.passed = true;
-                        sfx.hit();
+                        p.stunTimer = 0.55; p.boostTimer = 0; obs.passed = true; sfx.hit();
                         spawnParticles(i, px + playerSize/2, pyBottom - playerSize/2, '#ef4444', 12);
                     }
                     if (obsRight < -40) p.obstacles.splice(j, 1);
                 }
-
-                if (p.distance >= FINISH_DISTANCE && !winnerPlayer) {
-                    p.finished = true;
-                    winnerPlayer = p;
-                }
+                if (p.distance >= FINISH_DISTANCE && !winnerPlayer) { p.finished = true; winnerPlayer = p; }
             }
-
-            // Parçacık güncelle
             for (let i = particles.length - 1; i >= 0; i--) {
                 const part = particles[i];
-                part.x += part.vx * dt;
-                part.y += part.vy * dt;
-                part.vy += 500 * dt;
-                part.life -= dt;
+                part.x += part.vx * dt; part.y += part.vy * dt; part.vy += 500 * dt; part.life -= dt;
                 if (part.life <= 0) particles.splice(i, 1);
             }
-
-            // Hız göstergesi
             if (players[0]) {
                 const speed = Math.floor((BASE_SPEED + (players[0].boostTimer > 0 ? 200 : 0)) / 5);
                 const maxDist = Math.max(...players.map(p => p.distance));
                 speedDisplay.textContent = `HIZ: ${speed} km/h`;
                 distanceDisplay.textContent = `${Math.floor(maxDist)} / ${FINISH_DISTANCE} m`;
             }
-
-            if (winnerPlayer) {
-                gameState = 'gameover';
-                sfx.win();
-                showRushWinner(winnerPlayer);
-            }
+            if (winnerPlayer) { gameState = 'gameover'; sfx.win(); showRushWinner(winnerPlayer); }
         }
 
         function showRushWinner(winner) {
@@ -873,10 +976,8 @@
             const title = document.getElementById('winner-title');
             const subtitle = document.getElementById('winner-subtitle');
             badge.textContent = `${cfg.name} BİTİŞ ÇİZGİSİNİ GEÇTİ`;
-            badge.style.color = cfg.accent;
-            badge.style.borderColor = cfg.accent;
-            title.textContent = `${cfg.name} KAZANDI!`;
-            title.style.color = cfg.accent;
+            badge.style.color = cfg.accent; badge.style.borderColor = cfg.accent;
+            title.textContent = `${cfg.name} KAZANDI!`; title.style.color = cfg.accent;
             subtitle.textContent = `Mesafe: ${Math.floor(winner.distance)}m / ${FINISH_DISTANCE}m`;
             winnerOverlay.classList.remove('hidden');
             speakWarning();
@@ -895,161 +996,83 @@
         function drawRush() {
             if (!ctx || !canvas) return;
             if (canvas.width === 0 || canvas.height === 0) resizeCanvas();
-            const w = laneWidth;
-            const h = Math.max(120, laneHeight);
-
-            // Arka plan
-            ctx.fillStyle = '#020617';
-            ctx.fillRect(0, 0, w, h * 3);
-
-            // Yıldızlar
-            for (const s of stars) {
-                ctx.fillStyle = `rgba(255,255,255,${s.alpha})`;
-                ctx.fillRect(s.x, s.y, s.size, s.size);
-            }
-
+            const w = laneWidth; const h = Math.max(120, laneHeight);
+            ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, w, h * 3);
+            for (const s of stars) { ctx.fillStyle = `rgba(255,255,255,${s.alpha})`; ctx.fillRect(s.x, s.y, s.size, s.size); }
             for (let i = 0; i < 3; i++) {
                 const cfg = LANE_CONFIGS[i];
                 const p = players[i];
                 const topY = i * h;
                 const groundY = topY + h * 0.78;
                 const playerSize = Math.max(24, Math.min(38, h * 0.25));
-
-                // Gradyan zemin
                 const grad = ctx.createLinearGradient(0, topY, 0, groundY);
-                grad.addColorStop(0, cfg.bg);
-                grad.addColorStop(1, '#0a0f1a');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, topY, w, h);
-
-                // Şerit ayırıcı
-                if (i > 0) {
-                    ctx.fillStyle = 'rgba(51,65,85,0.8)';
-                    ctx.fillRect(0, topY, w, 2);
-                }
-
-                // Neon zemin çizgisi
-                ctx.save();
-                ctx.shadowColor = cfg.accent;
-                ctx.shadowBlur = 14;
-                ctx.fillStyle = cfg.accent;
-                ctx.fillRect(0, groundY, w, 3);
-                ctx.restore();
-
-                // Hareket çizgileri (speed lines)
+                grad.addColorStop(0, cfg.bg); grad.addColorStop(1, '#0a0f1a');
+                ctx.fillStyle = grad; ctx.fillRect(0, topY, w, h);
+                if (i > 0) { ctx.fillStyle = 'rgba(51,65,85,0.8)'; ctx.fillRect(0, topY, w, 2); }
+                ctx.save(); ctx.shadowColor = cfg.accent; ctx.shadowBlur = 14; ctx.fillStyle = cfg.accent;
+                ctx.fillRect(0, groundY, w, 3); ctx.restore();
                 if (p) {
                     const speed = p.boostTimer > 0 ? 1.6 : 1;
-                    ctx.strokeStyle = `rgba(255,255,255,0.06)`;
-                    ctx.lineWidth = 1;
+                    ctx.strokeStyle = `rgba(255,255,255,0.06)`; ctx.lineWidth = 1;
                     for (let sl = 0; sl < 8; sl++) {
                         const y = topY + (sl * h / 8);
                         const offset = (performance.now() * 0.3 * speed + sl * 100) % w;
-                        ctx.beginPath();
-                        ctx.moveTo(offset, y);
-                        ctx.lineTo(offset + 60, y);
-                        ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(offset, y); ctx.lineTo(offset + 60, y); ctx.stroke();
                     }
                 }
-
-                // Engel (neon üçgen)
                 if (p) {
-                    ctx.save();
-                    ctx.shadowColor = '#f59e0b';
-                    ctx.shadowBlur = 10;
+                    ctx.save(); ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 10;
                     for (const obs of p.obstacles) {
                         const obsTop = groundY - obs.height;
                         const obsGrad = ctx.createLinearGradient(obs.x, obsTop, obs.x, groundY);
-                        obsGrad.addColorStop(0, '#fbbf24');
-                        obsGrad.addColorStop(1, '#f59e0b');
+                        obsGrad.addColorStop(0, '#fbbf24'); obsGrad.addColorStop(1, '#f59e0b');
                         ctx.fillStyle = obsGrad;
-                        ctx.beginPath();
-                        ctx.moveTo(obs.x + obs.width / 2, obsTop);
-                        ctx.lineTo(obs.x + obs.width, groundY);
-                        ctx.lineTo(obs.x, groundY);
-                        ctx.closePath();
-                        ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(obs.x + obs.width / 2, obsTop); ctx.lineTo(obs.x + obs.width, groundY); ctx.lineTo(obs.x, groundY); ctx.closePath(); ctx.fill();
                     }
                     ctx.restore();
                 }
-
-                // Oyuncu
                 if (!p) continue;
                 const px = w * p.xRatio;
                 const py = groundY + p.yOffset - playerSize;
-
-                // Trail
                 if (p.boostTimer > 0) {
                     for (let t = 1; t <= 4; t++) {
-                        ctx.globalAlpha = 0.2 / t;
-                        ctx.fillStyle = cfg.playerColor;
-                        roundRect(ctx, px - t * 10, py, playerSize, playerSize, playerSize * 0.22);
-                        ctx.fill();
+                        ctx.globalAlpha = 0.2 / t; ctx.fillStyle = cfg.playerColor;
+                        roundRect(ctx, px - t * 10, py, playerSize, playerSize, playerSize * 0.22); ctx.fill();
                     }
                     ctx.globalAlpha = 1;
                 }
-
-                // Oyuncu gövdesi
-                ctx.save();
-                ctx.shadowColor = cfg.playerColor;
-                ctx.shadowBlur = p.boostTimer > 0 ? 25 : 14;
-                if (p.stunTimer > 0 && Math.floor(p.stunTimer * 20) % 2 === 0) {
-                    ctx.fillStyle = '#ef4444';
-                } else {
+                ctx.save(); ctx.shadowColor = cfg.playerColor; ctx.shadowBlur = p.boostTimer > 0 ? 25 : 14;
+                if (p.stunTimer > 0 && Math.floor(p.stunTimer * 20) % 2 === 0) { ctx.fillStyle = '#ef4444'; }
+                else {
                     const bodyGrad = ctx.createLinearGradient(px, py, px, py + playerSize);
                     bodyGrad.addColorStop(0, p.boostTimer > 0 ? '#fde047' : cfg.playerColor);
                     bodyGrad.addColorStop(1, p.boostTimer > 0 ? '#f59e0b' : cfg.accent);
                     ctx.fillStyle = bodyGrad;
                 }
-                roundRect(ctx, px, py, playerSize, playerSize, playerSize * 0.22);
-                ctx.fill();
-                ctx.restore();
-
-                // Gözler
+                roundRect(ctx, px, py, playerSize, playerSize, playerSize * 0.22); ctx.fill(); ctx.restore();
                 ctx.fillStyle = '#0f172a';
                 const eyeSize = Math.max(3, Math.floor(playerSize * 0.14));
                 ctx.fillRect(px + playerSize * 0.58, py + playerSize * 0.28, eyeSize, eyeSize);
                 ctx.fillRect(px + playerSize * 0.58, py + playerSize * 0.54, eyeSize, eyeSize);
-
-                // Yüz ifadesi (boost/stun)
                 if (p.boostTimer > 0) {
-                    ctx.strokeStyle = '#0f172a';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.arc(px + playerSize * 0.7, py + playerSize * 0.72, 3, 0, Math.PI);
-                    ctx.stroke();
+                    ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.arc(px + playerSize * 0.7, py + playerSize * 0.72, 3, 0, Math.PI); ctx.stroke();
                 }
-
-                // İsim ve ipucu
                 let hintText = cfg.pcHint;
                 if (controlMode === 'tv') hintText = cfg.tvHint;
                 else if (controlMode === 'mobile') hintText = cfg.mobileHint;
-                ctx.fillStyle = cfg.accent;
-                ctx.font = '800 12px Inter, sans-serif';
-                ctx.textAlign = 'left';
+                ctx.fillStyle = cfg.accent; ctx.font = '800 12px Inter, sans-serif'; ctx.textAlign = 'left';
                 ctx.fillText(`${cfg.name} ${hintText}`, 12, topY + 20);
-
-                // Yüzde
                 const progress = Math.min(1, p.distance / FINISH_DISTANCE);
-                ctx.fillStyle = '#cbd5e1';
-                ctx.font = '700 12px Inter, sans-serif';
-                ctx.textAlign = 'right';
+                ctx.fillStyle = '#cbd5e1'; ctx.font = '700 12px Inter, sans-serif'; ctx.textAlign = 'right';
                 ctx.fillText(`${Math.floor(progress * 100)}%`, w - 12, topY + 20);
-
-                // İlerleme çubuğu
-                ctx.fillStyle = 'rgba(15,23,42,0.8)';
-                ctx.fillRect(w - 80, topY + 28, 68, 4);
-                ctx.fillStyle = cfg.accent;
-                ctx.fillRect(w - 80, topY + 28, 68 * progress, 4);
+                ctx.fillStyle = 'rgba(15,23,42,0.8)'; ctx.fillRect(w - 80, topY + 28, 68, 4);
+                ctx.fillStyle = cfg.accent; ctx.fillRect(w - 80, topY + 28, 68 * progress, 4);
             }
-
-            // Parçacıklar
             for (const part of particles) {
                 const laneTopY = part.laneIdx * h;
-                ctx.globalAlpha = part.life / part.maxLife;
-                ctx.fillStyle = part.color;
-                ctx.beginPath();
-                ctx.arc(part.x, laneTopY + (part.y - laneTopY * 0), part.size, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.globalAlpha = part.life / part.maxLife; ctx.fillStyle = part.color;
+                ctx.beginPath(); ctx.arc(part.x, laneTopY + (part.y - laneTopY * 0), part.size, 0, Math.PI * 2); ctx.fill();
             }
             ctx.globalAlpha = 1;
         }
@@ -1058,116 +1081,49 @@
             if (!lastTime) lastTime = now;
             const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
             lastTime = now;
-            if (currentGame === 'rush') {
-                updateRush(dt);
-                drawRush();
-            }
+            if (currentGame === 'rush') { updateRush(dt); drawRush(); }
             rafId = requestAnimationFrame(rushLoop);
         }
 
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                if (rafId) cancelAnimationFrame(rafId);
-                rafId = null;
-            } else {
-                lastTime = performance.now();
-                if (!rafId) rafId = requestAnimationFrame(rushLoop);
-            }
+            if (document.hidden) { if (rafId) cancelAnimationFrame(rafId); rafId = null; }
+            else { lastTime = performance.now(); if (!rafId) rafId = requestAnimationFrame(rushLoop); }
         });
 
         // ==========================================
-        // OYUN 2: NEON BARBIE
+        // OYUN 2: NEON BARBIE (aynı)
         // ==========================================
         const BARBIE_CATEGORIES = [
-            { id: 'hair', label: 'SAÇ' }, { id: 'eyes', label: 'GÖZ' },
-            { id: 'top', label: 'ÜST' }, { id: 'bottom', label: 'ALT' },
-            { id: 'dress', label: 'ELBİSE' }, { id: 'shoes', label: 'AYAKKABI' },
-            { id: 'jewelry', label: 'TAKI' }, { id: 'bag', label: 'ÇANTA' }
+            { id: 'hair', label: 'SAÇ' }, { id: 'eyes', label: 'GÖZ' }, { id: 'top', label: 'ÜST' }, { id: 'bottom', label: 'ALT' },
+            { id: 'dress', label: 'ELBİSE' }, { id: 'shoes', label: 'AYAKKABI' }, { id: 'jewelry', label: 'TAKI' }, { id: 'bag', label: 'ÇANTA' }
         ];
 
         function symbolIconSVG(catId, item) {
-            if (catId === 'hair') {
-                return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M14 28 C14 12, 50 12, 50 28 C54 40, 52 52, 46 56 L42 36 L22 36 L18 56 C12 52, 10 40, 14 28 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="15" r="5" fill="${item.accent || '#f472b6'}"/></svg>`;
-            }
-            if (catId === 'eyes') {
-                return `<svg viewBox="0 0 64 64" width="44" height="44"><ellipse cx="32" cy="32" rx="22" ry="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="32" r="9" fill="${item.color}"/><circle cx="32" cy="32" r="4" fill="#0f172a"/><circle cx="29" cy="29" r="2.2" fill="#ffffff"/></svg>`;
-            }
-            if (catId === 'top') {
-                return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M18 14 L26 12 Q32 19 38 12 L46 14 L56 26 L47 32 L43 25 L43 52 L21 52 L21 25 L17 32 L8 26 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/></svg>`;
-            }
+            if (catId === 'hair') return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M14 28 C14 12, 50 12, 50 28 C54 40, 52 52, 46 56 L42 36 L22 36 L18 56 C12 52, 10 40, 14 28 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="15" r="5" fill="${item.accent || '#f472b6'}"/></svg>`;
+            if (catId === 'eyes') return `<svg viewBox="0 0 64 64" width="44" height="44"><ellipse cx="32" cy="32" rx="22" ry="13" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="32" r="9" fill="${item.color}"/><circle cx="32" cy="32" r="4" fill="#0f172a"/><circle cx="29" cy="29" r="2.2" fill="#ffffff"/></svg>`;
+            if (catId === 'top') return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M18 14 L26 12 Q32 19 38 12 L46 14 L56 26 L47 32 L43 25 L43 52 L21 52 L21 25 L17 32 L8 26 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/></svg>`;
             if (catId === 'bottom') {
                 if (item.style === 'skirt') return `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="20,16 44,16 54,50 10,50" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/><rect x="20" y="15" width="24" height="5" fill="#fde047"/></svg>`;
                 return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M18 14 L46 14 L49 52 L35 52 L32 28 L29 52 L15 52 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/></svg>`;
             }
-            if (catId === 'dress') {
-                return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M24 12 L40 12 L37 24 L52 54 L12 54 L27 24 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="34" r="3" fill="#fde047"/></svg>`;
-            }
+            if (catId === 'dress') return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M24 12 L40 12 L37 24 L52 54 L12 54 L27 24 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="34" r="3" fill="#fde047"/></svg>`;
             if (catId === 'shoes') {
                 if (item.style === 'sandal') return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M10 44 L44 44 L52 28 L46 28 L40 39 L16 39 L16 52 L10 52 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/></svg>`;
                 return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M10 46 L46 46 L52 24 L42 24 L36 39 L16 39 L16 52 L10 52 Z" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/></svg>`;
             }
-            if (catId === 'jewelry') {
-                return `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="10,44 15,20 25,31 32,14 39,31 49,20 54,44" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="36" r="4" fill="#38bdf8"/></svg>`;
-            }
+            if (catId === 'jewelry') return `<svg viewBox="0 0 64 64" width="44" height="44"><polygon points="10,44 15,20 25,31 32,14 39,31 49,20 54,44" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="36" r="4" fill="#38bdf8"/></svg>`;
             return `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M22 24 C22 12, 42 12, 42 24" fill="none" stroke="${item.color}" stroke-width="4"/><rect x="14" y="24" width="36" height="26" rx="6" fill="${item.color}" stroke="#0f172a" stroke-width="2.5"/><circle cx="32" cy="37" r="4" fill="#fde047"/></svg>`;
         }
 
         const BARBIE_OPTIONS = {
-            hair: [
-                { id: 'none', name: 'Sadesiz', color: 'transparent', points: 4 },
-                { id: 'blonde', name: 'Sarı Bukle', color: '#facc15', accent: '#f472b6', points: 9 },
-                { id: 'pink', name: 'Neon Pembe', color: '#f472b6', accent: '#fde047', points: 10 },
-                { id: 'cyan', name: 'Buz Mavisi', color: '#22d3ee', accent: '#ffffff', points: 9 },
-                { id: 'brown', name: 'Kestane', color: '#92400e', accent: '#fbbf24', points: 8 },
-                { id: 'violet', name: 'Mor Dalga', color: '#a855f7', accent: '#22d3ee', points: 9 }
-            ],
-            eyes: [
-                { id: 'blue', name: 'Okyanus Göz', color: '#38bdf8', points: 8 },
-                { id: 'emerald', name: 'Zümrüt Göz', color: '#10b981', points: 9 },
-                { id: 'violet', name: 'Mor Göz', color: '#c084fc', points: 9 },
-                { id: 'amber', name: 'Bal Göz', color: '#f59e0b', points: 8 },
-                { id: 'rose', name: 'Pembe Işıltı', color: '#fb7185', points: 10 }
-            ],
-            top: [
-                { id: 'none', name: 'Üst Yok', color: 'transparent', points: 3 },
-                { id: 'crop_pink', name: 'Pembe Crop', color: '#ec4899', points: 9 },
-                { id: 'tee_cyan', name: 'Cyan Bluz', color: '#06b6d4', points: 8 },
-                { id: 'blazer_gold', name: 'Altın Ceket', color: '#eab308', points: 10 },
-                { id: 'top_lime', name: 'Limon Üst', color: '#84cc16', points: 8 }
-            ],
-            bottom: [
-                { id: 'none', name: 'Alt Yok', color: 'transparent', points: 3 },
-                { id: 'skirt_pink', name: 'Pembe Etek', color: '#f472b6', style: 'skirt', points: 9 },
-                { id: 'skirt_purple', name: 'Mor Pileli', color: '#a855f7', style: 'skirt', points: 9 },
-                { id: 'jeans_blue', name: 'Mavi Pantolon', color: '#3b82f6', style: 'pants', points: 8 },
-                { id: 'pants_gold', name: 'Simli Pantolon', color: '#fbbf24', style: 'pants', points: 10 }
-            ],
-            dress: [
-                { id: 'none', name: 'Elbise Yok', color: 'transparent', points: 5 },
-                { id: 'gala_pink', name: 'Pembe Balo', color: '#ff4da6', points: 10 },
-                { id: 'star_cyan', name: 'Turkuaz Elbise', color: '#00e5ff', points: 10 },
-                { id: 'royal_purple', name: 'Mor Abiye', color: '#9333ea', points: 9 },
-                { id: 'sun_gold', name: 'Altın Elbise', color: '#facc15', points: 10 }
-            ],
-            shoes: [
-                { id: 'none', name: 'Ayakkabı Yok', color: 'transparent', points: 3 },
-                { id: 'pink_sandal', name: 'Pembe Sandalet', color: '#ff5ca8', style: 'sandal', points: 10 },
-                { id: 'red_heel', name: 'Kırmızı Topuklu', color: '#f43f5e', style: 'heel', points: 9 },
-                { id: 'cyan_heel', name: 'Cyan Topuklu', color: '#22d3ee', style: 'heel', points: 9 },
-                { id: 'gold_sandal', name: 'Altın Sandalet', color: '#facc15', style: 'sandal', points: 10 }
-            ],
-            jewelry: [
-                { id: 'none', name: 'Takı Yok', color: 'transparent', points: 4 },
-                { id: 'crown_gold', name: 'Altın Taç', color: '#facc15', points: 10 },
-                { id: 'tiara_pink', name: 'Pembe Taç', color: '#f472b6', points: 10 },
-                { id: 'gem_cyan', name: 'Safir Taç', color: '#38bdf8', points: 9 }
-            ],
-            bag: [
-                { id: 'none', name: 'Çanta Yok', color: 'transparent', points: 4 },
-                { id: 'bag_pink', name: 'Pembe Çanta', color: '#ec4899', points: 9 },
-                { id: 'bag_gold', name: 'Altın Çanta', color: '#eab308', points: 10 },
-                { id: 'bag_mint', name: 'Nane Çanta', color: '#10b981', points: 9 }
-            ]
+            hair: [{ id: 'none', name: 'Sadesiz', color: 'transparent', points: 4 }, { id: 'blonde', name: 'Sarı Bukle', color: '#facc15', accent: '#f472b6', points: 9 }, { id: 'pink', name: 'Neon Pembe', color: '#f472b6', accent: '#fde047', points: 10 }, { id: 'cyan', name: 'Buz Mavisi', color: '#22d3ee', accent: '#ffffff', points: 9 }, { id: 'brown', name: 'Kestane', color: '#92400e', accent: '#fbbf24', points: 8 }, { id: 'violet', name: 'Mor Dalga', color: '#a855f7', accent: '#22d3ee', points: 9 }],
+            eyes: [{ id: 'blue', name: 'Okyanus Göz', color: '#38bdf8', points: 8 }, { id: 'emerald', name: 'Zümrüt Göz', color: '#10b981', points: 9 }, { id: 'violet', name: 'Mor Göz', color: '#c084fc', points: 9 }, { id: 'amber', name: 'Bal Göz', color: '#f59e0b', points: 8 }, { id: 'rose', name: 'Pembe Işıltı', color: '#fb7185', points: 10 }],
+            top: [{ id: 'none', name: 'Üst Yok', color: 'transparent', points: 3 }, { id: 'crop_pink', name: 'Pembe Crop', color: '#ec4899', points: 9 }, { id: 'tee_cyan', name: 'Cyan Bluz', color: '#06b6d4', points: 8 }, { id: 'blazer_gold', name: 'Altın Ceket', color: '#eab308', points: 10 }, { id: 'top_lime', name: 'Limon Üst', color: '#84cc16', points: 8 }],
+            bottom: [{ id: 'none', name: 'Alt Yok', color: 'transparent', points: 3 }, { id: 'skirt_pink', name: 'Pembe Etek', color: '#f472b6', style: 'skirt', points: 9 }, { id: 'skirt_purple', name: 'Mor Pileli', color: '#a855f7', style: 'skirt', points: 9 }, { id: 'jeans_blue', name: 'Mavi Pantolon', color: '#3b82f6', style: 'pants', points: 8 }, { id: 'pants_gold', name: 'Simli Pantolon', color: '#fbbf24', style: 'pants', points: 10 }],
+            dress: [{ id: 'none', name: 'Elbise Yok', color: 'transparent', points: 5 }, { id: 'gala_pink', name: 'Pembe Balo', color: '#ff4da6', points: 10 }, { id: 'star_cyan', name: 'Turkuaz Elbise', color: '#00e5ff', points: 10 }, { id: 'royal_purple', name: 'Mor Abiye', color: '#9333ea', points: 9 }, { id: 'sun_gold', name: 'Altın Elbise', color: '#facc15', points: 10 }],
+            shoes: [{ id: 'none', name: 'Ayakkabı Yok', color: 'transparent', points: 3 }, { id: 'pink_sandal', name: 'Pembe Sandalet', color: '#ff5ca8', style: 'sandal', points: 10 }, { id: 'red_heel', name: 'Kırmızı Topuklu', color: '#f43f5e', style: 'heel', points: 9 }, { id: 'cyan_heel', name: 'Cyan Topuklu', color: '#22d3ee', style: 'heel', points: 9 }, { id: 'gold_sandal', name: 'Altın Sandalet', color: '#facc15', style: 'sandal', points: 10 }],
+            jewelry: [{ id: 'none', name: 'Takı Yok', color: 'transparent', points: 4 }, { id: 'crown_gold', name: 'Altın Taç', color: '#facc15', points: 10 }, { id: 'tiara_pink', name: 'Pembe Taç', color: '#f472b6', points: 10 }, { id: 'gem_cyan', name: 'Safir Taç', color: '#38bdf8', points: 9 }],
+            bag: [{ id: 'none', name: 'Çanta Yok', color: 'transparent', points: 4 }, { id: 'bag_pink', name: 'Pembe Çanta', color: '#ec4899', points: 9 }, { id: 'bag_gold', name: 'Altın Çanta', color: '#eab308', points: 10 }, { id: 'bag_mint', name: 'Nane Çanta', color: '#10b981', points: 9 }]
         };
 
         function createDefaultOutfits() {
@@ -1186,18 +1142,14 @@
 
         function initBarbieGame() {
             barbieOutfits = createDefaultOutfits();
-            activeBarbiePlayer = 0;
-            activeBarbieCategory = 'hair';
-            barbieCursorIdx = 0;
+            activeBarbiePlayer = 0; activeBarbieCategory = 'hair'; barbieCursorIdx = 0;
             barbieJuryOverlay.classList.add('hidden');
             renderBarbieUI();
         }
-
         function getOptionObj(catId, optionId) {
             const list = BARBIE_OPTIONS[catId] || [];
             return list.find((o) => o.id === optionId) || list[0] || { id: 'none', name: 'Yok', color: 'transparent', points: 3 };
         }
-
         function buildDollSVG(outfit) {
             const key = JSON.stringify(outfit);
             if (dollCache[key]) return dollCache[key];
@@ -1211,7 +1163,6 @@
             const jewelry = getOptionObj('jewelry', safeOutfit.jewelry);
             const bag = getOptionObj('bag', safeOutfit.bag);
             const hasDress = dress.id !== 'none';
-
             const svg = `
                 <svg viewBox="0 0 140 230" class="w-full h-full">
                     <ellipse cx="70" cy="218" rx="44" ry="8" fill="#1e293b"/>
@@ -1249,7 +1200,6 @@
             badge.textContent = `${activeBarbiePlayer + 1}. OYUNCU HAZIRLANIYOR`;
             badge.style.color = playerColors[activeBarbiePlayer];
             badge.style.borderColor = playerColors[activeBarbiePlayer];
-
             const showcase = document.getElementById('barbie-3-showcase');
             if (showcase) {
                 showcase.innerHTML = [0, 1, 2].map((pIdx) => {
@@ -1260,18 +1210,15 @@
                     </button>`;
                 }).join('');
             }
-
             const catContainer = document.getElementById('barbie-categories');
             catContainer.innerHTML = BARBIE_CATEGORIES.map((cat) => {
                 const active = cat.id === activeBarbieCategory;
                 return `<button type="button" onclick="selectBarbieCategory('${cat.id}')" class="px-3 py-1.5 rounded-xl text-xs font-black shrink-0 border transition ${active ? 'bg-pink-500 text-slate-950 border-pink-300' : 'bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700'}">${cat.label}</button>`;
             }).join('');
-
             const items = BARBIE_OPTIONS[activeBarbieCategory] || [];
             if (barbieCursorIdx >= items.length) barbieCursorIdx = 0;
             const currentOutfit = barbieOutfits[activeBarbiePlayer] || createDefaultOutfits()[0];
             const selectedId = currentOutfit[activeBarbieCategory];
-
             const itemsGrid = document.getElementById('barbie-items-grid');
             itemsGrid.innerHTML = items.map((item, idx) => {
                 const isSelected = item.id === selectedId;
@@ -1281,19 +1228,14 @@
                     <span class="text-xs font-extrabold leading-tight">${item.name}</span>
                 </button>`;
             }).join('');
-
             const statusEl = document.getElementById('barbie-status-text');
             const hairObj = getOptionObj('hair', currentOutfit.hair);
             const shoesObj = getOptionObj('shoes', currentOutfit.shoes);
             statusEl.textContent = `${activeBarbiePlayer + 1}. Oyuncu: ${hairObj.name} + ${shoesObj.name}`;
         }
 
-        window.selectBarbiePlayer = function(pIdx) {
-            activeBarbiePlayer = pIdx; barbieCursorIdx = 0; sfx.select(); renderBarbieUI();
-        };
-        window.selectBarbieCategory = function(catId) {
-            activeBarbieCategory = catId; barbieCursorIdx = 0; sfx.select(); renderBarbieUI();
-        };
+        window.selectBarbiePlayer = function(pIdx) { activeBarbiePlayer = pIdx; barbieCursorIdx = 0; sfx.select(); renderBarbieUI(); };
+        window.selectBarbieCategory = function(catId) { activeBarbieCategory = catId; barbieCursorIdx = 0; sfx.select(); renderBarbieUI(); };
         window.pickBarbieItem = function(itemId, idx = 0) {
             barbieCursorIdx = idx;
             const outfit = barbieOutfits[activeBarbiePlayer];
@@ -1302,12 +1244,10 @@
             else if ((activeBarbieCategory === 'top' || activeBarbieCategory === 'bottom') && itemId !== 'none') { outfit.dress = 'none'; }
             sfx.jump(); renderBarbieUI();
         };
-
         function advanceBarbiePlayerOrJury() {
             if (activeBarbiePlayer < 2) { activeBarbiePlayer++; barbieCursorIdx = 0; sfx.select(); renderBarbieUI(); }
             else openBarbieJury();
         }
-
         document.getElementById('barbie-next-player-btn').addEventListener('click', advanceBarbiePlayerOrJury);
         document.getElementById('barbie-jury-btn').addEventListener('click', openBarbieJury);
 
@@ -1320,14 +1260,12 @@
             });
             return total;
         }
-
         function openBarbieJury() {
             sfx.win();
             const judges = [{ name: 'JÜRİ LUNA', seed: 1 }, { name: 'JÜRİ STELLA', seed: 2 }, { name: 'JÜRİ NOVA', seed: 3 }];
             const playerTotals = [0, 0, 0];
             const cardsContainer = document.getElementById('barbie-jury-cards');
             const playerColors = ['#22d3ee', '#fb7185', '#34d399'];
-
             cardsContainer.innerHTML = [0, 1, 2].map((pIdx) => {
                 const outfit = barbieOutfits[pIdx];
                 const judgeScores = judges.map((j) => ({ judgeName: j.name, score: scorePlayerOutfit(outfit, j.seed + pIdx) }));
@@ -1345,7 +1283,6 @@
                     </div>
                 </div>`;
             }).join('');
-
             let maxScore = Math.max(...playerTotals);
             let winners = [];
             playerTotals.forEach((sc, idx) => { if (sc === maxScore) winners.push(`${idx + 1}. OYUNCU`); });
@@ -1354,11 +1291,10 @@
             barbieJuryOverlay.classList.remove('hidden');
             speakWarning();
         }
-
         document.getElementById('barbie-restart-btn').addEventListener('click', () => initBarbieGame());
 
         // ==========================================
-        // OYUN 3: NEON CARDS
+        // OYUN 3: NEON CARDS (aynı)
         // ==========================================
         const CARD_SYMBOLS = [
             { id: 'star', label: 'YILDIZ', color: '#facc15', svg: '<polygon points="32,8 39,24 56,26 43,38 47,55 32,46 17,55 21,38 8,26 25,24" fill="#facc15"/>' },
@@ -1372,7 +1308,6 @@
             { id: 'ring', label: 'HALKA', color: '#f472b6', svg: '<circle cx="32" cy="32" r="18" fill="none" stroke="#f472b6" stroke-width="8"/>' },
             { id: 'sun', label: 'GÜNEŞ', color: '#fde047', svg: '<circle cx="32" cy="32" r="13" fill="#fde047"/><path d="M32 6 V14 M32 50 V58 M6 32 H14 M50 32 H58 M13 13 L19 19 M45 45 L51 51 M51 13 L45 19 M19 45 L13 51" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>' }
         ];
-
         let cardsDeck = [];
         let cardScores = [0, 0, 0];
         let cardTurnPlayer = 0;
@@ -1388,7 +1323,6 @@
             }
             return copy;
         }
-
         function initCardsGame() {
             const pairs = [];
             CARD_SYMBOLS.forEach((sym) => {
@@ -1396,15 +1330,10 @@
                 pairs.push({ ...sym, uid: sym.id + '_b', revealed: false, matched: false });
             });
             cardsDeck = shuffleArray(pairs);
-            cardScores = [0, 0, 0];
-            cardTurnPlayer = 0;
-            firstFlippedIdx = null;
-            cardLockBoard = false;
-            cardsCursorIdx = 0;
+            cardScores = [0, 0, 0]; cardTurnPlayer = 0; firstFlippedIdx = null; cardLockBoard = false; cardsCursorIdx = 0;
             document.getElementById('cards-status-msg').textContent = '1. kartı seçin...';
             renderCardsBoard();
         }
-
         function updateCardsScoreUI() {
             const turnColors = ['#22d3ee', '#fb7185', '#34d399'];
             const turnNames = ['1. OYUNCU SIRASI', '2. OYUNCU SIRASI', '3. OYUNCU SIRASI'];
@@ -1421,7 +1350,6 @@
             const remaining = 10 - matchedPairs;
             document.getElementById('cards-pairs-left').textContent = remaining > 0 ? `${remaining} ÇİFT KALDI` : 'TÜMÜ EŞLEŞTİ';
         }
-
         function renderCardsBoard() {
             updateCardsScoreUI();
             const grid = document.getElementById('cards-grid');
@@ -1434,7 +1362,6 @@
                 </button>`;
             }).join('');
         }
-
         window.handleCardPick = function(idx) {
             if (currentGame !== 'cards' || cardLockBoard) return;
             const card = cardsDeck[idx];
@@ -1444,40 +1371,30 @@
             sfx.select();
             const statusEl = document.getElementById('cards-status-msg');
             const playerNames = ['1. Oyuncu', '2. Oyuncu', '3. Oyuncu'];
-
             if (firstFlippedIdx === null) {
                 firstFlippedIdx = idx;
                 statusEl.textContent = `${playerNames[cardTurnPlayer]} 1. kartı açtı (${card.label}). 2. kartı seçin!`;
                 renderCardsBoard();
                 return;
             }
-
             const firstCard = cardsDeck[firstFlippedIdx];
             if (firstCard.id === card.id) {
-                firstCard.matched = true;
-                card.matched = true;
-                cardScores[cardTurnPlayer] += 1;
-                firstFlippedIdx = null;
-                sfx.matched();
+                firstCard.matched = true; card.matched = true;
+                cardScores[cardTurnPlayer] += 1; firstFlippedIdx = null; sfx.matched();
                 statusEl.textContent = `AYNI SEMBOL! ${playerNames[cardTurnPlayer]} +1 puan kazandı ve tekrar seçiyor!`;
                 renderCardsBoard();
                 if (cardsDeck.every(c => c.matched)) finishCardsGame();
             } else {
-                cardLockBoard = true;
-                sfx.hit();
+                cardLockBoard = true; sfx.hit();
                 statusEl.textContent = `Farklı sembol! Sıra ${playerNames[(cardTurnPlayer + 1) % 3]} oyuncusuna geçiyor...`;
                 renderCardsBoard();
                 setTimeout(() => {
-                    firstCard.revealed = false;
-                    card.revealed = false;
-                    firstFlippedIdx = null;
-                    cardTurnPlayer = (cardTurnPlayer + 1) % 3;
-                    cardLockBoard = false;
+                    firstCard.revealed = false; card.revealed = false;
+                    firstFlippedIdx = null; cardTurnPlayer = (cardTurnPlayer + 1) % 3; cardLockBoard = false;
                     if (currentGame === 'cards') renderCardsBoard();
                 }, 850);
             }
         };
-
         function finishCardsGame() {
             sfx.win();
             const maxScore = Math.max(...cardScores);
@@ -1487,11 +1404,10 @@
             document.getElementById('cards-status-msg').textContent = `${winnerText} Yeni tur için "KARTLARI KARIŞTIR"a basın.`;
             speakWarning();
         }
-
         document.getElementById('cards-reset-btn').addEventListener('click', () => { stopSpeaking(); initCardsGame(); });
 
         // ==========================================
-        // OYUN 4: NEON XOX
+        // OYUN 4: NEON XOX (aynı)
         // ==========================================
         const XOX_TARGET_SCORE = 3;
         const XOX_WIN_LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -1503,24 +1419,16 @@
         let xoxMatchOver = false;
 
         function initXoxGame() {
-            xoxBoard = Array(9).fill(null);
-            xoxScores = [0, 0, 0];
-            xoxActivePlayer = 0;
-            xoxLock = false;
-            xoxCursorIdx = 4;
-            xoxMatchOver = false;
+            xoxBoard = Array(9).fill(null); xoxScores = [0, 0, 0];
+            xoxActivePlayer = 0; xoxLock = false; xoxCursorIdx = 4; xoxMatchOver = false;
             document.getElementById('xox-status-msg').textContent = '1. Oyuncu (X) robota (O) karşı oynuyor!';
             renderXoxBoard();
         }
-
         function resetXoxMiniRound(nextPlayerIdx) {
             xoxBoard = Array(9).fill(null);
-            xoxActivePlayer = nextPlayerIdx;
-            xoxLock = false;
-            xoxCursorIdx = 4;
+            xoxActivePlayer = nextPlayerIdx; xoxLock = false; xoxCursorIdx = 4;
             renderXoxBoard();
         }
-
         function checkXoxWinner(board) {
             for (const [a, b, c] of XOX_WIN_LINES) {
                 if (board[a] && board[a] === board[b] && board[a] === board[c]) return { winner: board[a], line: [a, b, c] };
@@ -1528,22 +1436,14 @@
             if (board.every(cell => cell !== null)) return { winner: 'draw', line: [] };
             return null;
         }
-
         function chooseRobotMove(board) {
             const empty = board.map((val, i) => val === null ? i : -1).filter(i => i !== -1);
             if (empty.length === 0) return -1;
-            for (const idx of empty) {
-                const copy = [...board]; copy[idx] = 'O';
-                if (checkXoxWinner(copy)?.winner === 'O' && Math.random() < 0.65) return idx;
-            }
-            for (const idx of empty) {
-                const copy = [...board]; copy[idx] = 'X';
-                if (checkXoxWinner(copy)?.winner === 'X' && Math.random() < 0.45) return idx;
-            }
+            for (const idx of empty) { const copy = [...board]; copy[idx] = 'O'; if (checkXoxWinner(copy)?.winner === 'O' && Math.random() < 0.65) return idx; }
+            for (const idx of empty) { const copy = [...board]; copy[idx] = 'X'; if (checkXoxWinner(copy)?.winner === 'X' && Math.random() < 0.45) return idx; }
             if (board[4] === null && Math.random() < 0.35) return 4;
             return empty[Math.floor(Math.random() * empty.length)];
         }
-
         function updateXoxScoreUI() {
             const colors = ['#22d3ee', '#fb7185', '#34d399'];
             for (let i = 0; i < 3; i++) {
@@ -1556,7 +1456,6 @@
             turnEl.textContent = xoxMatchOver ? 'MAÇ BİTTİ' : `${xoxActivePlayer + 1}. OYUNCU vs ROBOT`;
             turnEl.style.color = colors[xoxActivePlayer];
         }
-
         function renderXoxBoard() {
             updateXoxScoreUI();
             const grid = document.getElementById('xox-grid');
@@ -1571,28 +1470,19 @@
                 </button>`;
             }).join('');
         }
-
         window.handleXoxPick = function(idx) {
             if (currentGame !== 'xox' || xoxLock || xoxMatchOver) return;
             if (xoxBoard[idx] !== null) return;
-            xoxCursorIdx = idx;
-            xoxBoard[idx] = 'X';
-            sfx.jump();
-            renderXoxBoard();
+            xoxCursorIdx = idx; xoxBoard[idx] = 'X'; sfx.jump(); renderXoxBoard();
             const statusEl = document.getElementById('xox-status-msg');
             const afterPlayer = checkXoxWinner(xoxBoard);
-
             if (afterPlayer?.winner === 'X') {
-                xoxScores[xoxActivePlayer] += 1;
-                sfx.win();
-                const currentP = xoxActivePlayer;
-                const nextP = (currentP + 1) % 3;
+                xoxScores[xoxActivePlayer] += 1; sfx.win();
+                const currentP = xoxActivePlayer; const nextP = (currentP + 1) % 3;
                 if (xoxScores[currentP] >= XOX_TARGET_SCORE) {
-                    xoxMatchOver = true;
-                    updateXoxScoreUI();
+                    xoxMatchOver = true; updateXoxScoreUI();
                     statusEl.textContent = `${currentP + 1}. OYUNCU 3 PUANA ULAŞTI VE MAÇI KAZANDI!`;
-                    speakWarning();
-                    return;
+                    speakWarning(); return;
                 }
                 xoxLock = true;
                 statusEl.textContent = `${currentP + 1}. Oyuncu kazandı (+1 puan)! Sıra ${nextP + 1}. oyuncuda...`;
@@ -1604,7 +1494,6 @@
                 }, 900);
                 return;
             }
-
             if (afterPlayer?.winner === 'draw') {
                 xoxLock = true;
                 const nextP = (xoxActivePlayer + 1) % 3;
@@ -1618,7 +1507,6 @@
                 }, 800);
                 return;
             }
-
             xoxLock = true;
             statusEl.textContent = 'Robot düşünüyor...';
             setTimeout(() => {
@@ -1628,7 +1516,6 @@
                 renderXoxBoard();
                 const afterBot = checkXoxWinner(xoxBoard);
                 const nextP = (xoxActivePlayer + 1) % 3;
-
                 if (afterBot?.winner === 'O') {
                     sfx.hit();
                     statusEl.textContent = `Robot kazandı! Sıra ${nextP + 1}. oyuncuya geçiyor...`;
@@ -1653,11 +1540,717 @@
                 }
             }, 350);
         };
-
         document.getElementById('xox-reset-btn').addEventListener('click', () => { stopSpeaking(); initXoxGame(); });
 
         // ==========================================
-        // KLAVYE, TV KUMANDA VE MOBİL KONTROLLER
+        // 5. YENİ: TİKTOK TARZI VİDEO AKIŞI
+        // ==========================================
+        const FEED_VIDEOS = [
+            {
+                title: 'Kayıp Şehirde Altın Peşinde',
+                caption: '🏛️ <span class="highlight">KAYIP ŞEHİR</span> efsanesi gerçek mi? 5 dakikada altın heykelin sırrını çözüyoruz!',
+                duration: 300,
+                type: 'adventure',
+                scene: 'ruins',
+                tags: ['#macera', '#keşif', '#altın'],
+                likes: 12400, comments: 340, shares: 210,
+                commentsList: [
+                    { user: 'gezgin_ali', text: 'Bu şehri ben de görmek istiyorum! 😍', likes: 45 },
+                    { user: 'tarihci_ayse', text: 'Heykelin üzerindeki yazılar çok ilginç', likes: 23 },
+                    { user: 'macera_perisi', text: 'Devamı ne zaman gelecek??', likes: 67 }
+                ]
+            },
+            {
+                title: 'Ormanın Derinliklerinde Gizemli Işık',
+                caption: '🌲 <span class="highlight">ORMANDA</span> tuhaf ışıklar gördük! Gece yarısı kaybolan kızın izini sürdük...',
+                duration: 420,
+                type: 'mystery',
+                scene: 'forest',
+                tags: ['#gizem', '#orman', '#gece'],
+                likes: 28900, comments: 890, shares: 450,
+                commentsList: [
+                    { user: 'korku_sever', text: 'Bu gerçekten korkutucu 😱', likes: 120 },
+                    { user: 'dogasever', text: 'Ormanda kamp yapmayı seviyorum ama bu...', likes: 56 },
+                    { user: 'merakli_34', text: 'Işıklar neydi açıklayın!', likes: 89 }
+                ]
+            },
+            {
+                title: 'Deniz Altında Kayıp Hazine',
+                caption: '🌊 <span class="highlight">DENİZ ALTI</span> dalışında 300 yıllık batık gemi bulduk! İçindekiler inanılmaz...',
+                duration: 480,
+                type: 'adventure',
+                scene: 'ocean',
+                tags: ['#deniz', '#hazine', '#dalış'],
+                likes: 45300, comments: 1200, shares: 890,
+                commentsList: [
+                    { user: 'dalgic_mehmet', text: 'Bu batığı ben de biliyorum!', likes: 200 },
+                    { user: 'deniz_kizi', text: 'Harika bir keşif 🐠', likes: 78 },
+                    { user: 'tarih_ogretmeni', text: 'Osmanlı dönemine ait olabilir', likes: 145 }
+                ]
+            },
+            {
+                title: 'Mağarada Saklı Antik Yazıtlar',
+                caption: '🕳️ <span class="highlight">MAĞARADA</span> 2000 yıllık yazıtlar! Bilim insanları şokta, çevirisi yapıldı!',
+                duration: 360,
+                type: 'discovery',
+                scene: 'cave',
+                tags: ['#mağara', '#antik', '#bilim'],
+                likes: 19800, comments: 560, shares: 320,
+                commentsList: [
+                    { user: 'arkeolog_can', text: 'Bu buluntu çok önemli!', likes: 300 },
+                    { user: 'merakli_kiz', text: 'Yazıtlar ne diyor?', likes: 45 },
+                    { user: 'gecmis_sever', text: 'Tarih yeniden yazılacak', likes: 67 }
+                ]
+            },
+            {
+                title: 'Çölde Kayıp Kervanın İzleri',
+                caption: '🐪 <span class="highlight">ÇÖLDE</span> 100 yıl önce kaybolan kervanın izini bulduk! Su kuyusu hâlâ duruyor...',
+                duration: 540,
+                type: 'adventure',
+                scene: 'desert',
+                tags: ['#çöl', '#kervan', '#keşif'],
+                likes: 33400, comments: 780, shares: 560,
+                commentsList: [
+                    { user: 'bedevi_ahmet', text: 'Bu kuyuyu biliyorum!', likes: 150 },
+                    { user: 'gezgin_ruya', text: 'Çölde macera çok heyecanlı', likes: 89 },
+                    { user: 'tarihci', text: 'İpek Yolu kalıntısı olabilir', likes: 120 }
+                ]
+            },
+            {
+                title: 'Karlar Altında Donmuş Gölün Sırrı',
+                caption: '❄️ <span class="highlight">DONMUŞ GÖLÜN</span> altında ne var? Buzu kırdık ve inanılmaz bir şey bulduk!',
+                duration: 390,
+                type: 'mystery',
+                scene: 'snow',
+                tags: ['#kar', '#göl', '#gizem'],
+                likes: 56700, comments: 1500, shares: 1200,
+                commentsList: [
+                    { user: 'kayakci', text: 'Bu gölde ben de kayak yaptım!', likes: 200 },
+                    { user: 'bilim_insani', text: 'Buz altı ekosistemi şaşırtıcı', likes: 178 },
+                    { user: 'merakli', text: 'Ne buldunuz??? 😱', likes: 340 }
+                ]
+            },
+            {
+                title: 'Volkan Kraterinde Yaşam',
+                caption: '🌋 <span class="highlight">VOLKAN KRATERİNDE</span> yaşayan canlılar! Bilim dünyası bu keşifle çalkalanıyor!',
+                duration: 450,
+                type: 'discovery',
+                scene: 'volcano',
+                tags: ['#volkan', '#yaşam', '#bilim'],
+                likes: 41200, comments: 980, shares: 670,
+                commentsList: [
+                    { user: 'volkanolog', text: 'Bu ekstremofiller inanılmaz!', likes: 250 },
+                    { user: 'dogasever', text: 'Doğa ne kadar mucizevi', likes: 120 },
+                    { user: 'bilim_kizi', text: 'Bu keşif Nobel alabilir', likes: 189 }
+                ]
+            },
+            {
+                title: 'Terk Edilmiş Köyde Gizemli Sesler',
+                caption: '🏚️ <span class="highlight">TERK EDİLMİŞ KÖYDE</span> gece yarısı duyduğumuz sesler! Kamera kaydetti...',
+                duration: 330,
+                type: 'mystery',
+                scene: 'village',
+                tags: ['#terk', '#köy', '#gizem'],
+                likes: 72300, comments: 2100, shares: 1800,
+                commentsList: [
+                    { user: 'korku_sever', text: 'Bu videoyu gece izlemeyin!', likes: 450 },
+                    { user: 'merakli_ali', text: 'Sesler neydi açıklayın!', likes: 320 },
+                    { user: 'gezgin', text: 'Ben bu köye gittim, gerçekten tuhaf', likes: 280 }
+                ]
+            },
+            {
+                title: 'Piramitlerin Gizli Odası',
+                caption: '🔺 <span class="highlight">PİRAMİTLERİN</span> altında keşfedilen gizli oda! İçindekiler tarihi değiştirecek...',
+                duration: 600,
+                type: 'discovery',
+                scene: 'pyramid',
+                tags: ['#piramit', '#mısır', '#keşif'],
+                likes: 89400, comments: 3200, shares: 2400,
+                commentsList: [
+                    { user: 'mısır_tarihci', text: 'Bu oda gerçekten var mı?', likes: 500 },
+                    { user: 'arkeolog', text: 'Yeni buluntular heyecan verici', likes: 420 },
+                    { user: 'gezgin_ayse', text: 'Mısır\'a gitmek istiyorum!', likes: 380 }
+                ]
+            },
+            {
+                title: 'Uzaydan Gelen Sinyal',
+                caption: '📡 <span class="highlight">UZAYDAN</span> gelen gizemli sinyal! Bilim insanları çözmeye çalışıyor...',
+                duration: 510,
+                type: 'mystery',
+                scene: 'space',
+                tags: ['#uzay', '#sinyal', '#bilim'],
+                likes: 120500, comments: 4500, shares: 3800,
+                commentsList: [
+                    { user: 'astronom', text: 'Bu sinyal çok ilginç!', likes: 600 },
+                    { user: 'bilim_kizi', text: 'Uzaylılar mı? 😱', likes: 890 },
+                    { user: 'merakli_ali', text: 'SETI\'ye bildirdiniz mi?', likes: 450 }
+                ]
+            }
+        ];
+
+        let feedCurrentIdx = 0;
+        let feedAnimationFrame = null;
+        let feedStartTime = 0;
+        let feedCommentsPanel = null;
+
+        function initFeed() {
+            feedCurrentIdx = 0;
+            feedStartTime = performance.now();
+            renderFeedUI();
+            startFeedAnimation();
+        }
+
+        function renderFeedUI() {
+            const container = document.getElementById('feed-container');
+            if (!container) return;
+            container.innerHTML = '';
+            FEED_VIDEOS.forEach((video, idx) => {
+                const item = document.createElement('div');
+                item.className = 'feed-item';
+                item.dataset.idx = idx;
+                item.innerHTML = `
+                    <canvas class="feed-canvas" data-feed-idx="${idx}"></canvas>
+
+                    <div class="feed-index-badge">VİDEO ${idx + 1} / ${FEED_VIDEOS.length}</div>
+
+                    <!-- Sağ aksiyon butonları -->
+                    <div class="feed-actions">
+                        <button class="feed-action-btn" data-action="like" data-idx="${idx}">
+                            <span class="icon">❤️</span>
+                            <span data-like-count="${idx}">${formatNum(video.likes)}</span>
+                        </button>
+                        <button class="feed-action-btn" data-action="comment" data-idx="${idx}">
+                            <span class="icon">💬</span>
+                            <span>${formatNum(video.comments)}</span>
+                        </button>
+                        <button class="feed-action-btn" data-action="share" data-idx="${idx}">
+                            <span class="icon">🔗</span>
+                            <span>${formatNum(video.shares)}</span>
+                        </button>
+                    </div>
+
+                    <!-- Alt overlay (altyazı + meta) -->
+                    <div class="feed-overlay-bottom">
+                        <div class="feed-caption">${video.caption}</div>
+                        <div class="feed-meta">
+                            <span class="badge">${video.type.toUpperCase()}</span>
+                            <span>${video.tags.join(' ')}</span>
+                            <span style="margin-left:auto; color:#94a3b8;">⏱ ${Math.floor(video.duration / 60)}dk ${video.duration % 60}s</span>
+                        </div>
+                    </div>
+
+                    <!-- İlerleme çubuğu -->
+                    <div class="feed-progress-bar">
+                        <div class="feed-progress-fill" data-progress-idx="${idx}"></div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+
+            // Buton event'leri
+            container.querySelectorAll('.feed-action-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const action = btn.dataset.action;
+                    const idx = parseInt(btn.dataset.idx);
+                    handleFeedAction(action, idx, btn);
+                });
+            });
+
+            // Çift dokunma beğeni
+            container.querySelectorAll('.feed-item').forEach(item => {
+                let lastTap = 0;
+                item.addEventListener('click', (e) => {
+                    const now = Date.now();
+                    if (now - lastTap < 300 && !e.target.closest('.feed-action-btn') && !e.target.closest('.feed-nav-btn')) {
+                        handleDoubleTapLike(parseInt(item.dataset.idx), e);
+                    }
+                    lastTap = now;
+                });
+            });
+
+            updateFeedNavButtons();
+        }
+
+        function formatNum(n) {
+            if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+            if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+            return n.toString();
+        }
+
+        function handleFeedAction(action, idx, btn) {
+            if (action === 'like') {
+                btn.classList.toggle('liked');
+                const video = FEED_VIDEOS[idx];
+                if (btn.classList.contains('liked')) {
+                    video.likes += 1;
+                    sfx.jump();
+                } else {
+                    video.likes -= 1;
+                }
+                const counter = btn.querySelector('[data-like-count]');
+                if (counter) counter.textContent = formatNum(video.likes);
+            } else if (action === 'comment') {
+                openCommentsPanel(idx);
+            } else if (action === 'share') {
+                const video = FEED_VIDEOS[idx];
+                video.shares += 1;
+                sfx.select();
+                btn.querySelector('span:last-child').textContent = formatNum(video.shares);
+                showToast('Bağlantı kopyalandı! 🔗');
+            }
+        }
+
+        function handleDoubleTapLike(idx, e) {
+            const heart = document.createElement('div');
+            heart.className = 'double-tap-heart';
+            heart.textContent = '❤️';
+            const rect = e.currentTarget.getBoundingClientRect();
+            heart.style.left = (e.clientX - rect.left - 40) + 'px';
+            heart.style.top = (e.clientY - rect.top - 40) + 'px';
+            e.currentTarget.appendChild(heart);
+            setTimeout(() => heart.remove(), 800);
+            sfx.matched();
+            const video = FEED_VIDEOS[idx];
+            video.likes += 1;
+            const likeBtn = document.querySelector(`.feed-action-btn[data-action="like"][data-idx="${idx}"]`);
+            if (likeBtn) {
+                likeBtn.classList.add('liked');
+                const counter = likeBtn.querySelector('[data-like-count]');
+                if (counter) counter.textContent = formatNum(video.likes);
+            }
+        }
+
+        function openCommentsPanel(idx) {
+            const panel = document.getElementById('feed-comments-panel');
+            const list = document.getElementById('feed-comments-list');
+            const video = FEED_VIDEOS[idx];
+            list.innerHTML = video.commentsList.map(c => `
+                <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-800">
+                    <div class="flex items-center gap-2 mb-1">
+                        <div class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-500 to-cyan-500 flex items-center justify-center text-[10px] font-black text-slate-950">${c.user[0].toUpperCase()}</div>
+                        <span class="text-xs font-bold text-cyan-300">@${c.user}</span>
+                        <span class="text-[10px] text-slate-500 ml-auto">❤️ ${c.likes}</span>
+                    </div>
+                    <p class="text-xs text-slate-200 leading-snug">${c.text}</p>
+                </div>
+            `).join('');
+            panel.classList.add('open');
+        }
+
+        document.getElementById('feed-comments-close').addEventListener('click', () => {
+            document.getElementById('feed-comments-panel').classList.remove('open');
+        });
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border-2 border-cyan-400 text-cyan-300 px-4 py-2 rounded-xl font-black text-sm shadow-2xl';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        // ==========================================
+        // VİDEO SAHNESİ ÇİZİMİ (Canvas ile simülasyon)
+        // ==========================================
+        function drawScene(canvas, sceneType, time, videoIdx) {
+            const ctx2 = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            if (!w || !h) return;
+
+            // Arka plan renkleri
+            const palettes = {
+                ruins: { bg1: '#1a0f05', bg2: '#3d2410', accent: '#f59e0b', glow: '#fbbf24' },
+                forest: { bg1: '#051a0f', bg2: '#0d3320', accent: '#10b981', glow: '#34d399' },
+                ocean: { bg1: '#031a2e', bg2: '#0a3d5c', accent: '#06b6d4', glow: '#22d3ee' },
+                cave: { bg1: '#0a0512', bg2: '#1e1033', accent: '#a855f7', glow: '#c084fc' },
+                desert: { bg1: '#2e1a03', bg2: '#5c3a0a', accent: '#f59e0b', glow: '#fbbf24' },
+                snow: { bg1: '#0a1628', bg2: '#1e3a5c', accent: '#38bdf8', glow: '#7dd3fc' },
+                volcano: { bg1: '#2e0a03', bg2: '#5c1a05', accent: '#ef4444', glow: '#f97316' },
+                village: { bg1: '#0a0a0a', bg2: '#1a1a1a', accent: '#64748b', glow: '#94a3b8' },
+                pyramid: { bg1: '#2e1a03', bg2: '#4a2c08', accent: '#eab308', glow: '#facc15' },
+                space: { bg1: '#02010a', bg2: '#0a0520', accent: '#a855f7', glow: '#c084fc' }
+            };
+            const pal = palettes[sceneType] || palettes.ruins;
+
+            // Gradyan arka plan
+            const grad = ctx2.createLinearGradient(0, 0, 0, h);
+            grad.addColorStop(0, pal.bg1);
+            grad.addColorStop(1, pal.bg2);
+            ctx2.fillStyle = grad;
+            ctx2.fillRect(0, 0, w, h);
+
+            // Animasyonlu parçacıklar / yıldızlar
+            const t = time * 0.001;
+            ctx2.globalAlpha = 0.6;
+            for (let i = 0; i < 40; i++) {
+                const seed = i * 137.5;
+                const x = ((seed + t * 20 * (i % 3 + 1)) % w);
+                const y = (Math.sin(seed + t * 0.5) * 0.5 + 0.5) * h;
+                const size = (i % 4) + 1;
+                ctx2.fillStyle = pal.glow;
+                ctx2.beginPath();
+                ctx2.arc(x, y, size, 0, Math.PI * 2);
+                ctx2.fill();
+            }
+            ctx2.globalAlpha = 1;
+
+            // Ana sahne öğeleri
+            if (sceneType === 'ruins') {
+                // Antik sütunlar
+                for (let i = 0; i < 5; i++) {
+                    const px = (w / 6) * (i + 1);
+                    const ph = h * 0.5 + Math.sin(t + i) * 10;
+                    ctx2.fillStyle = '#3d2410';
+                    ctx2.fillRect(px - 20, h - ph, 40, ph);
+                    ctx2.fillStyle = pal.accent;
+                    ctx2.globalAlpha = 0.3;
+                    ctx2.fillRect(px - 22, h - ph - 8, 44, 6);
+                    ctx2.globalAlpha = 1;
+                }
+                // Altın heykel parıltısı
+                const glowX = w * 0.5 + Math.sin(t * 0.7) * w * 0.1;
+                const glowY = h * 0.5;
+                const rg = ctx2.createRadialGradient(glowX, glowY, 0, glowX, glowY, 100);
+                rg.addColorStop(0, 'rgba(251,191,36,0.6)');
+                rg.addColorStop(1, 'rgba(251,191,36,0)');
+                ctx2.fillStyle = rg;
+                ctx2.fillRect(glowX - 100, glowY - 100, 200, 200);
+            } else if (sceneType === 'forest') {
+                // Ağaçlar
+                for (let i = 0; i < 8; i++) {
+                    const px = (w / 8) * i + 20;
+                    const ph = h * 0.6 + Math.sin(t * 0.5 + i) * 15;
+                    ctx2.fillStyle = '#0d3320';
+                    ctx2.beginPath();
+                    ctx2.moveTo(px, h);
+                    ctx2.lineTo(px - 30, h - ph * 0.5);
+                    ctx2.lineTo(px + 30, h - ph * 0.5);
+                    ctx2.closePath();
+                    ctx2.fill();
+                    ctx2.beginPath();
+                    ctx2.moveTo(px, h - ph * 0.4);
+                    ctx2.lineTo(px - 25, h - ph);
+                    ctx2.lineTo(px + 25, h - ph);
+                    ctx2.closePath();
+                    ctx2.fill();
+                }
+                // Gizemli ışık
+                const lx = w * 0.7 + Math.sin(t) * w * 0.05;
+                const ly = h * 0.3 + Math.cos(t * 0.8) * h * 0.05;
+                const rg = ctx2.createRadialGradient(lx, ly, 0, lx, ly, 80);
+                rg.addColorStop(0, 'rgba(52,211,153,0.7)');
+                rg.addColorStop(1, 'rgba(52,211,153,0)');
+                ctx2.fillStyle = rg;
+                ctx2.fillRect(lx - 80, ly - 80, 160, 160);
+            } else if (sceneType === 'ocean') {
+                // Su dalgalanması
+                for (let i = 0; i < 5; i++) {
+                    ctx2.strokeStyle = `rgba(34,211,238,${0.1 + i * 0.05})`;
+                    ctx2.lineWidth = 2;
+                    ctx2.beginPath();
+                    for (let x = 0; x <= w; x += 10) {
+                        const y = h * 0.3 + i * 30 + Math.sin(x * 0.02 + t + i) * 15;
+                        if (x === 0) ctx2.moveTo(x, y);
+                        else ctx2.lineTo(x, y);
+                    }
+                    ctx2.stroke();
+                }
+                // Balıklar
+                for (let i = 0; i < 6; i++) {
+                    const fx = ((t * 30 + i * 80) % (w + 100)) - 50;
+                    const fy = h * 0.5 + Math.sin(t + i) * 30 + i * 20;
+                    ctx2.fillStyle = pal.accent;
+                    ctx2.beginPath();
+                    ctx2.ellipse(fx, fy, 15, 8, 0, 0, Math.PI * 2);
+                    ctx2.fill();
+                    ctx2.beginPath();
+                    ctx2.moveTo(fx - 12, fy);
+                    ctx2.lineTo(fx - 22, fy - 6);
+                    ctx2.lineTo(fx - 22, fy + 6);
+                    ctx2.closePath();
+                    ctx2.fill();
+                }
+            } else if (sceneType === 'cave') {
+                // Sarkıtlar
+                for (let i = 0; i < 10; i++) {
+                    const px = (w / 10) * i + 20;
+                    const ph = h * 0.3 + Math.sin(t * 0.3 + i) * 20;
+                    ctx2.fillStyle = '#1e1033';
+                    ctx2.beginPath();
+                    ctx2.moveTo(px - 15, 0);
+                    ctx2.lineTo(px + 15, 0);
+                    ctx2.lineTo(px, ph);
+                    ctx2.closePath();
+                    ctx2.fill();
+                }
+                // Yazıt parıltısı
+                const rg = ctx2.createRadialGradient(w * 0.5, h * 0.6, 0, w * 0.5, h * 0.6, 120);
+                rg.addColorStop(0, 'rgba(192,132,252,0.5)');
+                rg.addColorStop(1, 'rgba(192,132,252,0)');
+                ctx2.fillStyle = rg;
+                ctx2.fillRect(0, 0, w, h);
+                // Antik yazılar
+                ctx2.fillStyle = 'rgba(192,132,252,0.7)';
+                ctx2.font = 'bold 20px serif';
+                for (let i = 0; i < 5; i++) {
+                    ctx2.fillText('𓂀 𓁹 𓆣', w * 0.2 + i * 60, h * 0.6 + Math.sin(t + i) * 5);
+                }
+            } else if (sceneType === 'desert') {
+                // Kum tepeleri
+                for (let i = 0; i < 4; i++) {
+                    ctx2.fillStyle = `rgba(92,58,10,${0.5 + i * 0.15})`;
+                    ctx2.beginPath();
+                    ctx2.moveTo(0, h);
+                    for (let x = 0; x <= w; x += 20) {
+                        const y = h * 0.5 + i * 40 + Math.sin(x * 0.01 + t * 0.3 + i) * 20;
+                        ctx2.lineTo(x, y);
+                    }
+                    ctx2.lineTo(w, h);
+                    ctx2.closePath();
+                    ctx2.fill();
+                }
+                // Kervan silüetleri
+                for (let i = 0; i < 3; i++) {
+                    const cx = ((t * 15 + i * 150) % (w + 100)) - 50;
+                    const cy = h * 0.65 + i * 15;
+                    ctx2.fillStyle = '#2e1a03';
+                    ctx2.beginPath();
+                    ctx2.ellipse(cx, cy, 25, 12, 0, 0, Math.PI * 2);
+                    ctx2.fill();
+                    ctx2.beginPath();
+                    ctx2.arc(cx + 20, cy - 15, 8, 0, Math.PI * 2);
+                    ctx2.fill();
+                }
+            } else if (sceneType === 'snow') {
+                // Kar taneleri
+                for (let i = 0; i < 50; i++) {
+                    const sx = ((i * 37 + t * 15) % w);
+                    const sy = ((i * 53 + t * 30) % h);
+                    ctx2.fillStyle = 'rgba(255,255,255,0.7)';
+                    ctx2.beginPath();
+                    ctx2.arc(sx, sy, 2, 0, Math.PI * 2);
+                    ctx2.fill();
+                }
+                // Donmuş göl
+                ctx2.fillStyle = 'rgba(125,211,252,0.3)';
+                ctx2.beginPath();
+                ctx2.ellipse(w * 0.5, h * 0.75, w * 0.4, h * 0.15, 0, 0, Math.PI * 2);
+                ctx2.fill();
+                // Buz kırıkları
+                ctx2.strokeStyle = 'rgba(255,255,255,0.5)';
+                ctx2.lineWidth = 1;
+                for (let i = 0; i < 4; i++) {
+                    ctx2.beginPath();
+                    ctx2.moveTo(w * 0.5 + i * 20 - 40, h * 0.75);
+                    ctx2.lineTo(w * 0.5 + i * 25 - 30, h * 0.75 + 15);
+                    ctx2.stroke();
+                }
+            } else if (sceneType === 'volcano') {
+                // Volkan silüeti
+                ctx2.fillStyle = '#1a0a03';
+                ctx2.beginPath();
+                ctx2.moveTo(w * 0.5, h * 0.2);
+                ctx2.lineTo(w * 0.1, h);
+                ctx2.lineTo(w * 0.9, h);
+                ctx2.closePath();
+                ctx2.fill();
+                // Lav akışı
+                ctx2.strokeStyle = pal.glow;
+                ctx2.lineWidth = 8;
+                ctx2.beginPath();
+                for (let i = 0; i <= 20; i++) {
+                    const y = h * 0.2 + i * (h * 0.8 / 20);
+                    const x = w * 0.5 + Math.sin(i * 0.5 + t) * 30 + i * 5;
+                    if (i === 0) ctx2.moveTo(x, y);
+                    else ctx2.lineTo(x, y);
+                }
+                ctx2.stroke();
+                // Duman
+                for (let i = 0; i < 8; i++) {
+                    const dx = w * 0.5 + Math.sin(t * 0.5 + i) * 40;
+                    const dy = h * 0.1 - i * 15 - (t * 20 % 100);
+                    ctx2.fillStyle = `rgba(100,100,100,${0.3 - i * 0.03})`;
+                    ctx2.beginPath();
+                    ctx2.arc(dx, dy, 15 + i * 3, 0, Math.PI * 2);
+                    ctx2.fill();
+                }
+            } else if (sceneType === 'village') {
+                // Terk edilmiş evler
+                for (let i = 0; i < 4; i++) {
+                    const hx = (w / 5) * (i + 1);
+                    const hh = h * 0.35;
+                    const hw = 60;
+                    ctx2.fillStyle = '#1a1a1a';
+                    ctx2.fillRect(hx - hw/2, h - hh, hw, hh);
+                    // Çatı
+                    ctx2.beginPath();
+                    ctx2.moveTo(hx - hw/2 - 10, h - hh);
+                    ctx2.lineTo(hx, h - hh - 30);
+                    ctx2.lineTo(hx + hw/2 + 10, h - hh);
+                    ctx2.closePath();
+                    ctx2.fill();
+                    // Işık (bazılarında)
+                    if (i % 2 === 0) {
+                        ctx2.fillStyle = `rgba(250,204,21,${0.3 + Math.sin(t + i) * 0.2})`;
+                        ctx2.fillRect(hx - 10, h - hh + 20, 20, 20);
+                    }
+                }
+                // Sis
+                ctx2.fillStyle = 'rgba(100,116,139,0.2)';
+                for (let i = 0; i < 5; i++) {
+                    ctx2.fillRect(0, h * 0.6 + i * 15 + Math.sin(t + i) * 5, w, 15);
+                }
+            } else if (sceneType === 'pyramid') {
+                // Piramitler
+                for (let i = 0; i < 3; i++) {
+                    const px = w * (0.2 + i * 0.3);
+                    const pw = w * 0.25 - i * 20;
+                    const ph = h * 0.5 - i * 30;
+                    ctx2.fillStyle = `rgba(234,179,8,${0.4 + i * 0.1})`;
+                    ctx2.beginPath();
+                    ctx2.moveTo(px, h * 0.8);
+                    ctx2.lineTo(px - pw/2, h * 0.8);
+                    ctx2.lineTo(px, h * 0.8 - ph);
+                    ctx2.closePath();
+                    ctx2.fill();
+                    // Altın parıltı
+                    ctx2.fillStyle = 'rgba(250,204,21,0.3)';
+                    ctx2.beginPath();
+                    ctx2.moveTo(px, h * 0.8 - ph);
+                    ctx2.lineTo(px - 15, h * 0.8 - ph + 30);
+                    ctx2.lineTo(px + 15, h * 0.8 - ph + 30);
+                    ctx2.closePath();
+                    ctx2.fill();
+                }
+                // Gizli oda ışığı
+                const rg = ctx2.createRadialGradient(w * 0.5, h * 0.85, 0, w * 0.5, h * 0.85, 100);
+                rg.addColorStop(0, 'rgba(250,204,21,0.7)');
+                rg.addColorStop(1, 'rgba(250,204,21,0)');
+                ctx2.fillStyle = rg;
+                ctx2.fillRect(0, 0, w, h);
+            } else if (sceneType === 'space') {
+                // Galaksi
+                for (let i = 0; i < 80; i++) {
+                    const sx = (i * 73 % w);
+                    const sy = (i * 37 % h);
+                    const size = (i % 3) + 0.5;
+                    ctx2.fillStyle = `rgba(255,255,255,${0.3 + (i % 5) * 0.15})`;
+                    ctx2.beginPath();
+                    ctx2.arc(sx, sy, size, 0, Math.PI * 2);
+                    ctx2.fill();
+                }
+                // Gezegen
+                ctx2.fillStyle = 'rgba(168,85,247,0.6)';
+                ctx2.beginPath();
+                ctx2.arc(w * 0.7, h * 0.4, 50, 0, Math.PI * 2);
+                ctx2.fill();
+                // Sinyal dalgaları
+                for (let i = 0; i < 3; i++) {
+                    const r = 80 + i * 40 + (t * 30 % 40);
+                    ctx2.strokeStyle = `rgba(192,132,252,${0.6 - i * 0.15})`;
+                    ctx2.lineWidth = 2;
+                    ctx2.beginPath();
+                    ctx2.arc(w * 0.3, h * 0.5, r, 0, Math.PI * 2);
+                    ctx2.stroke();
+                }
+            }
+
+            // Alt kısımda vignette
+            const vg = ctx2.createLinearGradient(0, h * 0.6, 0, h);
+            vg.addColorStop(0, 'rgba(0,0,0,0)');
+            vg.addColorStop(1, 'rgba(0,0,0,0.8)');
+            ctx2.fillStyle = vg;
+            ctx2.fillRect(0, h * 0.6, w, h * 0.4);
+        }
+
+        function startFeedAnimation() {
+            if (feedAnimationFrame) cancelAnimationFrame(feedAnimationFrame);
+            function loop(now) {
+                if (currentGame !== 'feed') { feedAnimationFrame = null; return; }
+                const container = document.getElementById('feed-container');
+                if (!container) { feedAnimationFrame = null; return; }
+                const scrollTop = container.scrollTop;
+                const itemHeight = container.clientHeight;
+                const activeIdx = Math.round(scrollTop / itemHeight);
+
+                // Sadece görünen + komşu canvas'ları çiz
+                const canvases = container.querySelectorAll('canvas.feed-canvas');
+                canvases.forEach((cvs) => {
+                    const idx = parseInt(cvs.dataset.feedIdx);
+                    if (Math.abs(idx - activeIdx) <= 1) {
+                        if (cvs.width !== cvs.clientWidth || cvs.height !== cvs.clientHeight) {
+                            cvs.width = cvs.clientWidth || 300;
+                            cvs.height = cvs.clientHeight || 500;
+                        }
+                        drawScene(cvs, FEED_VIDEOS[idx].scene, now, idx);
+                    }
+                });
+
+                // Aktif video ilerlemesi
+                const activeCanvas = container.querySelector(`canvas[data-feed-idx="${activeIdx}"]`);
+                if (activeCanvas) {
+                    const elapsed = (now - feedStartTime) / 1000;
+                    const progress = Math.min(100, (elapsed % FEED_VIDEOS[activeIdx].duration) / FEED_VIDEOS[activeIdx].duration * 100);
+                    const fill = container.querySelector(`[data-progress-idx="${activeIdx}"]`);
+                    if (fill) fill.style.width = progress + '%';
+                }
+
+                feedAnimationFrame = requestAnimationFrame(loop);
+            }
+            feedAnimationFrame = requestAnimationFrame(loop);
+        }
+
+        function updateFeedNavButtons() {
+            const upBtn = document.getElementById('feed-up-btn');
+            const downBtn = document.getElementById('feed-down-btn');
+            if (feedCurrentIdx <= 0) upBtn.disabled = true; else upBtn.disabled = false;
+            if (feedCurrentIdx >= FEED_VIDEOS.length - 1) downBtn.disabled = true; else downBtn.disabled = false;
+            const badge = document.getElementById('feed-index-badge');
+            badge.textContent = `VİDEO ${feedCurrentIdx + 1} / ${FEED_VIDEOS.length}`;
+        }
+
+        function goToFeed(idx) {
+            const container = document.getElementById('feed-container');
+            if (!container) return;
+            idx = Math.max(0, Math.min(FEED_VIDEOS.length - 1, idx));
+            const itemHeight = container.clientHeight;
+            container.scrollTo({ top: idx * itemHeight, behavior: 'smooth' });
+            feedCurrentIdx = idx;
+            feedStartTime = performance.now();
+            updateFeedNavButtons();
+            sfx.swipe();
+        }
+
+        // Feed butonları
+        document.getElementById('feed-down-btn').addEventListener('click', () => goToFeed(feedCurrentIdx + 1));
+        document.getElementById('feed-up-btn').addEventListener('click', () => goToFeed(feedCurrentIdx - 1));
+        document.getElementById('feed-close-btn').addEventListener('click', () => {
+            currentGame = 'rush';
+            switchGame('rush', true);
+        });
+        document.getElementById('feed-sound-btn').addEventListener('click', (e) => {
+            soundEnabled = !soundEnabled;
+            e.target.textContent = soundEnabled ? '🔊' : '🔇';
+            soundToggleBtn.textContent = soundEnabled ? 'SES: AÇIK' : 'SES: KAPALI';
+            sfx.select();
+        });
+
+        // Feed scroll sync
+        document.getElementById('feed-container').addEventListener('scroll', () => {
+            const container = document.getElementById('feed-container');
+            const itemHeight = container.clientHeight;
+            const idx = Math.round(container.scrollTop / itemHeight);
+            if (idx !== feedCurrentIdx && idx >= 0 && idx < FEED_VIDEOS.length) {
+                feedCurrentIdx = idx;
+                feedStartTime = performance.now();
+                updateFeedNavButtons();
+            }
+        });
+
+        // ==========================================
+        // KLAVYE KONTROLLERİ
         // ==========================================
         startBtn.addEventListener('click', () => switchGame(currentGame, true));
         restartBtn.addEventListener('click', () => startCountdown());
@@ -1667,31 +2260,33 @@
             const key = e.key;
 
             if (!startOverlay.classList.contains('hidden')) {
-                if (code === 'ArrowLeft' || code === 'ArrowUp') {
-                    e.preventDefault(); menuFocusIndex = (menuFocusIndex + 7) % 8; updateMenuFocus(); sfx.select();
-                } else if (code === 'ArrowRight' || code === 'ArrowDown') {
-                    e.preventDefault(); menuFocusIndex = (menuFocusIndex + 1) % 8; updateMenuFocus(); sfx.select();
-                } else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') {
+                if (code === 'ArrowLeft' || code === 'ArrowUp') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 8) % 9; updateMenuFocus(); sfx.select(); }
+                else if (code === 'ArrowRight' || code === 'ArrowDown') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 1) % 9; updateMenuFocus(); sfx.select(); }
+                else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') {
                     e.preventDefault();
                     const focusedEl = document.querySelector(`.menu-focus-item[data-focus-idx="${menuFocusIndex}"]`);
                     if (focusedEl) focusedEl.click();
-                } else if (code === 'Digit0' || code === 'Numpad0' || key === '0') {
-                    e.preventDefault(); setControlMode('tv'); switchGame(currentGame, true);
-                }
+                } else if (code === 'Digit0' || code === 'Numpad0' || key === '0') { e.preventDefault(); setControlMode('tv'); switchGame(currentGame, true); }
+                return;
+            }
+
+            // Feed kontrolleri
+            if (currentGame === 'feed') {
+                if (code === 'ArrowDown' || code === 'Space') { e.preventDefault(); goToFeed(feedCurrentIdx + 1); }
+                else if (code === 'ArrowUp') { e.preventDefault(); goToFeed(feedCurrentIdx - 1); }
+                else if (code === 'ArrowRight') { e.preventDefault(); handleFeedAction('like', feedCurrentIdx, document.querySelector(`.feed-action-btn[data-action="like"][data-idx="${feedCurrentIdx}"]`)); }
+                else if (code === 'ArrowLeft') { e.preventDefault(); openCommentsPanel(feedCurrentIdx); }
+                else if (code === 'Enter' || code === 'NumpadEnter') { e.preventDefault(); handleDoubleTapLike(feedCurrentIdx, { currentTarget: document.querySelector('.feed-item'), clientX: window.innerWidth/2, clientY: window.innerHeight/2 }); }
+                else if (code === 'Escape' || code === 'Backspace') { e.preventDefault(); switchGame('rush', true); }
                 return;
             }
 
             if (!winnerOverlay.classList.contains('hidden')) {
-                if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space' || code === 'Digit0' || code === 'Numpad0' || key === '0') {
-                    e.preventDefault(); startCountdown();
-                }
+                if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space' || code === 'Digit0' || code === 'Numpad0' || key === '0') { e.preventDefault(); startCountdown(); }
                 return;
             }
-
             if (!barbieJuryOverlay.classList.contains('hidden')) {
-                if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space' || code === 'Digit0' || code === 'Numpad0' || key === '0') {
-                    e.preventDefault(); initBarbieGame();
-                }
+                if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space' || code === 'Digit0' || code === 'Numpad0' || key === '0') { e.preventDefault(); initBarbieGame(); }
                 return;
             }
 
@@ -1700,10 +2295,8 @@
                 else if (code === 'ArrowLeft') { e.preventDefault(); xoxCursorIdx = (xoxCursorIdx + 8) % 9; sfx.select(); renderXoxBoard(); }
                 else if (code === 'ArrowDown') { e.preventDefault(); xoxCursorIdx = (xoxCursorIdx + 3) % 9; sfx.select(); renderXoxBoard(); }
                 else if (code === 'ArrowUp') { e.preventDefault(); xoxCursorIdx = (xoxCursorIdx + 6) % 9; sfx.select(); renderXoxBoard(); }
-                else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') {
-                    e.preventDefault();
-                    if (xoxMatchOver) { stopSpeaking(); initXoxGame(); } else { window.handleXoxPick(xoxCursorIdx); }
-                } else if (code === 'Digit0' || code === 'Numpad0' || key === '0') { e.preventDefault(); stopSpeaking(); initXoxGame(); }
+                else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') { e.preventDefault(); if (xoxMatchOver) { stopSpeaking(); initXoxGame(); } else window.handleXoxPick(xoxCursorIdx); }
+                else if (code === 'Digit0' || code === 'Numpad0' || key === '0') { e.preventDefault(); stopSpeaking(); initXoxGame(); }
                 return;
             }
 
