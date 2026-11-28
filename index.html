@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3 Kisilik Neon Yaris</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #090d16;
+            font-family: 'Fredoka', sans-serif;
+            touch-action: none;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+        .touch-btn {
+            transition: transform 0.08s ease, filter 0.08s ease;
+            box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45), 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        .touch-btn:active, .touch-btn.pressed {
+            transform: translateY(4px) scale(0.97);
+            filter: brightness(1.2);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.45);
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .animate-pulse-slow {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden text-white">
+
+    <!-- Ust Bilgi ve Skor Tablosu -->
+    <header class="w-full px-3 py-2 bg-slate-900/90 border-b border-slate-800 flex items-center justify-between z-20 shrink-0">
+        <div class="flex items-center gap-2">
+            <span class="text-base sm:text-xl font-bold bg-gradient-to-r from-cyan-400 via-rose-400 to-emerald-400 bg-clip-text text-transparent">
+                3 KISILIK NEON YARIS
+            </span>
+        </div>
+
+        <!-- Oyuncu Skorlari -->
+        <div class="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-1.5 bg-cyan-950/80 border border-cyan-500/40 px-2.5 py-1 rounded-full text-cyan-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 inline-block"></span>
+                <span>1.O:</span>
+                <span id="score-0" class="text-white text-sm sm:text-base">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-rose-950/80 border border-rose-500/40 px-2.5 py-1 rounded-full text-rose-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+                <span>2.O:</span>
+                <span id="score-1" class="text-white text-sm sm:text-base">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-emerald-950/80 border border-emerald-500/40 px-2.5 py-1 rounded-full text-emerald-300">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+                <span>3.O:</span>
+                <span id="score-2" class="text-white text-sm sm:text-base">0</span>
+            </div>
+        </div>
+
+        <!-- Ses ve Sifirlama Butonlari -->
+        <div class="flex items-center gap-1.5">
+            <button id="sound-toggle" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-700" title="Sesi Ac/Kapat">
+                SES: ON
+            </button>
+            <button id="restart-top-btn" class="px-2.5 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs sm:text-sm font-bold">
+                YENILE
+            </button>
+        </div>
+    </header>
+
+    <!-- Oyun Alani (Canvas) -->
+    <main class="relative flex-1 w-full overflow-hidden flex items-center justify-center bg-slate-950">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Baslangic / Tur Sonu Bilgilendirme Katmani -->
+        <div id="overlay" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 z-10 text-center">
+            <div id="overlay-card" class="max-w-md w-full bg-slate-900 border-2 border-slate-700/80 rounded-3xl p-5 sm:p-7 shadow-2xl">
+                <div id="winner-badge" class="hidden mb-2 inline-block px-4 py-1 rounded-full text-sm font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                    TUR SAMPIYONU
+                </div>
+                <h1 id="overlay-title" class="text-2xl sm:text-4xl font-extrabold mb-2 text-white tracking-wide">
+                    3 KISILIK NEON YARIS
+                </h1>
+                <p id="overlay-subtitle" class="text-slate-300 text-xs sm:text-sm mb-5 leading-relaxed">
+                    Engellerin uzerinden atla! Havadayken tusuna <span class="text-amber-300 font-bold">2. kez basarsan</span> asagi hizla inip <span class="text-cyan-300 font-bold">TURBO HIZ</span> kazanirsin!
+                </p>
+
+                <!-- Tus Rehberi -->
+                <div class="grid grid-cols-3 gap-2 mb-6 text-xs">
+                    <div class="bg-cyan-950/70 border border-cyan-500/40 rounded-2xl p-2.5">
+                        <div class="font-bold text-cyan-400 mb-1">1. OYUNCU</div>
+                        <div class="bg-cyan-500/20 text-white font-extrabold py-1 px-2 rounded-lg border border-cyan-400/30">
+                            PC: Q
+                        </div>
+                        <div class="text-[10px] text-cyan-200/70 mt-1">veya Sol Buton</div>
+                    </div>
+                    <div class="bg-rose-950/70 border border-rose-500/40 rounded-2xl p-2.5">
+                        <div class="font-bold text-rose-400 mb-1">2. OYUNCU</div>
+                        <div class="bg-rose-500/20 text-white font-extrabold py-1 px-2 rounded-lg border border-rose-400/30">
+                            PC: SPACE
+                        </div>
+                        <div class="text-[10px] text-rose-200/70 mt-1">veya Orta Buton</div>
+                    </div>
+                    <div class="bg-emerald-950/70 border border-emerald-500/40 rounded-2xl p-2.5">
+                        <div class="font-bold text-emerald-400 mb-1">3. OYUNCU</div>
+                        <div class="bg-emerald-500/20 text-white font-extrabold py-1 px-2 rounded-lg border border-emerald-400/30">
+                            PC: P / ENTER
+                        </div>
+                        <div class="text-[10px] text-emerald-200/70 mt-1">veya Sag Buton</div>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-rose-500 to-emerald-500 text-white font-extrabold text-lg sm:text-xl shadow-lg hover:brightness-110 active:scale-95 transition animate-pulse-slow">
+                    YARISI BASLAT
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Alt Mobil Dokunmatik Kontrol Paneli (3 Kisi Ayni Anda Basabilir) -->
+    <footer class="w-full h-28 sm:h-32 bg-slate-900 border-t border-slate-800 p-2 sm:p-3 grid grid-cols-3 gap-2 sm:gap-4 shrink-0 z-20">
+        <!-- 1. Oyuncu Butonu -->
+        <button id="btn-p0" data-player="0"
+            class="touch-btn rounded-2xl bg-gradient-to-b from-cyan-400 to-cyan-600 border-2 border-cyan-300 flex flex-col items-center justify-center text-slate-950 font-extrabold active:outline-none">
+            <span class="text-base sm:text-xl leading-tight">1. OYUNCU</span>
+            <span class="text-[11px] sm:text-xs bg-slate-950/25 text-white px-2.5 py-0.5 rounded-full mt-1">
+                [ Q ] ZIPLA / TURBO
+            </span>
+        </button>
+
+        <!-- 2. Oyuncu Butonu -->
+        <button id="btn-p1" data-player="1"
+            class="touch-btn rounded-2xl bg-gradient-to-b from-rose-400 to-rose-600 border-2 border-rose-300 flex flex-col items-center justify-center text-white font-extrabold active:outline-none">
+            <span class="text-base sm:text-xl leading-tight">2. OYUNCU</span>
+            <span class="text-[11px] sm:text-xs bg-slate-950/30 text-white px-2.5 py-0.5 rounded-full mt-1">
+                [ SPACE ] ZIPLA / TURBO
+            </span>
+        </button>
+
+        <!-- 3. Oyuncu Butonu -->
+        <button id="btn-p2" data-player="2"
+            class="touch-btn rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-600 border-2 border-emerald-300 flex flex-col items-center justify-center text-slate-950 font-extrabold active:outline-none">
+            <span class="text-base sm:text-xl leading-tight">3. OYUNCU</span>
+            <span class="text-[11px] sm:text-xs bg-slate-950/25 text-white px-2.5 py-0.5 rounded-full mt-1">
+                [ P / ENTER ] ZIPLA / TURBO
+            </span>
+        </button>
+    </footer>
+
+    <script>
+        /**
+         * 3 Kisilik Neon Yaris - Ses Sentezleyici (Web Audio API)
+         * Harici ses dosyasi kullanmadan dinamik efektler uretir.
+         */
+        class SoundFX {
+            constructor() {
+                this.ctx = null;
+                this.enabled = true;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        this.ctx = new AudioCtx();
+                    }
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playJump(playerIndex) {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                const baseFreq = [320, 390, 460][playerIndex] || 350;
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(baseFreq, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.9, this.ctx.currentTime + 0.14);
+
+                gain.gain.setValueAtTime(0.15, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.15);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.15);
+            }
+
+            playSlam() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(520, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(110, this.ctx.currentTime + 0.12);
+
+                gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.13);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.13);
+            }
+
+            playHit() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(160, this.ctx.currentTime);
+                osc.frequency.linearRampToValueAtTime(55, this.ctx.currentTime + 0.25);
+
+                gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.26);
+
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start();
+                osc.stop(this.ctx.currentTime + 0.26);
+            }
+
+            playWin() {
+                if (!this.enabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    const startTime = this.ctx.currentTime + idx * 0.09;
+
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, startTime);
+
+                    gain.gain.setValueAtTime(0.18, startTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.3);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(startTime);
+                    osc.stop(startTime + 0.3);
+                });
+            }
+        }
+
+        const sfx = new SoundFX();
+
+        // Canvas ve Arayuz Ogeleri
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const overlay = document.getElementById('overlay');
+        const overlayTitle = document.getElementById('overlay-title');
+        const overlaySubtitle = document.getElementById('overlay-subtitle');
+        const winnerBadge = document.getElementById('winner-badge');
+        const startBtn = document.getElementById('start-btn');
+        const restartTopBtn = document.getElementById('restart-top-btn');
+        const soundToggleBtn = document.getElementById('sound-toggle');
+
+        // Oyun Sabitleri ve Durumu
+        const TRACK_LENGTH = 3600; // Bitis cizgisi mesafesi
+        const GRAVITY = 0.68;
+        const JUMP_FORCE = -13.2;
+        const SLAM_FORCE = 16.5;
+
+        const PLAYER_CONFIGS = [
+            {
+                id: 0,
+                name: '1. OYUNCU',
+                keyHint: 'Q',
+                color: '#22d3ee',      // Cyan
+                glow: 'rgba(34, 211, 238, 0.55)',
+                laneBg: 'rgba(34, 211, 238, 0.05)',
+                score: 0
+            },
+            {
+                id: 1,
+                name: '2. OYUNCU',
+                keyHint: 'SPACE',
+                color: '#fb7185',      // Rose
+                glow: 'rgba(251, 113, 133, 0.55)',
+                laneBg: 'rgba(251, 113, 133, 0.05)',
+                score: 0
+            },
+            {
+                id: 2,
+                name: '3. OYUNCU',
+                keyHint: 'P / ENTER',
+                color: '#34d399',      // Emerald
+                glow: 'rgba(52, 211, 153, 0.55)',
+                laneBg: 'rgba(52, 211, 153, 0.05)',
+                score: 0
+            }
+        ];
+
+        let gameState = 'MENU'; // MENU, COUNTDOWN, PLAYING, GAMEOVER
+        let countdownTimer = 0;
+        let lastTime = 0;
+        let players = [];
+        let sharedObstacles = [];
+        let particles = [];
+        let stars = [];
+
+        // Yildiz arka plani olustur
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < 45; i++) {
+                stars.push({
+                    x: Math.random(),
+                    y: Math.random(),
+                    size: Math.random() * 2 + 1,
+                    speed: Math.random() * 0.15 + 0.05
+                });
+            }
+        }
+
+        // Ortak Engel Haritasi Uret (Tum oyuncular icin adil ayni engeller)
+        function generateObstacles() {
+            sharedObstacles = [];
+            let cursor = 520;
+            while (cursor < TRACK_LENGTH - 350) {
+                const gap = 250 + Math.random() * 190;
+                const typeRand = Math.random();
+                let obs = {
+                    x: cursor,
+                    w: 26,
+                    h: 34,
+                    type: 'spike' // spike, tall, double
+                };
+
+                if (typeRand > 0.72) {
+                    obs.type = 'double';
+                    obs.w = 46;
+                    obs.h = 30;
+                } else if (typeRand > 0.42) {
+                    obs.type = 'tall';
+                    obs.w = 24;
+                    obs.h = 46;
+                }
+
+                sharedObstacles.push(obs);
+                cursor += gap;
+            }
+        }
+
+        // Turu Sifirla ve Oyunculari Hazirla
+        function resetRace() {
+            generateObstacles();
+            particles = [];
+            players = PLAYER_CONFIGS.map((cfg) => ({
+                ...cfg,
+                dist: 0,
+                y: 0,           // Yerden yukseklik (0 = yerde)
+                vy: 0,
+                baseSpeed: 5.4,
+                boostTimer: 0,
+                stunTimer: 0,
+                isSlamming: false,
+                rotation: 0,
+                hitObstacles: new Set(),
+                finished: false
+            }));
+        }
+
+        // Oyuncu Aksiyonu (Tek Tus: Zipla / Havadaysa Yere Cakil + Turbo)
+        function triggerPlayerAction(playerIdx) {
+            sfx.init();
+            if (gameState !== 'PLAYING') return;
+
+            const p = players[playerIdx];
+            if (!p || p.stunTimer > 0) return;
+
+            // Yerdeyse -> Zipla
+            if (p.y === 0) {
+                p.vy = JUMP_FORCE;
+                p.isSlamming = false;
+                sfx.playJump(playerIdx);
+                spawnParticles(playerIdx, p.color, 10, 'jump');
+            }
+            // Havadaysa ve henuz cakilmadiysa -> Hizli inis (Slam) -> Iniste Turbo!
+            else if (!p.isSlamming && p.y < -15) {
+                p.vy = SLAM_FORCE;
+                p.isSlamming = true;
+                sfx.playSlam();
+            }
+        }
+
+        // Parcacik Efekti
+        function spawnParticles(laneIdx, color, count, mode) {
+            const laneHeight = canvas.height / 3;
+            const groundY = (laneIdx + 1) * laneHeight - 22;
+            const playerScreenX = Math.max(65, canvas.width * 0.16);
+            const p = players[laneIdx];
+
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: playerScreenX + 14,
+                    y: groundY + p.y - 12,
+                    vx: (Math.random() - 0.6) * (mode === 'hit' ? 7 : 4.5),
+                    vy: (Math.random() - 0.8) * (mode === 'slam' ? 6 : 4),
+                    life: 1.0,
+                    decay: 0.03 + Math.random() * 0.03,
+                    size: Math.random() * 4 + 2,
+                    color: color
+                });
+            }
+        }
+
+        // Oyunu Baslat
+        function startNewRound() {
+            sfx.init();
+            resetRace();
+            overlay.classList.add('hidden');
+            winnerBadge.classList.add('hidden');
+            gameState = 'COUNTDOWN';
+            countdownTimer = 2.4; // 3-2-1 geri sayim
+        }
+
+        // Tur Bitisi
+        function finishRound(winner) {
+            gameState = 'GAMEOVER';
+            PLAYER_CONFIGS[winner.id].score += 1;
+            document.getElementById(`score-${winner.id}`).textContent = PLAYER_CONFIGS[winner.id].score;
+            sfx.playWin();
+
+            winnerBadge.classList.remove('hidden');
+            overlayTitle.textContent = `${winner.name} KAZANDI!`;
+            overlayTitle.style.color = winner.color;
+            overlaySubtitle.innerHTML = `Harika refleks! Toplam skor: <b class="text-cyan-400">1.O: ${PLAYER_CONFIGS[0].score}</b> | <b class="text-rose-400">2.O: ${PLAYER_CONFIGS[1].score}</b> | <b class="text-emerald-400">3.O: ${PLAYER_CONFIGS[2].score}</b>`;
+            startBtn.textContent = 'TEKRAR OYNA';
+            overlay.classList.remove('hidden');
+        }
+
+        // Fizik ve Mantik Guncellemesi
+        function update(dt) {
+            // Arka plan yildizlari
+            stars.forEach(s => {
+                s.x -= s.speed * dt * (gameState === 'PLAYING' ? 2.5 : 0.4);
+                if (s.x < 0) s.x = 1;
+            });
+
+            // Parcaciklari guncelle
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const pt = particles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.vy += 0.15;
+                pt.life -= pt.decay;
+                if (pt.life <= 0) {
+                    particles.splice(i, 1);
+                }
+            }
+
+            if (gameState === 'COUNTDOWN') {
+                countdownTimer -= dt;
+                if (countdownTimer <= 0) {
+                    gameState = 'PLAYING';
+                }
+                return;
+            }
+
+            if (gameState !== 'PLAYING') return;
+
+            const scaleFactor = Math.max(0.85, Math.min(1.25, canvas.width / 800));
+
+            players.forEach((p, idx) => {
+                // Zamanlayicilar
+                if (p.boostTimer > 0) p.boostTimer -= dt;
+                if (p.stunTimer > 0) p.stunTimer -= dt;
+
+                // Hiz hesabi
+                let currentSpeed = p.baseSpeed * scaleFactor;
+                if (p.stunTimer > 0) {
+                    currentSpeed *= 0.35; // Engele carpmada yavaslama
+                } else if (p.boostTimer > 0) {
+                    currentSpeed *= 1.52; // Slam sonrasi turbo hiz
+                }
+
+                // Ilerleme
+                p.dist += currentSpeed;
+
+                // Dikey Fizik (Ziplama ve Yercekimi)
+                if (p.y < 0 || p.vy !== 0) {
+                    p.y += p.vy;
+                    p.vy += GRAVITY;
+                    p.rotation += p.isSlamming ? 0.32 : 0.14;
+
+                    if (p.y >= 0) {
+                        p.y = 0;
+                        p.vy = 0;
+                        p.rotation = 0;
+                        // Eger havadan yere cakildiysa Turbo ver!
+                        if (p.isSlamming) {
+                            p.isSlamming = false;
+                            p.boostTimer = 0.65;
+                            spawnParticles(idx, '#fbbf24', 14, 'slam');
+                        }
+                    }
+                }
+
+                // Turbo izi parcaciklari
+                if (p.boostTimer > 0 && Math.random() < 0.6) {
+                    spawnParticles(idx, p.color, 1, 'boost');
+                }
+
+                // Engel Carpisma Kontrolu
+                const pSize = 28;
+                const pLeft = p.dist + 4;
+                const pRight = p.dist + pSize - 4;
+                const pBottom = -p.y; // Yerden yukseklik (pozitif deger)
+
+                for (let i = 0; i < sharedObstacles.length; i++) {
+                    if (p.hitObstacles.has(i)) continue;
+                    const obs = sharedObstacles[i];
+
+                    if (pRight > obs.x + 4 && pLeft < obs.x + obs.w - 4) {
+                        if (pBottom < obs.h - 5) {
+                            // Carpisma!
+                            p.hitObstacles.add(i);
+                            p.stunTimer = 0.65;
+                            p.boostTimer = 0;
+                            sfx.playHit();
+                            spawnParticles(idx, '#ef4444', 16, 'hit');
+                        }
+                    }
+                }
+
+                // Bitis Cizgisi Kontrolu
+                if (p.dist >= TRACK_LENGTH && gameState === 'PLAYING') {
+                    finishRound(p);
+                }
+            });
+        }
+
+        // Cizim Fonksiyonu
+        function draw() {
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            // Arka plan gradyani
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+            bgGrad.addColorStop(0, '#090d16');
+            bgGrad.addColorStop(1, '#111827');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            // Yildizlar
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+            stars.forEach(s => {
+                ctx.beginPath();
+                ctx.arc(s.x * w, s.y * h, s.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            const laneHeight = h / 3;
+            const playerScreenX = Math.max(65, w * 0.16);
+
+            // Ustte Mini Ilerleme Cubugu (Yaris Haritasi)
+            const barMargin = 16;
+            const barWidth = w - barMargin * 2;
+            ctx.fillStyle = 'rgba(30, 41, 59, 0.85)';
+            ctx.beginPath();
+            ctx.roundRect(barMargin, 8, barWidth, 10, 5);
+            ctx.fill();
+
+            // Bitis bayragi ikonu (Mini harita sonu)
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(barMargin + barWidth - 4, 6, 4, 14);
+
+            // 3 Kulvari Ciz
+            players.forEach((p, idx) => {
+                const topY = idx * laneHeight;
+                const groundY = topY + laneHeight - 22;
+
+                // Kulvar arka plan tonu
+                ctx.fillStyle = p.laneBg;
+                ctx.fillRect(0, topY, w, laneHeight);
+
+                // Kulvar ayirici cizgi
+                if (idx > 0) {
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.moveTo(0, topY);
+                    ctx.lineTo(w, topY);
+                    ctx.stroke();
+                }
+
+                // Zemin cizgisi
+                ctx.strokeStyle = p.color;
+                ctx.shadowColor = p.glow;
+                ctx.shadowBlur = 8;
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(0, groundY);
+                ctx.lineTo(w, groundY);
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                // Zeminde kayan hiz cizgileri
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+                ctx.lineWidth = 2;
+                const dashOffset = -(p.dist % 80);
+                for (let gx = dashOffset; gx < w; gx += 80) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, groundY + 8);
+                    ctx.lineTo(gx + 32, groundY + 8);
+                    ctx.stroke();
+                }
+
+                // Kulvar Etiketi (Sol Ust)
+                ctx.fillStyle = p.color;
+                ctx.font = 'bold 13px Fredoka, sans-serif';
+                ctx.fillText(`${p.name} [${p.keyHint}]`, 14, topY + 34);
+
+                // Bitis Cizgisi (Ekrana yaklasinca gorunur)
+                const finishScreenX = playerScreenX + (TRACK_LENGTH - p.dist);
+                if (finishScreenX < w + 60 && finishScreenX > -60) {
+                    const checkerSize = 10;
+                    for (let cy = topY + 22; cy < groundY; cy += checkerSize) {
+                        for (let cx = 0; cx < 20; cx += checkerSize) {
+                            const isWhite = ((Math.floor(cy / checkerSize) + Math.floor(cx / checkerSize)) % 2 === 0);
+                            ctx.fillStyle = isWhite ? '#ffffff' : '#0f172a';
+                            ctx.fillRect(finishScreenX + cx, cy, checkerSize, checkerSize);
+                        }
+                    }
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.font = 'bold 12px Fredoka, sans-serif';
+                    ctx.fillText('BITIS', finishScreenX - 6, topY + 18);
+                }
+
+                // Engelleri Ciz
+                sharedObstacles.forEach((obs) => {
+                    const obsScreenX = playerScreenX + (obs.x - p.dist);
+                    if (obsScreenX < -60 || obsScreenX > w + 60) return;
+
+                    ctx.save();
+                    ctx.fillStyle = '#f59e0b';
+                    ctx.shadowColor = 'rgba(245, 158, 11, 0.6)';
+                    ctx.shadowBlur = 10;
+
+                    if (obs.type === 'double') {
+                        // Cift dikenli engel
+                        drawSpike(obsScreenX, groundY, obs.w / 2, obs.h);
+                        drawSpike(obsScreenX + obs.w / 2, groundY, obs.w / 2, obs.h);
+                    } else {
+                        drawSpike(obsScreenX, groundY, obs.w, obs.h);
+                    }
+                    ctx.restore();
+                });
+
+                // Oyuncu Karakterini Ciz (Neon Kup Yarisci)
+                const pSize = 28;
+                const drawX = playerScreenX + pSize / 2;
+                const drawY = groundY + p.y - pSize / 2;
+
+                ctx.save();
+                ctx.translate(drawX, drawY);
+                ctx.rotate(p.rotation);
+
+                // Carpma aninda yanip sonme
+                if (p.stunTimer > 0 && Math.floor(p.stunTimer * 20) % 2 === 0) {
+                    ctx.globalAlpha = 0.45;
+                }
+
+                // Turbo alevi
+                if (p.boostTimer > 0) {
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath();
+                    ctx.moveTo(-pSize / 2, -8);
+                    ctx.lineTo(-pSize / 2 - 18 - Math.random() * 10, 0);
+                    ctx.lineTo(-pSize / 2, 8);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // Ana govde
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.glow;
+                ctx.shadowBlur = p.boostTimer > 0 ? 20 : 12;
+                ctx.beginPath();
+                ctx.roundRect(-pSize / 2, -pSize / 2, pSize, pSize, 7);
+                ctx.fill();
+
+                // Sevimli yarisci gozleri
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath();
+                ctx.arc(5, -4, 3.5, 0, Math.PI * 2);
+                ctx.arc(5, 5, 3.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath();
+                ctx.arc(6, -5, 1.3, 0, Math.PI * 2);
+                ctx.arc(6, 4, 1.3, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+
+                // Ust Mini Ilerleme Cubugundaki Oyuncu Noktasi
+                const progress = Math.min(1, Math.max(0, p.dist / TRACK_LENGTH));
+                const dotX = barMargin + progress * (barWidth - 8);
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(dotX, 13, 6, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            });
+
+            // Parcaciklari Ciz
+            particles.forEach(pt => {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, pt.life);
+                ctx.fillStyle = pt.color;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            });
+
+            // Geri Sayim Yazisi (3, 2, 1, BASLA!)
+            if (gameState === 'COUNTDOWN') {
+                const countNum = Math.ceil(countdownTimer / 0.8);
+                const text = countNum > 0 ? countNum.toString() : 'BASLA!';
+                ctx.save();
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowColor = 'rgba(34, 211, 238, 0.8)';
+                ctx.shadowBlur = 24;
+                ctx.font = 'bold 76px Fredoka, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(text, w / 2, h / 2);
+                ctx.restore();
+            }
+        }
+
+        function drawSpike(x, groundY, width, height) {
+            ctx.beginPath();
+            ctx.moveTo(x, groundY);
+            ctx.lineTo(x + width / 2, groundY - height);
+            ctx.lineTo(x + width, groundY);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Ana Oyun Dongusu
+        function gameLoop(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+            lastTime = timestamp;
+
+            update(dt);
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Ekran Boyutlandirma
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = container.clientHeight;
+            draw();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+
+        // PC Klavye Kontrolleri
+        // 1. Oyuncu: Q
+        // 2. Oyuncu: Space (Bosluk)
+        // 3. Oyuncu: P, Enter veya Sag Ok
+        window.addEventListener('keydown', (e) => {
+            if (e.repeat) return;
+
+            const key = e.key.toLowerCase();
+            if (key === 'q') {
+                e.preventDefault();
+                pressVisualButton(0, true);
+                triggerPlayerAction(0);
+            } else if (e.code === 'Space' || key === ' ') {
+                e.preventDefault();
+                if (gameState === 'MENU' || gameState === 'GAMEOVER') {
+                    startNewRound();
+                } else {
+                    pressVisualButton(1, true);
+                    triggerPlayerAction(1);
+                }
+            } else if (key === 'p' || key === 'enter' || e.key === 'ArrowRight') {
+                e.preventDefault();
+                pressVisualButton(2, true);
+                triggerPlayerAction(2);
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const key = e.key.toLowerCase();
+            if (key === 'q') pressVisualButton(0, false);
+            if (e.code === 'Space' || key === ' ') pressVisualButton(1, false);
+            if (key === 'p' || key === 'enter' || e.key === 'ArrowRight') pressVisualButton(2, false);
+        });
+
+        function pressVisualButton(idx, active) {
+            const btn = document.getElementById(`btn-p${idx}`);
+            if (!btn) return;
+            if (active) btn.classList.add('pressed');
+            else btn.classList.remove('pressed');
+        }
+
+        // Mobil Multi-Touch (Coklu Dokunma) ve Mouse Kontrolleri
+        // Ayni anda 3 oyuncu birden kendi butonuna dokunabilir!
+        [0, 1, 2].forEach((idx) => {
+            const btn = document.getElementById(`btn-p${idx}`);
+
+            btn.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                pressVisualButton(idx, true);
+                triggerPlayerAction(idx);
+            }, { passive: false });
+
+            btn.addEventListener('touchend', (e) => {
+                e.preventDefault();
+                pressVisualButton(idx, false);
+            }, { passive: false });
+
+            btn.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                pressVisualButton(idx, true);
+                triggerPlayerAction(idx);
+            });
+
+            btn.addEventListener('mouseup', () => pressVisualButton(idx, false));
+            btn.addEventListener('mouseleave', () => pressVisualButton(idx, false));
+        });
+
+        // Arayuz Butonlari
+        startBtn.addEventListener('click', startNewRound);
+        restartTopBtn.addEventListener('click', startNewRound);
+
+        soundToggleBtn.addEventListener('click', () => {
+            sfx.enabled = !sfx.enabled;
+            soundToggleBtn.textContent = sfx.enabled ? 'SES: ON' : 'SES: OFF';
+        });
+
+        // Baslangic Kurulumu
+        window.onload = function () {
+            initStars();
+            resizeCanvas();
+            resetRace();
+            requestAnimationFrame(gameLoop);
+        };
+    </script>
+</body>
+</html>
