@@ -34,6 +34,24 @@
         body.mode-tv .tv-badge {
             display: inline-flex !important;
         }
+
+        /* TV modunda secim kartlari hep orta boyutta kalsin */
+        body.mode-tv #barbie-items-grid > button {
+            min-height: 108px;
+            max-height: 124px;
+            font-size: 0.9rem;
+        }
+
+        body.mode-tv #cards-grid > button {
+            height: 6.25rem;
+            font-size: 1.25rem;
+        }
+
+        body.mode-tv #xox-grid > button {
+            min-height: 96px;
+            max-height: 118px;
+            font-size: 2.5rem;
+        }
     </style>
 </head>
 <body class="flex flex-col">
@@ -1730,20 +1748,29 @@
             const empty = board.map((val, i) => val === null ? i : -1).filter(i => i !== -1);
             if (empty.length === 0) return -1;
 
-            // 1. Robot kazanabiliyorsa kazansin
+            // 1. Robotun hemen kazanabilecegi hamle varsa %65 ihtimalle oynar (arada kacirabilir, arada kazanir)
             for (const idx of empty) {
                 const copy = [...board];
                 copy[idx] = 'O';
-                if (checkXoxWinner(copy)?.winner === 'O') return idx;
+                if (checkXoxWinner(copy)?.winner === 'O' && Math.random() < 0.65) {
+                    return idx;
+                }
             }
-            // 2. Oyuncu kazanmak uzereyse engellesin
+
+            // 2. Oyuncunun kazanma hamlesini %45 ihtimalle engeller (cok zor olmadan arada kazanmasini saglar)
             for (const idx of empty) {
                 const copy = [...board];
                 copy[idx] = 'X';
-                if (checkXoxWinner(copy)?.winner === 'X') return idx;
+                if (checkXoxWinner(copy)?.winner === 'X' && Math.random() < 0.45) {
+                    return idx;
+                }
             }
-            // 3. Merkez veya rastgele bos kare
-            if (board[4] === null) return 4;
+
+            // 3. Orta kare bos ise %35 ihtimalle alir, degilse rastgele hamle yapar
+            if (board[4] === null && Math.random() < 0.35) {
+                return 4;
+            }
+
             return empty[Math.floor(Math.random() * empty.length)];
         }
 
@@ -1836,11 +1863,14 @@
 
             if (afterPlayer?.winner === 'draw') {
                 xoxLock = true;
+                const currentP = xoxActivePlayer;
+                const nextP = (currentP + 1) % 3;
                 sfx.hit();
-                statusEl.textContent = `Berabere! Ayni tahta ${xoxActivePlayer + 1}. oyuncu icin yenileniyor...`;
+                statusEl.textContent = `Berabere! Sira ${nextP + 1}. oyuncuya geciyor...`;
                 setTimeout(() => {
                     if (currentGame === 'xox' && !xoxMatchOver) {
-                        resetXoxMiniRound(xoxActivePlayer);
+                        resetXoxMiniRound(nextP);
+                        statusEl.textContent = `${nextP + 1}. Oyuncu (X) robota karsi oynuyor!`;
                     }
                 }, 800);
                 return;
@@ -1859,20 +1889,25 @@
                 renderXoxBoard();
 
                 const afterBot = checkXoxWinner(xoxBoard);
+                const currentP = xoxActivePlayer;
+                const nextP = (currentP + 1) % 3;
+
                 if (afterBot?.winner === 'O') {
                     sfx.hit();
-                    statusEl.textContent = `Robot kazandi! ${xoxActivePlayer + 1}. oyuncu tekrar deniyor...`;
+                    statusEl.textContent = `Robot kazandi! Sira ${nextP + 1}. oyuncuya geciyor...`;
                     setTimeout(() => {
                         if (currentGame === 'xox' && !xoxMatchOver) {
-                            resetXoxMiniRound(xoxActivePlayer);
+                            resetXoxMiniRound(nextP);
+                            statusEl.textContent = `${nextP + 1}. Oyuncu (X) robota karsi oynuyor!`;
                         }
                     }, 900);
                 } else if (afterBot?.winner === 'draw') {
                     sfx.hit();
-                    statusEl.textContent = 'Berabere! Tahta yenileniyor...';
+                    statusEl.textContent = `Berabere! Sira ${nextP + 1}. oyuncuya geciyor...`;
                     setTimeout(() => {
                         if (currentGame === 'xox' && !xoxMatchOver) {
-                            resetXoxMiniRound(xoxActivePlayer);
+                            resetXoxMiniRound(nextP);
+                            statusEl.textContent = `${nextP + 1}. Oyuncu (X) robota karsi oynuyor!`;
                         }
                     }, 800);
                 } else {
