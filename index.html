@@ -633,6 +633,115 @@
             body.mode-tv #journey-subtitle { font-size: clamp(21px, 1.1vw, 36px) !important; }
             body.mode-tv .journey-scene-btn { font-size: clamp(24px, 1.3vw, 38px) !important; }
         }
+
+
+        /* ===== 7. OYUN: NEON FIGHT + HALTER SALONU ===== */
+        #fight-stage {
+            position:fixed !important; inset:0 !important; width:100vw !important; height:100vh !important;
+            height:100dvh !important; min-width:100vw !important; min-height:100vh !important;
+            z-index:2147482000 !important; overflow:hidden !important; background:#050816;
+            color:#fff; isolation:isolate; display:block;
+        }
+        #fight-canvas, #fight-fallback-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; outline:none; }
+        #fight-fallback-canvas { display:none; }
+        .fight-scrim { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(2,6,23,.62),transparent 30%,transparent 60%,rgba(2,6,23,.68)); }
+        .fight-glass { background:linear-gradient(135deg,rgba(4,10,28,.91),rgba(15,23,42,.78)); border:1px solid rgba(148,163,184,.32); box-shadow:0 14px 46px rgba(0,0,0,.38); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+        .fight-head { position:absolute; z-index:15; top:clamp(9px,1.5vh,24px); left:clamp(10px,1.5vw,28px); right:clamp(10px,1.5vw,28px); display:flex; align-items:center; justify-content:space-between; gap:12px; pointer-events:none; }
+        .fight-head > * { pointer-events:auto; }
+        .fight-brand { font-size:clamp(17px,1.5vw,30px); font-weight:1000; letter-spacing:.08em; color:#e0f2fe; text-shadow:0 0 24px rgba(34,211,238,.6); }
+        .fight-stat-chip { background:rgba(2,6,23,.78); border:1px solid rgba(148,163,184,.3); border-radius:14px; padding:9px 13px; font-size:clamp(11px,.78vw,16px); font-weight:900; white-space:nowrap; }
+        .fight-menu-btn,.fight-tab,.fight-action-btn,.fight-main-btn,.fight-station-btn { border:1px solid rgba(148,163,184,.35); border-radius:14px; font-weight:950; transition:transform .12s ease,filter .12s ease,background .12s ease; }
+        .fight-menu-btn:active,.fight-tab:active,.fight-action-btn:active,.fight-main-btn:active,.fight-station-btn:active { transform:scale(.97); }
+        .fight-menu-btn { padding:10px 16px; background:rgba(15,23,42,.9); color:#e2e8f0; font-size:clamp(12px,.85vw,17px); }
+        .fight-tabs { position:absolute; z-index:15; top:clamp(65px,9vh,112px); left:50%; transform:translateX(-50%); display:flex; gap:8px; padding:7px; border-radius:18px; }
+        .fight-tab { padding:11px clamp(16px,1.4vw,28px); color:#cbd5e1; background:rgba(15,23,42,.85); font-size:clamp(12px,.9vw,18px); white-space:nowrap; }
+        .fight-tab.active { background:linear-gradient(110deg,#06b6d4,#7c3aed); border-color:#67e8f9; color:#fff; box-shadow:0 0 26px rgba(6,182,212,.28); }
+        .fight-panel { position:absolute; z-index:12; pointer-events:none; }
+        .fight-panel > * { pointer-events:auto; }
+        #fight-arena-ui { left:clamp(10px,2vw,34px); top:clamp(126px,18vh,190px); width:min(370px,31vw); }
+        .fight-info-card { border-radius:21px; padding:clamp(13px,1.2vw,22px); }
+        .fight-kicker { color:#67e8f9; font-size:clamp(10px,.7vw,14px); font-weight:1000; letter-spacing:.16em; }
+        .fight-opponent-name { font-size:clamp(21px,1.7vw,34px); font-weight:1000; line-height:1.08; margin-top:6px; }
+        .fight-power-row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; }
+        .fight-power { font-size:clamp(19px,1.4vw,27px); font-weight:1000; color:#fbbf24; }
+        .fight-main-btn { width:100%; padding:13px 16px; color:#06111f; background:linear-gradient(100deg,#facc15,#fb923c); font-size:clamp(12px,.9vw,18px); box-shadow:0 8px 25px rgba(245,158,11,.18); }
+        .fight-main-btn.secondary { color:#fff; background:linear-gradient(100deg,#0891b2,#6366f1); }
+        .fight-main-btn:disabled { filter:grayscale(.8); opacity:.6; cursor:not-allowed; }
+        .fight-small-line { font-size:clamp(10px,.72vw,14px); color:#cbd5e1; font-weight:750; }
+        #fight-battle-hud { position:absolute; z-index:14; top:clamp(130px,18vh,185px); right:clamp(12px,2vw,34px); width:min(410px,35vw); padding:15px; border-radius:20px; }
+        .fight-health-row { display:grid; grid-template-columns:1fr auto; gap:8px; align-items:center; margin:8px 0 3px; font-size:clamp(11px,.8vw,16px); font-weight:950; }
+        .fight-health-track { height:13px; width:100%; border-radius:999px; overflow:hidden; background:rgba(15,23,42,.95); border:1px solid rgba(148,163,184,.28); }
+        .fight-health-fill { height:100%; width:100%; border-radius:999px; transition:width .2s ease; background:linear-gradient(90deg,#22c55e,#a3e635); }
+        .fight-health-fill.enemy { background:linear-gradient(90deg,#f97316,#f43f5e); }
+        .fight-stamina-track { height:7px; border-radius:999px; overflow:hidden; background:rgba(15,23,42,.9); margin-top:7px; }
+        #fight-stamina-fill { height:100%; width:100%; background:linear-gradient(90deg,#06b6d4,#818cf8); transition:width .15s; }
+        #fight-controls { position:absolute; z-index:16; right:clamp(12px,2vw,34px); bottom:clamp(14px,2vh,34px); display:grid; grid-template-columns:repeat(2,minmax(118px,1fr)); gap:9px; width:min(360px,31vw); }
+        .fight-action-btn { min-height:clamp(52px,6vh,76px); padding:11px 13px; font-size:clamp(12px,.95vw,18px); color:white; background:rgba(15,23,42,.92); box-shadow:0 7px 22px rgba(0,0,0,.25); }
+        .fight-action-btn.jab { border-color:rgba(34,211,238,.55); color:#a5f3fc; }
+        .fight-action-btn.heavy { border-color:rgba(251,191,36,.55); color:#fde68a; }
+        .fight-action-btn.block { border-color:rgba(96,165,250,.55); color:#bfdbfe; }
+        .fight-action-btn.dodge { border-color:rgba(192,132,252,.55); color:#e9d5ff; }
+        #fight-feedback { position:absolute; z-index:16; left:50%; bottom:clamp(15px,2.2vh,36px); transform:translateX(-50%); width:min(520px,38vw); min-height:48px; display:flex; align-items:center; justify-content:center; text-align:center; border-radius:16px; padding:10px 14px; font-size:clamp(11px,.82vw,16px); font-weight:850; }
+        #fight-result { position:absolute; z-index:22; left:50%; top:50%; transform:translate(-50%,-50%); width:min(420px,84vw); padding:22px; border-radius:24px; text-align:center; }
+        #fight-gym-ui { left:clamp(10px,1.8vw,32px); right:clamp(10px,1.8vw,32px); bottom:clamp(14px,2vh,32px); }
+        .fight-gym-card { border-radius:22px; padding:clamp(12px,1.15vw,20px); }
+        #fight-station-list { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }
+        .fight-station-btn { min-width:0; min-height:clamp(60px,7vh,90px); padding:9px 7px; text-align:center; background:rgba(15,23,42,.93); color:#e2e8f0; font-size:clamp(10px,.8vw,15px); line-height:1.15; }
+        .fight-station-btn.active { background:linear-gradient(130deg,rgba(8,145,178,.55),rgba(99,102,241,.45)); border-color:#67e8f9; box-shadow:0 0 20px rgba(6,182,212,.18); }
+        .fight-station-btn.locked { opacity:.72; border-style:dashed; }
+        #fight-gym-detail { display:flex; align-items:center; justify-content:space-between; gap:14px; margin-top:12px; }
+        #fight-gym-detail-text { min-width:0; }
+        #fight-gym-detail-title { font-weight:1000; font-size:clamp(16px,1.2vw,24px); }
+        #fight-gym-detail-desc { margin-top:4px; font-size:clamp(10px,.75vw,14px); color:#cbd5e1; font-weight:700; }
+        #fight-train-btn { width:auto; min-width:220px; }
+        #fight-mobile-controls { display:none; }
+        #fight-hint { position:absolute; left:50%; top:clamp(118px,15vh,160px); transform:translateX(-50%); z-index:10; border-radius:12px; padding:8px 13px; background:rgba(2,6,23,.58); border:1px solid rgba(148,163,184,.22); font-size:clamp(10px,.72vw,14px); color:#e2e8f0; font-weight:800; white-space:nowrap; }
+        body.mode-tv #fight-stage { font-size:1.18rem; }
+        body.mode-tv .fight-head { top:2vh; left:2vw; right:2vw; }
+        body.mode-tv .fight-tabs { top:10vh; }
+        body.mode-tv #fight-arena-ui { top:20vh; left:2vw; width:min(660px,29vw); }
+        body.mode-tv #fight-battle-hud { top:20vh; right:2vw; width:min(680px,31vw); padding:26px; }
+        body.mode-tv #fight-controls { right:2vw; bottom:3vh; width:min(620px,32vw); gap:16px; }
+        body.mode-tv .fight-action-btn { min-height:92px; font-size:clamp(20px,1.4vw,32px); }
+        body.mode-tv #fight-feedback { bottom:3vh; width:min(760px,38vw); font-size:clamp(18px,1.15vw,27px); }
+        body.mode-tv #fight-gym-ui { left:2vw; right:2vw; bottom:3vh; }
+        body.mode-tv .fight-station-btn { min-height:112px; font-size:clamp(18px,1.1vw,27px); }
+        body.mode-tv #fight-train-btn { min-width:360px; min-height:82px; font-size:24px; }
+        body.mode-tv .fight-stat-chip, body.mode-tv .fight-menu-btn { font-size:clamp(17px,1vw,24px); padding:14px 20px; }
+        @media (max-width:760px) {
+            .fight-head { top:8px; left:8px; right:8px; flex-wrap:wrap; }
+            .fight-brand { font-size:16px; }
+            .fight-stat-chip { padding:7px 9px; font-size:10px; }
+            .fight-menu-btn { padding:8px 10px; font-size:11px; }
+            .fight-tabs { top:90px; width:max-content; max-width:calc(100vw - 14px); }
+            .fight-tab { padding:9px 14px; font-size:11px; }
+            #fight-arena-ui { top:145px; left:8px; width:min(245px,58vw); }
+            .fight-info-card { padding:11px; }
+            .fight-opponent-name { font-size:20px; }
+            #fight-battle-hud { top:145px; right:8px; width:min(225px,42vw); padding:10px; }
+            .fight-health-track { height:9px; }
+            #fight-controls { display:grid; left:8px; right:8px; bottom:10px; width:auto; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; }
+            .fight-action-btn { min-height:56px; padding:7px 4px; border-radius:12px; font-size:11px; }
+            #fight-feedback { bottom:78px; width:calc(100vw - 20px); min-height:38px; padding:7px 10px; font-size:10px; }
+            #fight-gym-ui { left:8px; right:8px; bottom:8px; }
+            .fight-gym-card { padding:9px; }
+            #fight-station-list { display:flex; gap:6px; overflow-x:auto; overscroll-behavior-x:contain; padding-bottom:5px; scrollbar-width:thin; }
+            .fight-station-btn { flex:0 0 100px; padding:7px 5px; min-height:64px; font-size:10px; border-radius:10px; }
+            #fight-gym-detail { align-items:stretch; flex-direction:column; gap:7px; margin-top:8px; }
+            #fight-gym-detail-title { font-size:14px; }
+            #fight-gym-detail-desc { font-size:10px; }
+            #fight-train-btn { min-width:0; width:100%; padding:10px; min-height:44px; }
+            #fight-hint { display:none; }
+            body.mode-mobile #fight-mobile-controls { display:none; }
+        }
+        @media (max-height:560px) {
+            #fight-arena-ui { top:112px; }
+            #fight-battle-hud { top:112px; }
+            #fight-controls { bottom:7px; }
+            #fight-feedback { bottom:7px; }
+            #fight-gym-ui { bottom:6px; }
+        }
+
     </style>
 </head>
 <body class="flex flex-col">
@@ -837,6 +946,87 @@
             </div>
         </section>
 
+
+
+        <!-- 7. OYUN: TEK KİŞİLİK NEON FIGHT + HALTER SALONU -->
+        <section id="fight-stage" class="hidden" aria-label="Neon Fight tek kişilik oyun modu">
+            <canvas id="fight-canvas" aria-label="3D dövüş arenası ve halter salonu"></canvas>
+            <canvas id="fight-fallback-canvas" aria-label="Dövüş oyunu grafik yedeği"></canvas>
+            <div class="fight-scrim"></div>
+            <div class="fight-head">
+                <div class="fight-brand">NEON <span style="color:#fbbf24">FIGHT</span></div>
+                <div class="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+                    <div class="fight-stat-chip"><span style="color:#fbbf24">●</span> <span id="fight-coins">0</span> COIN</div>
+                    <div class="fight-stat-chip"><span style="color:#67e8f9">GÜÇ</span> <span id="fight-strength">10</span></div>
+                    <button id="fight-menu-btn" type="button" class="fight-menu-btn">☰ OYUNLAR</button>
+                </div>
+            </div>
+            <div class="fight-tabs fight-glass">
+                <button id="fight-tab-arena" type="button" class="fight-tab active">🥊 DÖVÜŞ ARENASI</button>
+                <button id="fight-tab-gym" type="button" class="fight-tab">🏋️ HALTER SALONU</button>
+            </div>
+
+            <div id="fight-arena-ui" class="fight-panel">
+                <div class="fight-glass fight-info-card">
+                    <div class="fight-kicker">TEK KİŞİLİK KARİYER</div>
+                    <div class="text-xs font-black text-slate-400 mt-2">RASTGELE RAKİP</div>
+                    <div id="fight-opponent-name" class="fight-opponent-name">Rakip aranıyor...</div>
+                    <div class="fight-power-row">
+                        <div><div class="fight-small-line">RAKİP GÜCÜ</div><div id="fight-opponent-power" class="fight-power">—</div></div>
+                        <div class="text-right"><div class="fight-small-line">SENİN GÜCÜN</div><div id="fight-player-power" class="text-xl font-black text-cyan-300">10</div></div>
+                    </div>
+                    <div id="fight-opponent-style" class="fight-small-line mt-2">İlk rakibini bul ve arenaya çık.</div>
+                    <button id="fight-find-opponent" type="button" class="fight-main-btn secondary mt-4">🎲 YENİ RAKİP BUL</button>
+                    <button id="fight-start-match" type="button" class="fight-main-btn mt-2">ARENA MAÇINA BAŞLA</button>
+                    <div class="fight-small-line mt-3 text-center">Kazandıkça coin kazan, salonların kilidini aç ve güçlen!</div>
+                </div>
+            </div>
+
+            <div id="fight-battle-hud" class="fight-glass hidden">
+                <div class="text-xs font-black tracking-widest text-center text-cyan-200">MAÇ DEVAM EDİYOR</div>
+                <div class="fight-health-row"><span>🟦 SEN</span><span id="fight-player-hp-label">100 / 100</span></div>
+                <div class="fight-health-track"><div id="fight-player-hp-fill" class="fight-health-fill"></div></div>
+                <div class="fight-health-row"><span>🟥 <span id="fight-enemy-hp-name">RAKİP</span></span><span id="fight-enemy-hp-label">100 / 100</span></div>
+                <div class="fight-health-track"><div id="fight-enemy-hp-fill" class="fight-health-fill enemy"></div></div>
+                <div class="fight-stamina-track"><div id="fight-stamina-fill"></div></div>
+                <div class="fight-small-line text-right mt-1">ENERJİ</div>
+            </div>
+
+            <div id="fight-controls" class="hidden">
+                <button type="button" class="fight-action-btn jab" data-fight-action="jab">👊 HIZLI<br>1 / J</button>
+                <button type="button" class="fight-action-btn heavy" data-fight-action="heavy">⚡ GÜÇLÜ<br>2 / K</button>
+                <button type="button" class="fight-action-btn block" data-fight-action="block">🛡️ BLOK<br>3 / L</button>
+                <button type="button" class="fight-action-btn dodge" data-fight-action="dodge">💨 KAÇIN<br>4 / SHIFT</button>
+            </div>
+
+            <div id="fight-feedback" class="fight-glass">Rakibini seç, sonra maç başlat!</div>
+            <div id="fight-result" class="fight-glass hidden">
+                <div id="fight-result-icon" class="text-4xl mb-2">🏆</div>
+                <div id="fight-result-title" class="text-2xl font-black text-amber-300">ZAFER!</div>
+                <div id="fight-result-desc" class="text-sm text-slate-200 font-bold mt-2">Coin kazandın.</div>
+                <button id="fight-result-next" type="button" class="fight-main-btn mt-4">YENİ RAKİP BUL</button>
+            </div>
+
+            <div id="fight-gym-ui" class="fight-panel hidden">
+                <div class="fight-glass fight-gym-card">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <div><div class="fight-kicker">GÜÇ GELİŞTİRME MERKEZİ</div><div class="text-xs sm:text-sm font-black text-white mt-1">Beş salondan birini seç. Kilitli salonları coin ile aç.</div></div>
+                        <div class="text-right text-xs font-black text-cyan-200">GÜÇ: <span id="fight-gym-strength">10</span></div>
+                    </div>
+                    <div id="fight-station-list"></div>
+                    <div id="fight-gym-detail">
+                        <div id="fight-gym-detail-text">
+                            <div id="fight-gym-detail-title">1. Başlangıç Salonu</div>
+                            <div id="fight-gym-detail-desc">İlk salon açık. Antrenman yaparak gücünü artır.</div>
+                        </div>
+                        <button id="fight-train-btn" type="button" class="fight-main-btn">🏋️ ANTRENMAN YAP</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="fight-hint">PC: J hızlı · K güçlü · L blok · SHIFT kaçın | TV: 1-4 | Menü: ESC</div>
+        </section>
+
         <!-- BAŞLANGIÇ EKRANI -->
         <div id="start-overlay" class="absolute inset-0 bg-slate-950 flex items-center justify-center p-3 pb-20 z-30 screen-fade">
             <div class="max-w-lg w-full bg-slate-900 border-2 border-slate-700 rounded-3xl p-5 sm:p-6 text-center shadow-2xl">
@@ -844,25 +1034,26 @@
                 <p class="text-slate-300 text-xs sm:text-sm mb-3">Oyunu ve cihaz kontrol modunu seçin!</p>
                 <div class="mb-3">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">1. OYUN SEÇ</p>
-                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-1">
+                    <div class="grid grid-cols-3 sm:grid-cols-7 gap-1">
                         <button id="game-pick-rush" type="button" data-focus-idx="0" class="menu-focus-item py-2 px-1 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-200 font-extrabold text-[10px] sm:text-[11px] transition">RUSH</button>
                         <button id="game-pick-barbie" type="button" data-focus-idx="1" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition">BARBIE</button>
                         <button id="game-pick-cards" type="button" data-focus-idx="2" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition">KART</button>
                         <button id="game-pick-xox" type="button" data-focus-idx="3" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-[10px] sm:text-[11px] transition">XOX</button>
                         <button id="game-pick-feed" type="button" data-focus-idx="4" class="menu-focus-item py-2 px-1 rounded-2xl bg-gradient-to-r from-pink-500/30 to-cyan-500/30 border-2 border-pink-400 text-pink-200 font-extrabold text-[10px] sm:text-[11px] transition">FEED</button>
                         <button id="game-pick-journey" type="button" data-focus-idx="5" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-cyan-200 font-extrabold text-[10px] sm:text-[11px] transition">360° 3D</button>
+                        <button id="game-pick-fight" type="button" data-focus-idx="6" class="menu-focus-item py-2 px-1 rounded-2xl bg-slate-800 border-2 border-slate-700 text-amber-200 font-extrabold text-[10px] sm:text-[11px] transition">FIGHT</button>
                     </div>
                 </div>
                 <div class="mb-3">
                     <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1.5">2. CİHAZ MODU SEÇ</p>
                     <div class="grid grid-cols-3 gap-2">
-                        <button id="mode-btn-pc" type="button" data-focus-idx="6" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition">PC MODU</button>
-                        <button id="mode-btn-tv" type="button" data-focus-idx="7" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">TV MODU</button>
-                        <button id="mode-btn-mobile" type="button" data-focus-idx="8" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">MOBİL MODU</button>
+                        <button id="mode-btn-pc" type="button" data-focus-idx="7" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-cyan-500/20 border-2 border-cyan-400 text-cyan-300 font-extrabold text-xs sm:text-sm transition">PC MODU</button>
+                        <button id="mode-btn-tv" type="button" data-focus-idx="8" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">TV MODU</button>
+                        <button id="mode-btn-mobile" type="button" data-focus-idx="9" class="menu-focus-item py-2.5 px-2 rounded-2xl bg-slate-800 border-2 border-slate-700 text-slate-300 font-extrabold text-xs sm:text-sm transition">MOBİL MODU</button>
                     </div>
                 </div>
                 <div id="mode-info-box" class="bg-slate-950 rounded-2xl p-3 mb-4 border border-slate-800 text-left space-y-1.5 min-h-[80px]"></div>
-                <button id="start-btn" type="button" data-focus-idx="9" class="menu-focus-item w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-emerald-500 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">OYNA (TV: OK / 0)</button>
+                <button id="start-btn" type="button" data-focus-idx="10" class="menu-focus-item w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-pink-500 to-emerald-500 text-slate-950 font-black text-base sm:text-lg shadow-lg active:scale-95 transition">OYNA (TV: OK / 0)</button>
             </div>
         </div>
 
@@ -888,6 +1079,7 @@
             <button id="switch-xox-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 font-black text-xs transition">XOX</button>
             <button id="switch-feed-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-pink-300 font-black text-xs transition">FEED</button>
             <button id="switch-journey-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 font-black text-xs transition">360°</button>
+            <button id="switch-fight-btn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-200 font-black text-xs transition">FIGHT</button>
         </div>
 
     </main>
@@ -955,6 +1147,7 @@
         const xoxStage = document.getElementById('xox-stage');
         const feedStage = document.getElementById('feed-stage');
         const journeyStage = document.getElementById('journey-stage');
+        const fightStage = document.getElementById('fight-stage');
 
         const switchRushBtn = document.getElementById('switch-rush-btn');
         const switchBarbieBtn = document.getElementById('switch-barbie-btn');
@@ -962,6 +1155,7 @@
         const switchXoxBtn = document.getElementById('switch-xox-btn');
         const switchFeedBtn = document.getElementById('switch-feed-btn');
         const switchJourneyBtn = document.getElementById('switch-journey-btn');
+        const switchFightBtn = document.getElementById('switch-fight-btn');
 
         const gamePickRush = document.getElementById('game-pick-rush');
         const gamePickBarbie = document.getElementById('game-pick-barbie');
@@ -969,6 +1163,7 @@
         const gamePickXox = document.getElementById('game-pick-xox');
         const gamePickFeed = document.getElementById('game-pick-feed');
         const gamePickJourney = document.getElementById('game-pick-journey');
+        const gamePickFight = document.getElementById('game-pick-fight');
 
         const startBtn = document.getElementById('start-btn');
         const restartBtn = document.getElementById('restart-btn');
@@ -987,7 +1182,7 @@
 
         let currentGame = 'rush';
         let controlMode = 'pc';
-        let menuFocusIndex = 9;
+        let menuFocusIndex = 10;
         let gameState = 'menu';
         let soundEnabled = true;
         let audioCtx = null;
@@ -1063,12 +1258,14 @@
             switchXoxBtn.className = base + ' text-purple-300';
             switchFeedBtn.className = base + ' text-pink-300';
             switchJourneyBtn.className = base + ' text-cyan-200';
+            switchFightBtn.className = base + ' text-amber-200';
             gamePickRush.className = menuBase;
             gamePickBarbie.className = menuBase;
             gamePickCards.className = menuBase;
             gamePickXox.className = menuBase;
             gamePickFeed.className = menuBase;
             gamePickJourney.className = menuBase;
+            gamePickFight.className = menuBase;
 
             if (currentGame === 'rush') {
                 switchRushBtn.className = 'px-2.5 py-1.5 rounded-xl bg-cyan-500 text-slate-950 font-black text-xs transition';
@@ -1085,9 +1282,12 @@
             } else if (currentGame === 'feed') {
                 switchFeedBtn.className = 'px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-pink-500 to-cyan-500 text-slate-950 font-black text-xs transition';
                 gamePickFeed.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-gradient-to-r from-pink-500/30 to-cyan-500/30 border-2 border-pink-400 text-pink-200 font-extrabold text-[10px] sm:text-[11px] transition';
-            } else {
+            } else if (currentGame === 'journey') {
                 switchJourneyBtn.className = 'px-2.5 py-1.5 rounded-xl bg-cyan-400 text-slate-950 font-black text-xs transition';
                 gamePickJourney.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-cyan-500/20 border-2 border-cyan-300 text-cyan-100 font-extrabold text-[10px] sm:text-[11px] transition';
+            } else {
+                switchFightBtn.className = 'px-2.5 py-1.5 rounded-xl bg-amber-400 text-slate-950 font-black text-xs transition';
+                gamePickFight.className = 'menu-focus-item py-2 px-1 rounded-2xl bg-amber-500/20 border-2 border-amber-300 text-amber-100 font-extrabold text-[10px] sm:text-[11px] transition';
             }
             updateMenuInfoBox();
             updateMenuFocus();
@@ -1099,8 +1299,14 @@
             }
         }
 
+        function mountFightForFullscreen() {
+            if (fightStage && fightStage.parentElement !== document.body) document.body.appendChild(fightStage);
+        }
+
         function switchGame(game, autoStart = true) {
+            const previousGame = currentGame;
             currentGame = game;
+            if (previousGame === 'fight' && game !== 'fight') stopFightLoop();
             if (game === 'rush' && !document.hidden && !rafId) {
                 lastTime = performance.now();
                 lastRushRenderTime = 0;
@@ -1120,7 +1326,9 @@
                 xoxStage.classList.add('hidden');
                 feedStage.classList.add('hidden');
                 journeyStage.classList.add('hidden');
+                fightStage.classList.add('hidden');
                 stopJourney();
+                stopFightLoop();
                 mobileControls.style.display = 'none';
 
                 if (currentGame === 'rush') {
@@ -1149,13 +1357,19 @@
                     feedStage.classList.remove('hidden');
                     feedStage.classList.add('screen-fade');
                     initFeed();
-                } else {
+                } else if (currentGame === 'journey') {
                     gameState = 'journey';
                     mountJourneyForFullscreen();
                     journeyStage.classList.remove('hidden');
                     journeyStage.classList.add('screen-fade');
                     initJourney();
                     requestAnimationFrame(()=>resizeJourney());
+                } else if (currentGame === 'fight') {
+                    gameState = 'fight';
+                    mountFightForFullscreen();
+                    fightStage.classList.remove('hidden');
+                    fightStage.classList.add('screen-fade');
+                    startFightGame();
                 }
             }
         }
@@ -1166,12 +1380,14 @@
         switchXoxBtn.addEventListener('click', () => switchGame('xox', true));
         switchFeedBtn.addEventListener('click', () => switchGame('feed', true));
         switchJourneyBtn.addEventListener('click', () => switchGame('journey', true));
+        switchFightBtn.addEventListener('click', () => switchGame('fight', true));
         gamePickRush.addEventListener('click', () => switchGame('rush', false));
         gamePickBarbie.addEventListener('click', () => switchGame('barbie', false));
         gamePickCards.addEventListener('click', () => switchGame('cards', false));
         gamePickXox.addEventListener('click', () => switchGame('xox', false));
         gamePickFeed.addEventListener('click', () => switchGame('feed', false));
         gamePickJourney.addEventListener('click', () => switchGame('journey', false));
+        gamePickFight.addEventListener('click', () => switchGame('fight', false));
 
         function updateMenuFocus() {
             document.querySelectorAll('.menu-focus-item').forEach((el) => {
@@ -1202,7 +1418,10 @@
             } else if (currentGame === 'xox') {
                 modeInfoBox.innerHTML = `<p class="text-xs text-purple-300 font-bold text-center">1. oyuncu robota karşı oynar, kazanırsa +1 puan alıp sıra 2. oyuncuya geçer. İlk 3 puan kazanan şampiyon!</p>`;
             } else if (currentGame === 'feed') {
-                modeInfoBox.innerHTML = `<p class="text-xs text-pink-300 font-bold text-center">📱 TikTok tarzı video akışı: 5-10 dakikalık macera videoları!<br><span class="text-slate-400 text-[11px]">Aşağı/yukarı butonları veya kaydırma ile video değiştir.</span></p>`;
+                modeInfoBox.innerHTML = `<p class="text-xs text-pink-300 font-bold text-center">📱 TikTok tarzı video akışı: macera videoları!<br><span class="text-slate-400 text-[11px]">Aşağı/yukarı butonları veya kaydırma ile video değiştir.</span></p>`;
+            } else if (currentGame === 'fight') {
+                const hint = controlMode === 'pc' ? 'J hızlı hamle · K güçlü hamle · L blok · SHIFT kaçın · ESC menü' : controlMode === 'tv' ? '1 hızlı · 2 güçlü · 3 blok · 4 kaçın · Salon: 1-5 seç / 0 işlem' : 'Ekrandaki büyük dövüş tuşlarını kullan. Salon kartlarına dokunarak istasyon seç.';
+                modeInfoBox.innerHTML = `<p class="text-xs text-amber-200 font-bold text-center">🥊 NEON FIGHT: rastgele rakiplere karşı tek kişilik arena + 5 istasyonlu halter salonu. Kazan, coin biriktir, yeni salonları aç ve gücünü yükselt.<br><span class="text-slate-400 text-[11px]">${hint}</span></p>`;
             } else {
                 const hint = controlMode === 'pc' ? '← → etrafa bak · ↑ ↓ yukarı/aşağı bak · Fareyle sürükle' : controlMode === 'tv' ? '8 = sola bak · 9 = sağa bak · 5 = sıfırla · 0 = etkileşim' : 'Ekranı sürükle veya yön tuşlarına dokun · ETKİLEŞİM butonunu kullan';
                 modeInfoBox.innerHTML = `<p class="text-xs text-cyan-200 font-bold text-center">🎮 360° gerçek 3D keşif: Roller coaster, kapı zili macerası ve dev balinalı okyanus.<br><span class="text-slate-400 text-[11px]">${hint}</span></p>`;
@@ -1250,6 +1469,7 @@
             else if (currentGame === 'barbie') renderBarbieUI();
             else if (currentGame === 'cards') renderCardsBoard();
             else if (currentGame === 'xox') renderXoxBoard();
+            else if (currentGame === 'fight') resizeFightRenderer();
         }
 
         modeBtnPc.addEventListener('click', () => { setControlMode('pc'); sfx.select(); });
@@ -1271,10 +1491,15 @@
             updateMenuFocus();
             if (feedStage) feedStage.classList.add('hidden');
             if (journeyStage) journeyStage.classList.add('hidden');
+            if (fightStage) fightStage.classList.add('hidden');
             stopJourney();
+            stopFightLoop();
             const mainGameContainer = document.getElementById('game-container');
             if (journeyStage && mainGameContainer && journeyStage.parentElement === document.body) {
                 mainGameContainer.appendChild(journeyStage);
+            }
+            if (fightStage && mainGameContainer && fightStage.parentElement === document.body) {
+                mainGameContainer.appendChild(fightStage);
             }
         });
 
@@ -1329,6 +1554,7 @@
 
         window.addEventListener('resize', () => {
             resizeCanvas();
+            if (currentGame === 'fight') resizeFightRenderer();
             if (currentGame === 'cards') renderCardsBoard();
             if (currentGame === 'feed') {
                 const feedContainer = document.getElementById('feed-container');
@@ -2948,13 +3174,45 @@
             const key = e.key;
 
             if (!startOverlay.classList.contains('hidden')) {
-                if (code === 'ArrowLeft' || code === 'ArrowUp') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 9) % 10; updateMenuFocus(); sfx.select(); }
-                else if (code === 'ArrowRight' || code === 'ArrowDown') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 1) % 10; updateMenuFocus(); sfx.select(); }
+                if (code === 'ArrowLeft' || code === 'ArrowUp') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 10) % 11; updateMenuFocus(); sfx.select(); }
+                else if (code === 'ArrowRight' || code === 'ArrowDown') { e.preventDefault(); menuFocusIndex = (menuFocusIndex + 1) % 11; updateMenuFocus(); sfx.select(); }
                 else if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') {
                     e.preventDefault();
                     const focusedEl = document.querySelector(`.menu-focus-item[data-focus-idx="${menuFocusIndex}"]`);
                     if (focusedEl) focusedEl.click();
                 } else if (code === 'Digit0' || code === 'Numpad0' || key === '0') { e.preventDefault(); setControlMode('tv'); switchGame(currentGame, true); }
+                return;
+            }
+
+            // NEON FIGHT klavye / TV kumanda kontrolleri
+            if (currentGame === 'fight' && !fightStage.classList.contains('hidden')) {
+                if (code === 'Escape' || code === 'Backspace') { e.preventDefault(); menuOpenBtn.click(); return; }
+                if (fightViewMode === 'arena' && fightBattleActive) {
+                    if (controlMode === 'tv') {
+                        const tvAction = ({'Digit1':'jab','Numpad1':'jab','Digit2':'heavy','Numpad2':'heavy','Digit3':'block','Numpad3':'block','Digit4':'dodge','Numpad4':'dodge'})[code];
+                        if (tvAction) { e.preventDefault(); doFightAction(tvAction); }
+                    } else {
+                        if (code === 'KeyJ' || code === 'Space') { e.preventDefault(); doFightAction('jab'); }
+                        else if (code === 'KeyK') { e.preventDefault(); doFightAction('heavy'); }
+                        else if (code === 'KeyL') { e.preventDefault(); doFightAction('block'); }
+                        else if (code === 'ShiftLeft' || code === 'ShiftRight') { e.preventDefault(); doFightAction('dodge'); }
+                    }
+                } else if (fightViewMode === 'gym') {
+                    if (controlMode === 'tv') {
+                        if (code === 'Digit1' || code === 'Numpad1') { e.preventDefault(); selectFightStation(0); }
+                        else if (code === 'Digit2' || code === 'Numpad2') { e.preventDefault(); selectFightStation(1); }
+                        else if (code === 'Digit3' || code === 'Numpad3') { e.preventDefault(); selectFightStation(2); }
+                        else if (code === 'Digit4' || code === 'Numpad4') { e.preventDefault(); selectFightStation(3); }
+                        else if (code === 'Digit5' || code === 'Numpad5') { e.preventDefault(); selectFightStation(4); }
+                        else if (code === 'Digit0' || code === 'Numpad0' || code === 'Enter') { e.preventDefault(); performFightTraining(); }
+                    } else {
+                        if (code === 'ArrowLeft') { e.preventDefault(); selectFightStation((fightSelectedStation+4)%5); }
+                        else if (code === 'ArrowRight') { e.preventDefault(); selectFightStation((fightSelectedStation+1)%5); }
+                        else if (code === 'Enter' || code === 'Space' || code === 'KeyE') { e.preventDefault(); performFightTraining(); }
+                    }
+                } else if (fightViewMode === 'arena' && !fightBattleActive && (code === 'Enter' || code === 'Space')) {
+                    e.preventDefault(); startFightMatch();
+                }
                 return;
             }
 
@@ -3039,6 +3297,582 @@
 
 
         // ==========================================
+
+        // ==========================================
+        // OYUN 7: NEON FIGHT + 5 İSTASYONLU HALTER SALONU
+        // Tek kişilik, stilize ve grafik olmayan 3D dövüş oyunu.
+        // ==========================================
+        const fightCanvas = document.getElementById('fight-canvas');
+        const fightFallbackCanvas = document.getElementById('fight-fallback-canvas');
+        const fightCoinsEl = document.getElementById('fight-coins');
+        const fightStrengthEl = document.getElementById('fight-strength');
+        const fightOpponentNameEl = document.getElementById('fight-opponent-name');
+        const fightOpponentPowerEl = document.getElementById('fight-opponent-power');
+        const fightPlayerPowerEl = document.getElementById('fight-player-power');
+        const fightOpponentStyleEl = document.getElementById('fight-opponent-style');
+        const fightFindBtn = document.getElementById('fight-find-opponent');
+        const fightStartBtn = document.getElementById('fight-start-match');
+        const fightTabArena = document.getElementById('fight-tab-arena');
+        const fightTabGym = document.getElementById('fight-tab-gym');
+        const fightArenaUI = document.getElementById('fight-arena-ui');
+        const fightGymUI = document.getElementById('fight-gym-ui');
+        const fightBattleHud = document.getElementById('fight-battle-hud');
+        const fightControls = document.getElementById('fight-controls');
+        const fightFeedback = document.getElementById('fight-feedback');
+        const fightResult = document.getElementById('fight-result');
+        const fightResultTitle = document.getElementById('fight-result-title');
+        const fightResultDesc = document.getElementById('fight-result-desc');
+        const fightResultNext = document.getElementById('fight-result-next');
+        const fightPlayerHPFill = document.getElementById('fight-player-hp-fill');
+        const fightEnemyHPFill = document.getElementById('fight-enemy-hp-fill');
+        const fightPlayerHPLabel = document.getElementById('fight-player-hp-label');
+        const fightEnemyHPLabel = document.getElementById('fight-enemy-hp-label');
+        const fightEnemyHPName = document.getElementById('fight-enemy-hp-name');
+        const fightStaminaFill = document.getElementById('fight-stamina-fill');
+        const fightStationList = document.getElementById('fight-station-list');
+        const fightGymStrength = document.getElementById('fight-gym-strength');
+        const fightGymTitle = document.getElementById('fight-gym-detail-title');
+        const fightGymDesc = document.getElementById('fight-gym-detail-desc');
+        const fightTrainBtn = document.getElementById('fight-train-btn');
+        const fightMenuBtn = document.getElementById('fight-menu-btn');
+
+        const FIGHT_STATIONS = [
+            { name:'Başlangıç Salonu', short:'BAŞLANGIÇ', cost:0, gain:1, color:0x22d3ee, desc:'Temel bench press alanı. Her antrenman +1 güç kazandırır.' },
+            { name:'Demir Kulüp', short:'DEMİR KULÜP', cost:80, gain:2, color:0x60a5fa, desc:'Daha ağır plakalar ve sağlam ekipman. Her antrenman +2 güç.' },
+            { name:'Güç Fabrikası', short:'GÜÇ FABRİKASI', cost:220, gain:3, color:0xa78bfa, desc:'Profesyonel ağırlık istasyonu. Her antrenman +3 güç.' },
+            { name:'Titan Salonu', short:'TITAN', cost:500, gain:4, color:0xf59e0b, desc:'Gelişmiş salon. Her antrenman +4 güç.' },
+            { name:'Neon Efsane', short:'NEON EFSANE', cost:950, gain:6, color:0xf472b6, desc:'En üst seviye ekipman. Her antrenman +6 güç.' }
+        ];
+        const FIGHT_NAMES = ['Atlas','Kuzey','Mert','Rüzgar','Bora','Aras','Kaya','Efe','Pars','Arel','Demir','Miran','Tuna','Koral','Poyraz'];
+        const FIGHT_COLORS = [0xf97316,0x8b5cf6,0x10b981,0xe11d48,0x3b82f6,0xd97706,0x14b8a6,0x9333ea,0xef4444];
+
+        let fightSave = { coins:0, strength:10, unlocked:[0], sessions:0, wins:0, losses:0 };
+        let fightSelectedStation = 0;
+        let fightViewMode = 'arena';
+        let fightOpponent = null;
+        let fightBattleActive = false;
+        let fightPlayerHP = 100, fightPlayerMaxHP = 100, fightEnemyHP = 100, fightEnemyMaxHP = 100;
+        let fightStamina = 100, fightBlockUntil = 0, fightDodgeUntil = 0, fightNextAI = 0;
+        let fightLastAction = 0, fightLastRender = 0, fightLastHUD = 0, fightRAF = null;
+        let fightTrainingUntil = 0, fightTrainingBonus = 1;
+        let fightRenderer = null, fightScene = null, fightCamera = null, fightWorld = null;
+        let fightPlayerModel = null, fightEnemyModel = null, fightGymBars = [], fightThreeReady = false;
+        let fightFallbackContext = null;
+        let fightLastOpponentSeed = 0;
+
+        function loadFightProgress() {
+            try {
+                const raw = localStorage.getItem('neonMobileFightProgressV1');
+                if (raw) {
+                    const data = JSON.parse(raw);
+                    fightSave.coins = Math.max(0, Math.floor(Number(data.coins) || 0));
+                    fightSave.strength = Math.max(10, Math.floor(Number(data.strength) || 10));
+                    fightSave.unlocked = Array.isArray(data.unlocked) ? [...new Set(data.unlocked.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < FIGHT_STATIONS.length))] : [0];
+                    if (!fightSave.unlocked.includes(0)) fightSave.unlocked.unshift(0);
+                    fightSave.sessions = Math.max(0, Math.floor(Number(data.sessions) || 0));
+                    fightSave.wins = Math.max(0, Math.floor(Number(data.wins) || 0));
+                    fightSave.losses = Math.max(0, Math.floor(Number(data.losses) || 0));
+                }
+            } catch (err) { /* Depolama kullanılamazsa ilerleme oturum boyunca bellekte tutulur. */ }
+        }
+        function saveFightProgress() {
+            try { localStorage.setItem('neonMobileFightProgressV1', JSON.stringify(fightSave)); } catch (err) {}
+            updateFightStatsUI();
+        }
+        function updateFightStatsUI() {
+            fightCoinsEl.textContent = fightSave.coins.toLocaleString('tr-TR');
+            fightStrengthEl.textContent = fightSave.strength.toLocaleString('tr-TR');
+            fightPlayerPowerEl.textContent = fightSave.strength.toLocaleString('tr-TR');
+            fightGymStrength.textContent = fightSave.strength.toLocaleString('tr-TR');
+        }
+        function fightSetFeedback(message) { fightFeedback.textContent = message; }
+        function fightRandom(min,max) { return Math.floor(Math.random()*(max-min+1))+min; }
+        function fightRandomOpponent() {
+            const powerFactor = .68 + Math.random()*.74;
+            const power = Math.max(6, Math.round(fightSave.strength * powerFactor));
+            const name = FIGHT_NAMES[fightRandom(0,FIGHT_NAMES.length-1)];
+            const rank = power < 11 ? 'ÇAYLAK' : power < 18 ? 'YÜKSELEN' : power < 27 ? 'USTA' : power < 40 ? 'ELİT' : 'EFSANE';
+            fightOpponent = { name, power, rank, color:FIGHT_COLORS[fightRandom(0,FIGHT_COLORS.length-1)], seed:++fightLastOpponentSeed };
+            fightOpponentNameEl.textContent = name;
+            fightOpponentPowerEl.textContent = power;
+            fightEnemyHPName.textContent = name.toLocaleUpperCase('tr-TR');
+            fightOpponentStyleEl.textContent = `${rank} SEVİYESİ · Gücü her rakipte rastgele değişir.`;
+            fightSetFeedback(`${name} arenada seni bekliyor. Hazır olduğunda maça başla!`);
+            if (fightViewMode === 'arena') buildFightArenaWorld();
+        }
+
+        function fightShowMode(mode) {
+            if (fightBattleActive) return;
+            fightViewMode = mode;
+            fightArenaUI.classList.toggle('hidden', mode !== 'arena');
+            fightGymUI.classList.toggle('hidden', mode !== 'gym');
+            fightTabArena.classList.toggle('active', mode === 'arena');
+            fightTabGym.classList.toggle('active', mode === 'gym');
+            fightBattleHud.classList.add('hidden');
+            fightControls.classList.add('hidden');
+            fightResult.classList.add('hidden');
+            if (mode === 'arena') {
+                if (!fightOpponent) fightRandomOpponent(); else buildFightArenaWorld();
+                fightSetFeedback('Yeni rakibini yen ve coin kazan. Halter salonunda güçlenebilirsin.');
+            } else {
+                updateFightStationUI();
+                buildFightGymWorld();
+                fightSetFeedback('Bir istasyon seç. Kilidini açtığın salonda antrenman yap.');
+            }
+            resizeFightRenderer();
+        }
+
+        function fightMakeMaterial(color, roughness=.62, metalness=.12, emissive=null) {
+            return new THREE.MeshStandardMaterial({ color, roughness, metalness, emissive:emissive || 0x000000, emissiveIntensity:emissive ? .18 : 0 });
+        }
+        function fightAddBox(parent, w,h,d, x,y,z, color, roughness=.65, metalness=.1, radius=0) {
+            const geo = new THREE.BoxGeometry(w,h,d);
+            const mesh = new THREE.Mesh(geo, fightMakeMaterial(color,roughness,metalness));
+            mesh.position.set(x,y,z); mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
+        }
+        function fightAddCylinder(parent, rTop,rBottom,height,x,y,z,color,segments=20,rotateZ=0,metalness=.2) {
+            const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop,rBottom,height,segments),fightMakeMaterial(color,.45,metalness));
+            mesh.position.set(x,y,z); mesh.rotation.z=rotateZ; mesh.castShadow=true; mesh.receiveShadow=true; parent.add(mesh); return mesh;
+        }
+        function fightClearWorld() {
+            if (!fightScene || !fightWorld) return;
+            fightScene.remove(fightWorld);
+            fightWorld.traverse(obj=>{
+                if(obj.geometry) obj.geometry.dispose();
+                if(obj.material){ if(Array.isArray(obj.material)) obj.material.forEach(m=>m.dispose()); else obj.material.dispose(); }
+            });
+            fightWorld=null; fightPlayerModel=null; fightEnemyModel=null; fightGymBars=[];
+        }
+        function fightMakeCharacter(color, accent, isEnemy=false) {
+            const root = new THREE.Group();
+            const bodyMat = fightMakeMaterial(color,.48,.12);
+            const accentMat = fightMakeMaterial(accent,.38,.2,accent);
+            const darkMat = fightMakeMaterial(0x111827,.55,.35);
+            const skinMat = fightMakeMaterial(0xd5a17c,.82,0);
+            const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.49,.75,5,10),bodyMat);
+            torso.position.y=1.82; torso.castShadow=true; root.add(torso);
+            const chest = new THREE.Mesh(new THREE.BoxGeometry(.67,.36,.12),accentMat); chest.position.set(0,1.91,.46); root.add(chest);
+            const belt = new THREE.Mesh(new THREE.CylinderGeometry(.43,.43,.16,16),darkMat); belt.position.y=1.25; root.add(belt);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),skinMat); head.position.y=2.62; head.castShadow=true; root.add(head);
+            const hair = new THREE.Mesh(new THREE.SphereGeometry(.35,16,10,0,Math.PI*2,0,Math.PI*.48),darkMat); hair.position.y=2.75; root.add(hair);
+            const eyeMat = fightMakeMaterial(0x0f172a,.4,0);
+            [-.12,.12].forEach(x=>{const eye=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),eyeMat);eye.position.set(x,2.63,.31);root.add(eye);});
+            const armL=new THREE.Group(), armR=new THREE.Group();
+            [armL,armR].forEach((pivot,i)=>{
+                pivot.position.set(i===0?-.62:.62,2.15,0);
+                const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.5,4,8),bodyMat); arm.position.y=-.36; arm.castShadow=true; pivot.add(arm);
+                const glove=new THREE.Mesh(new THREE.SphereGeometry(.21,12,10),accentMat); glove.position.set(0,-.72,.04); glove.castShadow=true; pivot.add(glove);
+                root.add(pivot);
+            });
+            const legL=new THREE.Group(), legR=new THREE.Group();
+            [legL,legR].forEach((pivot,i)=>{
+                pivot.position.set(i===0?-.27:.27,.98,0);
+                const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.19,.52,4,8),darkMat); leg.position.y=-.35; leg.castShadow=true; pivot.add(leg);
+                const shoe=new THREE.Mesh(new THREE.BoxGeometry(.42,.18,.58),accentMat); shoe.position.set(0,-.72,.13); shoe.castShadow=true; pivot.add(shoe);
+                root.add(pivot);
+            });
+            root.userData={torso,armL,armR,legL,legR,baseY:0,punch:0,hit:0,isEnemy};
+            return root;
+        }
+        function fightSetLights(parent, bg=0x080f23) {
+            fightScene.background=new THREE.Color(bg);
+            fightScene.fog=new THREE.Fog(bg,24,58);
+            const amb=new THREE.HemisphereLight(0xb8d7ff,0x172033,1.5); parent.add(amb);
+            const key=new THREE.DirectionalLight(0xffffff,2.25); key.position.set(-7,14,9); key.castShadow=true; key.shadow.mapSize.set(1024,1024); key.shadow.camera.left=-20; key.shadow.camera.right=20; key.shadow.camera.top=20; key.shadow.camera.bottom=-20; parent.add(key);
+            const rim=new THREE.PointLight(0x22d3ee,38,28); rim.position.set(8,7,-8); parent.add(rim);
+            const warm=new THREE.PointLight(0xf97316,28,24); warm.position.set(-9,5,1); parent.add(warm);
+        }
+        function fightCreateRenderer() {
+            if (fightRenderer || fightFallbackContext) return;
+            if (window.THREE && fightCanvas) {
+                try {
+                    fightRenderer=new THREE.WebGLRenderer({canvas:fightCanvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+                    fightRenderer.outputColorSpace=THREE.SRGBColorSpace;
+                    fightRenderer.toneMapping=THREE.ACESFilmicToneMapping;
+                    fightRenderer.toneMappingExposure=1.12;
+                    fightRenderer.shadowMap.enabled=!(deviceProfile && deviceProfile.tier==='very-low');
+                    fightRenderer.shadowMap.type=THREE.PCFSoftShadowMap;
+                    fightScene=new THREE.Scene();
+                    fightCamera=new THREE.PerspectiveCamera(48,1,.1,100);
+                    fightThreeReady=true;
+                } catch(err) { fightRenderer=null; fightThreeReady=false; }
+            }
+            if (!fightThreeReady) {
+                fightCanvas.style.display='none';
+                fightFallbackCanvas.style.display='block';
+                fightFallbackContext=fightFallbackCanvas.getContext('2d');
+            }
+        }
+        function resizeFightRenderer() {
+            if (!fightStage || fightStage.classList.contains('hidden')) return;
+            const w=Math.max(320,Math.floor(fightStage.clientWidth||window.innerWidth));
+            const h=Math.max(240,Math.floor(fightStage.clientHeight||window.innerHeight));
+            if(fightRenderer){
+                const scale=Math.min(getRenderScale(w,h),1.55);
+                fightRenderer.setPixelRatio(scale);
+                fightRenderer.setSize(w,h,false);
+                fightCamera.aspect=w/h; fightCamera.updateProjectionMatrix();
+                fightRenderer.render(fightScene,fightCamera);
+            } else if(fightFallbackContext){
+                const scale=Math.min(getRenderScale(w,h),1.35);
+                fightFallbackCanvas.width=Math.round(w*scale);fightFallbackCanvas.height=Math.round(h*scale);
+                fightFallbackCanvas.style.width=w+'px';fightFallbackCanvas.style.height=h+'px';
+                fightFallbackContext.setTransform(scale,0,0,scale,0,0);
+                drawFightFallback(performance.now());
+            }
+        }
+        function fightMakeArenaDecor(parent) {
+            fightAddCylinder(parent,8.5,8.5,.65,0,.25,0,0x263449,64,0,.55);
+            fightAddCylinder(parent,7.7,7.7,.18,0,.68,0,0x111827,64,0,.35);
+            fightAddCylinder(parent,7.2,7.2,.07,0,.8,0,0x0e7490,64,0,.28);
+            const ring=new THREE.Mesh(new THREE.TorusGeometry(6.7,.08,8,72),fightMakeMaterial(0x22d3ee,.34,.28,0x0891b2));ring.rotation.x=Math.PI/2;ring.position.y=.86;parent.add(ring);
+            // Dört köşe direk ve üç sıra ip.
+            const corners=[[-4.5,-4.5],[4.5,-4.5],[-4.5,4.5],[4.5,4.5]];
+            corners.forEach(([x,z],i)=>{
+                fightAddCylinder(parent,.18,.22,3.5,x,2.35,z,i%2?0xf59e0b:0x22d3ee,18,0,.35);
+                const cap=new THREE.Mesh(new THREE.SphereGeometry(.24,12,10),fightMakeMaterial(i%2?0xfbbf24:0x67e8f9,.3,.2,0x0e7490));cap.position.set(x,4.12,z);parent.add(cap);
+            });
+            [1.55,2.35,3.15].forEach((y,idx)=>{
+                const ropeMat=fightMakeMaterial(idx===1?0xf8fafc:0x94a3b8,.65,.05);
+                const points=[new THREE.Vector3(-4.5,y,-4.5),new THREE.Vector3(4.5,y,-4.5),new THREE.Vector3(4.5,y,4.5),new THREE.Vector3(-4.5,y,4.5),new THREE.Vector3(-4.5,y,-4.5)];
+                const curve=new THREE.CatmullRomCurve3(points);const rope=new THREE.Mesh(new THREE.TubeGeometry(curve,64,.045,7,false),ropeMat);parent.add(rope);
+            });
+            // Seyirci platformları.
+            for(let row=0;row<3;row++){
+                const step=new THREE.Mesh(new THREE.BoxGeometry(20,.48,1.8),fightMakeMaterial(row%2?0x202c40:0x29374d,.86,.04));
+                step.position.set(0,.2+row*.5,-7.4-row*1.3);step.receiveShadow=true;parent.add(step);
+                const step2=step.clone();step2.position.z=7.4+row*1.3;parent.add(step2);
+            }
+            const floor=new THREE.Mesh(new THREE.PlaneGeometry(80,80),fightMakeMaterial(0x0b1220,.94,.02));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;floor.receiveShadow=true;parent.add(floor);
+            const grid=new THREE.GridHelper(70,70,0x1e3a5f,0x13243a);grid.position.y=-.06;parent.add(grid);
+            for(let i=0;i<7;i++){
+                const spot=new THREE.SpotLight(i%2?0x22d3ee:0xf59e0b,45,28,.56,.55,1.4);spot.position.set(-12+i*4,13,-5);spot.target.position.set(0,0,0);parent.add(spot,spot.target);
+            }
+        }
+        function buildFightArenaWorld() {
+            fightCreateRenderer(); if(!fightThreeReady)return;
+            fightClearWorld();
+            fightWorld=new THREE.Group();fightScene.add(fightWorld);fightSetLights(fightWorld,0x071226);fightMakeArenaDecor(fightWorld);
+            fightPlayerModel=fightMakeCharacter(0x0e7490,0x22d3ee,false);fightPlayerModel.position.set(-2.05,.84,1.1);fightWorld.add(fightPlayerModel);
+            const enemyColor=fightOpponent?fightOpponent.color:0xf97316;
+            fightEnemyModel=fightMakeCharacter(enemyColor,0xfbbf24,true);fightEnemyModel.position.set(2.05,.84,-1.1);fightEnemyModel.rotation.y=Math.PI;fightWorld.add(fightEnemyModel);
+            fightCamera.position.set(0,8.3,17.5);fightCamera.lookAt(0,1.65,0);
+            resizeFightRenderer();
+        }
+        function fightMakeBench(parent,x,z,color,stationIndex) {
+            const group=new THREE.Group();group.position.set(x,0,z);parent.add(group);
+            const metal=fightMakeMaterial(0x475569,.36,.72), pad=fightMakeMaterial(0x172033,.48,.2), neon=fightMakeMaterial(color,.35,.35,color);
+            const base=new THREE.Mesh(new THREE.BoxGeometry(2.25,.18,.62),metal);base.position.y=.82;base.castShadow=true;group.add(base);
+            const cushion=new THREE.Mesh(new THREE.BoxGeometry(2.05,.24,.54),pad);cushion.position.y=1.04;group.add(cushion);
+            [-.72,.72].forEach(px=>{const leg=new THREE.Mesh(new THREE.BoxGeometry(.16,.8,.16),metal);leg.position.set(px,.4,0);group.add(leg);});
+            // Bar ve ağırlık plakaları.
+            const bar=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,3.15,16),fightMakeMaterial(0xcbd5e1,.24,.82));bar.rotation.z=Math.PI/2;bar.position.set(0,1.82,-.58);bar.castShadow=true;group.add(bar);
+            const plates=[];
+            [-1.22,1.22].forEach(px=>{
+                const count=stationIndex+1;
+                for(let p=0;p<count;p++){
+                    const plate=new THREE.Mesh(new THREE.CylinderGeometry(.33+p*.045,.33+p*.045,.16,24),fightMakeMaterial(color,.38,.58));
+                    plate.rotation.z=Math.PI/2;plate.position.set(px+(px<0?-p*.18:p*.18),1.82,-.58);plate.castShadow=true;group.add(plate);plates.push(plate);
+                }
+            });
+            const rackLeft=new THREE.Mesh(new THREE.BoxGeometry(.18,1.65,.2),metal);rackLeft.position.set(-1.45,1.2,-.58);group.add(rackLeft);
+            const rackRight=rackLeft.clone();rackRight.position.x=1.45;group.add(rackRight);
+            const sign=new THREE.Mesh(new THREE.BoxGeometry(2.7,.18,.18),neon);sign.position.set(0,2.85,-.3);group.add(sign);
+            const signText=new THREE.Mesh(new THREE.BoxGeometry(2.55,.52,.08),fightMakeMaterial(0x0f172a,.6,.1));signText.position.set(0,3.22,-.3);group.add(signText);
+            group.userData={bar,plates,neon,baseY:1.82,locked:false};
+            fightGymBars[stationIndex]=group;
+            return group;
+        }
+        function buildFightGymWorld() {
+            fightCreateRenderer();if(!fightThreeReady)return;
+            fightClearWorld();
+            fightWorld=new THREE.Group();fightScene.add(fightWorld);fightSetLights(fightWorld,0x101028);
+            const floor=new THREE.Mesh(new THREE.PlaneGeometry(52,42),fightMakeMaterial(0x151b2b,.92,.08));floor.rotation.x=-Math.PI/2;floor.position.y=-.06;floor.receiveShadow=true;fightWorld.add(floor);
+            const grid=new THREE.GridHelper(48,48,0x5b21b6,0x25334b);grid.position.y=-.045;fightWorld.add(grid);
+            const rear=new THREE.Mesh(new THREE.BoxGeometry(45,8,.55),fightMakeMaterial(0x111827,.92,.05));rear.position.set(0,4,-8);fightWorld.add(rear);
+            for(let i=0;i<5;i++){
+                const x=-8+i*4;
+                const station=FIGHT_STATIONS[i];
+                const wallLine=new THREE.Mesh(new THREE.BoxGeometry(3.2,.08,.12),fightMakeMaterial(station.color,.25,.3,station.color));wallLine.position.set(x,5.25,-7.6);fightWorld.add(wallLine);
+                fightMakeBench(fightWorld,x,-1,station.color,i);
+                const plinth=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.7,.12,32),fightMakeMaterial(0x1e293b,.7,.2));plinth.position.set(x,.04,1);fightWorld.add(plinth);
+                const ring=new THREE.Mesh(new THREE.TorusGeometry(1.55,.035,6,40),fightMakeMaterial(station.color,.3,.35,station.color));ring.rotation.x=Math.PI/2;ring.position.set(x,.13,1);fightWorld.add(ring);
+                if(!fightSave.unlocked.includes(i)){
+                    const gate=new THREE.Mesh(new THREE.BoxGeometry(2.55,2.35,.16),fightMakeMaterial(0x334155,.35,.65));gate.position.set(x,1.25,1.15);fightWorld.add(gate);
+                    const cross=new THREE.Mesh(new THREE.BoxGeometry(1.55,.16,.2),fightMakeMaterial(0xfbbf24,.35,.5,0xf59e0b));cross.position.set(x,1.35,1.02);fightWorld.add(cross);
+                }
+            }
+            // Ön tarafta neon salon tabelası ve ışık sütunları.
+            for(let i=0;i<8;i++){
+                const pillar=new THREE.Mesh(new THREE.BoxGeometry(.22,4.8,.22),fightMakeMaterial(i%2?0x7c3aed:0x0891b2,.3,.3,i%2?0x7c3aed:0x0891b2));pillar.position.set(-14+i*4,2.4,-7.4);fightWorld.add(pillar);
+            }
+            fightPlayerModel=fightMakeCharacter(0x0e7490,0x22d3ee,false);fightPlayerModel.position.set(-8,.0,4);fightWorld.add(fightPlayerModel);
+            fightCamera.position.set(0,10.5,23);fightCamera.lookAt(0,1.4,-.4);
+            resizeFightRenderer();
+        }
+
+        function updateFightStationUI() {
+            fightStationList.innerHTML='';
+            FIGHT_STATIONS.forEach((station,index)=>{
+                const unlocked=fightSave.unlocked.includes(index);
+                const btn=document.createElement('button');
+                btn.type='button';btn.className='fight-station-btn'+(fightSelectedStation===index?' active':'')+(!unlocked?' locked':'');
+                btn.dataset.station=String(index);
+                btn.innerHTML=`<div style="font-size:1.25em;margin-bottom:4px">${unlocked?'🏋️':'🔒'}</div><div>${index+1}. ${station.short}</div><div style="opacity:.8;margin-top:3px">${unlocked?'AÇIK':station.cost+' COIN'}</div>`;
+                btn.addEventListener('click',()=>selectFightStation(index));
+                fightStationList.appendChild(btn);
+            });
+            const station=FIGHT_STATIONS[fightSelectedStation];
+            const unlocked=fightSave.unlocked.includes(fightSelectedStation);
+            fightGymTitle.textContent=`${fightSelectedStation+1}. ${station.name}`;
+            fightGymDesc.textContent=unlocked?station.desc:`Bu salon kilitli. Açmak için ${station.cost} coin gerekiyor. Açınca kalıcı olarak senin olur.`;
+            fightTrainBtn.disabled=!!fightTrainingUntil;
+            fightTrainBtn.textContent=unlocked?`🏋️ ANTRENMAN YAP (+${station.gain} GÜÇ)`:`🔓 KİLİDİ AÇ · ${station.cost} COIN`;
+            fightTrainBtn.classList.toggle('secondary',!unlocked);
+            updateFightStatsUI();
+        }
+        function selectFightStation(index) {
+            fightSelectedStation=Math.max(0,Math.min(FIGHT_STATIONS.length-1,index));
+            updateFightStationUI();
+            if(fightThreeReady && fightGymBars.length){
+                fightGymBars.forEach((bar,i)=>{
+                    const active=i===fightSelectedStation;
+                    bar.scale.setScalar(active?1.07:1);
+                    bar.userData.neon.emissiveIntensity=active?.8:.18;
+                });
+                const x=-8+fightSelectedStation*4;
+                if(fightPlayerModel){fightPlayerModel.position.x=x;fightPlayerModel.position.z=3.7;}
+            }
+            fightSetFeedback(`${FIGHT_STATIONS[fightSelectedStation].name} seçildi.`);
+        }
+        function performFightTraining() {
+            const station=FIGHT_STATIONS[fightSelectedStation];
+            if(!fightSave.unlocked.includes(fightSelectedStation)){
+                if(fightSave.coins<station.cost){fightSetFeedback(`Yeterli coin yok. ${station.cost-fightSave.coins} coin daha kazanmalısın.`);playTone(190,.15,'sine',.08);return;}
+                fightSave.coins-=station.cost;fightSave.unlocked.push(fightSelectedStation);fightSave.unlocked.sort((a,b)=>a-b);saveFightProgress();updateFightStationUI();
+                buildFightGymWorld();selectFightStation(fightSelectedStation);
+                fightSetFeedback(`${station.name} açıldı! Artık bu istasyonda antrenman yapabilirsin.`);sfx.win();return;
+            }
+            if(fightTrainingUntil)return;
+            fightTrainingUntil=performance.now()+2100;fightTrainingBonus=station.gain;
+            fightTrainBtn.disabled=true;fightTrainBtn.textContent='AĞIRLIK KALDIRILIYOR...';
+            fightSetFeedback('Antrenman başladı! Ağırlığı kontrollü şekilde kaldırıyorsun...');
+            if(soundEnabled)playTone(180,.24,'triangle',.1,380);
+        }
+        function finishFightTraining() {
+            if(!fightTrainingUntil)return;
+            fightTrainingUntil=0;
+            const gain=fightTrainingBonus;
+            fightSave.strength+=gain;fightSave.sessions++;
+            saveFightProgress();updateFightStationUI();
+            fightSetFeedback(`Antrenman tamamlandı! +${gain} güç kazandın. Yeni gücün: ${fightSave.strength}.`);
+            if(fightPlayerModel){fightPlayerModel.userData.punch=.9;}
+            sfx.win();
+        }
+        function fightUpdateHUD() {
+            const p=Math.max(0,Math.min(100,fightPlayerHP/fightPlayerMaxHP*100));
+            const e=Math.max(0,Math.min(100,fightEnemyHP/fightEnemyMaxHP*100));
+            fightPlayerHPFill.style.width=p+'%';fightEnemyHPFill.style.width=e+'%';
+            fightPlayerHPLabel.textContent=`${Math.ceil(fightPlayerHP)} / ${fightPlayerMaxHP}`;
+            fightEnemyHPLabel.textContent=`${Math.ceil(fightEnemyHP)} / ${fightEnemyMaxHP}`;
+            fightStaminaFill.style.width=Math.max(0,Math.min(100,fightStamina))+'%';
+        }
+        function startFightMatch() {
+            if(fightBattleActive)return;
+            if(!fightOpponent)fightRandomOpponent();
+            fightPlayerMaxHP=100+Math.floor((fightSave.strength-10)*1.65);
+            fightEnemyMaxHP=78+fightOpponent.power*2.5;
+            fightPlayerHP=fightPlayerMaxHP;fightEnemyHP=fightEnemyMaxHP;fightStamina=100;
+            fightBlockUntil=0;fightDodgeUntil=0;fightNextAI=performance.now()+1100;fightLastAction=0;
+            fightBattleActive=true;
+            fightArenaUI.classList.add('hidden');
+            fightBattleHud.classList.remove('hidden');fightControls.classList.remove('hidden');fightResult.classList.add('hidden');
+            fightFindBtn.disabled=true;fightStartBtn.disabled=true;fightTabGym.disabled=true;fightTabArena.disabled=true;
+            fightSetFeedback(`${fightOpponent.name} ile maç başladı! Hamlelerini zamanında yap.`);
+            fightUpdateHUD();
+            if(fightThreeReady){fightPlayerModel.position.set(-2.05,.84,1.1);fightEnemyModel.position.set(2.05,.84,-1.1);}
+            sfx.countdown();
+        }
+        function doFightAction(action) {
+            if(!fightBattleActive)return;
+            const now=performance.now();
+            const cooldown=action==='heavy'?900:action==='jab'?360:action==='block'?480:650;
+            if(now-fightLastAction<cooldown)return;
+            if(action==='jab' || action==='heavy'){
+                const heavy=action==='heavy';
+                const staminaCost=heavy?34:12;
+                if(fightStamina<staminaCost){fightSetFeedback('Enerjin az! Biraz bekle, enerji yenilensin.');return;}
+                fightStamina-=staminaCost;
+                const base=heavy?7:4;
+                const multiplier=heavy?.88:.62;
+                const damage=Math.max(4,Math.round(base+fightSave.strength*multiplier+Math.random()*4));
+                fightEnemyHP=Math.max(0,fightEnemyHP-damage);
+                fightLastAction=now;
+                if(fightEnemyModel){fightEnemyModel.userData.hit=.32;fightEnemyModel.userData.punch=heavy?1.15:.72;}
+                fightSetFeedback(heavy?`Güçlü hamle! ${damage} puanlık etki.`:`Hızlı hamle! ${damage} puanlık etki.`);
+                if(soundEnabled)playTone(heavy?125:240,heavy?.18:.1,heavy?'triangle':'square',.1,heavy?75:150);
+                if(fightEnemyHP<=0){finishFightMatch(true);return;}
+            } else if(action==='block'){
+                fightBlockUntil=now+1250;fightLastAction=now;fightSetFeedback('Blok pozisyonu! Kısa süre rakip hamlesinin etkisi azalır.');playTone(320,.09,'sine',.06);
+            } else if(action==='dodge'){
+                fightDodgeUntil=now+780;fightLastAction=now;fightSetFeedback('Çevik hareket! Zamanlaman iyiyse rakip hamlesinden sıyrılırsın.');playTone(540,.12,'triangle',.07,880);
+            }
+            fightUpdateHUD();
+        }
+        function fightEnemyTurn(now) {
+            fightNextAI=now+1350+Math.random()*900;
+            if(fightEnemyModel)fightEnemyModel.userData.punch=1.05;
+            if(now<fightDodgeUntil){fightSetFeedback('Tam zamanında kaçındın! Rakibin hamlesi boşa gitti.');return;}
+            let damage= Math.max(3,Math.round(5+fightOpponent.power*.38+Math.random()*4));
+            if(now<fightBlockUntil)damage=Math.max(1,Math.round(damage*.28));
+            fightPlayerHP=Math.max(0,fightPlayerHP-damage);
+            fightSetFeedback(now<fightBlockUntil?`Blok başarılı! Yalnızca ${damage} puan etki aldın.`:`Rakibin hamlesi ${damage} puan etkiledi. Karşılık ver!`);
+            if(fightPlayerModel)fightPlayerModel.userData.hit=.28;
+            if(soundEnabled)playTone(145,.12,'triangle',.08,95);
+            if(fightPlayerHP<=0)finishFightMatch(false);
+            fightUpdateHUD();
+        }
+        function finishFightMatch(won) {
+            if(!fightBattleActive)return;
+            fightBattleActive=false;
+            fightArenaUI.classList.remove('hidden');
+            fightBattleHud.classList.add('hidden');fightControls.classList.add('hidden');
+            fightFindBtn.disabled=false;fightStartBtn.disabled=false;fightTabGym.disabled=false;fightTabArena.disabled=false;
+            if(won){
+                const reward=30+fightOpponent.power*2;
+                fightSave.coins+=reward;fightSave.wins++;
+                fightResultTitle.textContent='ZAFER!';fightResultTitle.style.color='#fbbf24';
+                document.getElementById('fight-result-icon').textContent='🏆';
+                fightResultDesc.textContent=`${fightOpponent.name} karşısında kazandın. +${reward} coin! Güçlenmek için halter salonuna geçebilirsin.`;
+                fightSetFeedback(`Harika maç! +${reward} coin kazandın.`);sfx.win();
+            }else{
+                const reward=8;
+                fightSave.coins+=reward;fightSave.losses++;
+                fightResultTitle.textContent='MAÇ BİTTİ';fightResultTitle.style.color='#67e8f9';
+                document.getElementById('fight-result-icon').textContent='💪';
+                fightResultDesc.textContent=`Bu kez olmadı. Yine de +${reward} coin aldın. Halter salonunda güçlenip tekrar dene.`;
+                fightSetFeedback('Maç tamamlandı. Antrenman yapıp daha güçlü dönebilirsin.');
+            }
+            saveFightProgress();fightResult.classList.remove('hidden');
+            if(fightThreeReady && fightPlayerModel){fightPlayerModel.userData.punch=0;fightPlayerModel.userData.hit=0;}
+        }
+        function resetFightToArena() {
+            fightResult.classList.add('hidden');fightBattleHud.classList.add('hidden');fightControls.classList.add('hidden');fightArenaUI.classList.remove('hidden');
+            fightFindBtn.disabled=false;fightStartBtn.disabled=false;fightOpponent=null;fightRandomOpponent();
+        }
+
+        function fightBuildFallback() {
+            if(!fightFallbackContext)return;
+            const ctx=fightFallbackContext,w=fightFallbackCanvas.width/(Math.min(window.devicePixelRatio||1,1.35)),h=fightFallbackCanvas.height/(Math.min(window.devicePixelRatio||1,1.35));
+            ctx.clearRect(0,0,w,h);
+            const grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#111a37');grad.addColorStop(.58,'#1e1b4b');grad.addColorStop(1,'#050816');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+            for(let i=0;i<18;i++){ctx.fillStyle=i%2?'#1e293b':'#29374d';ctx.fillRect(i*w/18,h*.48, w/18-2,h*.5);}
+            const drawGuy=(x,y,color,shift)=>{ctx.save();ctx.translate(x,y);ctx.fillStyle=color;ctx.beginPath();ctx.arc(0,-92,26,0,Math.PI*2);ctx.fill();ctx.fillRect(-30,-62,60,78);ctx.fillStyle='#0f172a';ctx.fillRect(-26,13,20,65);ctx.fillRect(7,13,20,65);ctx.strokeStyle='#fbbf24';ctx.lineWidth=13;ctx.beginPath();ctx.moveTo(-27,-51);ctx.lineTo(-57+shift,-5);ctx.moveTo(27,-51);ctx.lineTo(57-shift,-5);ctx.stroke();ctx.restore();};
+            if(fightViewMode==='arena'){
+                ctx.fillStyle='#334155';ctx.fillRect(w*.2,h*.53,w*.6,h*.2);ctx.strokeStyle='#22d3ee';ctx.lineWidth=5;ctx.strokeRect(w*.2,h*.48,w*.6,h*.25);
+                const anim=Math.sin(performance.now()*.004)*7;drawGuy(w*.42,h*.72,'#0e7490',anim);drawGuy(w*.59,h*.72,'#f97316',-anim);
+            }else{
+                for(let i=0;i<5;i++){const x=w*(.12+i*.19);ctx.fillStyle='#475569';ctx.fillRect(x-46,h*.52,92,18);ctx.fillRect(x-34,h*.55,14,85);ctx.fillRect(x+20,h*.55,14,85);ctx.fillStyle=['#22d3ee','#60a5fa','#a78bfa','#f59e0b','#f472b6'][i];ctx.fillRect(x-45,h*.44,90,8);}
+                drawGuy(w*.5,h*.82,'#0e7490',0);
+            }
+        }
+        function drawFightFallback(now) { if(fightFallbackContext)fightBuildFallback(); }
+
+        async function fightTryLoadThree() {
+            if (window.THREE) return true;
+            if (window.__neonFightThreePromise) return window.__neonFightThreePromise;
+            window.__neonFightThreePromise = new Promise(resolve => {
+                const script = document.createElement('script');
+                script.src = 'https://cdn.jsdelivr.net/npm/three@0.152.0/build/three.min.js';
+                script.async = true;
+                script.onload = () => resolve(!!window.THREE);
+                script.onerror = () => resolve(false);
+                document.head.appendChild(script);
+            });
+            return window.__neonFightThreePromise;
+        }
+
+        function startFightGame() {
+            loadFightProgress();updateFightStatsUI();
+            // Oyun anında açılsın; yedek CDN arka planda denenirken Canvas yedeği çalışır.
+            fightCreateRenderer();
+            if (!window.THREE && !fightRenderer) {
+                fightTryLoadThree().then(loaded => {
+                    if (!loaded || currentGame !== 'fight' || fightStage.classList.contains('hidden')) return;
+                    // Three.js geç yüklenirse açık oyunu gerçek 3D sahneye yükselt.
+                    fightFallbackContext = null;
+                    fightFallbackCanvas.style.display = 'none';
+                    fightCanvas.style.display = 'block';
+                    fightCreateRenderer();
+                    if (fightThreeReady) {
+                        if (fightViewMode === 'gym') buildFightGymWorld();
+                        else buildFightArenaWorld();
+                        resizeFightRenderer();
+                    }
+                }).catch(() => {});
+            }
+            fightBattleActive=false;fightResult.classList.add('hidden');fightBattleHud.classList.add('hidden');fightControls.classList.add('hidden');
+            fightTabGym.disabled=false;fightTabArena.disabled=false;fightFindBtn.disabled=false;fightStartBtn.disabled=false;
+            fightOpponent=null;fightViewMode='arena';fightTabArena.classList.add('active');fightTabGym.classList.remove('active');
+            fightArenaUI.classList.remove('hidden');fightGymUI.classList.add('hidden');
+            updateFightStationUI();
+            fightRandomOpponent();
+            if(!fightRAF)fightRAF=requestAnimationFrame(fightLoop);
+            requestAnimationFrame(()=>resizeFightRenderer());
+        }
+        function stopFightLoop() {
+            if(fightRAF){cancelAnimationFrame(fightRAF);fightRAF=null;}
+            fightBattleActive=false;fightTrainingUntil=0;
+        }
+        function fightLoop(now) {
+            if(currentGame!=='fight' || fightStage.classList.contains('hidden')){fightRAF=null;return;}
+            fightRAF=requestAnimationFrame(fightLoop);
+            const profile=deviceProfile||{fps:30};
+            const interval=1000/Math.max(20,Math.min(60,profile.fps||30));
+            if(now-fightLastRender<interval)return;
+            const dt=Math.min(.05,(now-fightLastRender||16)/1000);fightLastRender=now;
+
+            // Oyun kuralları grafik motorundan bağımsız çalışır; WebGL kapalı olsa da
+            // maç, enerji, antrenman süresi ve ödüller tamamlanmaya devam eder.
+            if(fightBattleActive){
+                fightStamina=Math.min(100,fightStamina+dt*13);
+                if(now>=fightNextAI)fightEnemyTurn(now);
+                if(fightPlayerModel){
+                    const ud=fightPlayerModel.userData;ud.punch=Math.max(0,ud.punch-dt*3.6);ud.hit=Math.max(0,ud.hit-dt*2.4);
+                    const playerPunchTarget=ud.punch>0?-Math.sin(ud.punch*Math.PI)*1.2:0;
+                    const playerBlockTarget=fightBlockUntil>now?-.85:0;
+                    const playerHitTarget=ud.hit>0?.18:0;
+                    ud.armR.rotation.x+=(playerPunchTarget-ud.armR.rotation.x)*Math.min(1,dt*12);
+                    ud.armL.rotation.x+=(playerBlockTarget-ud.armL.rotation.x)*Math.min(1,dt*8);
+                    ud.torso.rotation.z+=(playerHitTarget-ud.torso.rotation.z)*Math.min(1,dt*8);
+                    if(now<fightDodgeUntil)fightPlayerModel.position.x=-3.05;else fightPlayerModel.position.x+=( -2.05-fightPlayerModel.position.x)*Math.min(1,dt*5);
+                }
+                if(fightEnemyModel){const ud=fightEnemyModel.userData;ud.punch=Math.max(0,ud.punch-dt*3.8);ud.hit=Math.max(0,ud.hit-dt*2.4);const enemyPunchTarget=ud.punch>0?-.95:0;const enemyHitTarget=ud.hit>0?-.18:0;ud.armR.rotation.x+=(enemyPunchTarget-ud.armR.rotation.x)*Math.min(1,dt*10);ud.torso.rotation.z+=(enemyHitTarget-ud.torso.rotation.z)*Math.min(1,dt*8);}
+                if(now-fightLastHUD>100){fightUpdateHUD();fightLastHUD=now;}
+            } else if(fightTrainingUntil){
+                if(fightPlayerModel){const lift=Math.sin(now*.008)*.2;fightPlayerModel.userData.armL.rotation.x=-.65+lift;fightPlayerModel.userData.armR.rotation.x=-.65+lift;}
+                if(fightGymBars[fightSelectedStation])fightGymBars[fightSelectedStation].userData.bar.position.y=1.82+Math.abs(Math.sin(now*.006))*.6;
+                if(now>=fightTrainingUntil)finishFightTraining();
+            } else if(fightPlayerModel){
+                fightPlayerModel.userData.armL.rotation.x*=.9;fightPlayerModel.userData.armR.rotation.x*=.9;
+            }
+
+            if(fightViewMode==='arena' && !fightBattleActive){const t=now*.001;if(fightPlayerModel)fightPlayerModel.position.y=.84+Math.sin(t*2)*.035;if(fightEnemyModel)fightEnemyModel.position.y=.84+Math.sin(t*2+1)*.035;}
+            if(fightThreeReady && fightRenderer && fightScene) fightRenderer.render(fightScene,fightCamera);
+            else drawFightFallback(now,dt);
+        }
+
+        fightTabArena.addEventListener('click',()=>fightShowMode('arena'));
+        fightTabGym.addEventListener('click',()=>fightShowMode('gym'));
+        fightFindBtn.addEventListener('click',()=>{fightOpponent=null;fightRandomOpponent();sfx.select();});
+        fightStartBtn.addEventListener('click',startFightMatch);
+        fightResultNext.addEventListener('click',resetFightToArena);
+        fightTrainBtn.addEventListener('click',performFightTraining);
+        fightMenuBtn.addEventListener('click',()=>menuOpenBtn.click());
+        fightStage.querySelectorAll('[data-fight-action]').forEach(btn=>btn.addEventListener('click',()=>doFightAction(btn.dataset.fightAction)));
+        window.addEventListener('resize',()=>{if(currentGame==='fight')resizeFightRenderer();});
+        document.addEventListener('visibilitychange',()=>{if(document.hidden && currentGame==='fight')stopFightLoop();else if(!document.hidden && currentGame==='fight' && !fightRAF)fightRAF=requestAnimationFrame(fightLoop);});
+
         // OYUN 6: GELİŞMİŞ 360 DERECE MACERA
         // Three.js varsa gerçek 3D, TV tarayıcısı desteklemiyorsa perspektifli Canvas yedeği.
         // ==========================================
